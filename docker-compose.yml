@@ -1,0 +1,51 @@
+# Use through the Makefile (`make help`), which sets LIA_ROOT.
+#
+# The repository is mounted at the same absolute path as on the Mac: the
+# Supabase CLI starts its own containers through the host Docker socket, and
+# the paths it bind-mounts must exist on the host.
+# Host networking lets the tools container reach the local Supabase stack on
+# localhost, and lets the Mac (and an iPhone on the same Wi-Fi) reach the
+# Flutter web server.
+name: lia
+
+x-tools: &tools
+  working_dir: ${LIA_ROOT:?run docker compose through make}
+  network_mode: host
+  env_file:
+    - path: .env
+      required: false
+  volumes:
+    - ${LIA_ROOT}:${LIA_ROOT}
+    - /var/run/docker.sock:/var/run/docker.sock
+    - pub-cache:/root/.pub-cache
+    - deno-cache:/root/.cache/deno
+    - npm-cache:/root/.npm
+  stdin_open: true
+  tty: true
+
+services:
+  tools:
+    <<: *tools
+    image: lia-tools:local
+    build:
+      context: docker/tools
+
+  android:
+    <<: *tools
+    profiles: [android]
+    image: lia-android:local
+    platform: linux/amd64
+    build:
+      context: docker/android
+    volumes:
+      - ${LIA_ROOT}:${LIA_ROOT}
+      - pub-cache-amd64:/root/.pub-cache
+      - gradle-cache:/root/.gradle
+      - ${ANDROID_KEYSTORE_DIR:-./secrets/android}:/secrets/android:ro
+
+volumes:
+  pub-cache:
+  pub-cache-amd64:
+  deno-cache:
+  npm-cache:
+  gradle-cache:

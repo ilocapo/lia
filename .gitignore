@@ -1,0 +1,43 @@
+# Secrets — never commit
+.env
+.env.*
+!.env.example
+supabase/.env
+supabase/functions/.env
+secrets/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+key.properties
+google-services.json
+GoogleService-Info.plist
+firebase_options.dart
+
+# macOS
+.DS_Store
+
+# Dart / Flutter
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+pubspec_overrides.yaml
+coverage/
+*.iml
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Supabase
+supabase/.branches
+supabase/.temp
+
+# Node
+node_modules/
+supabase/snippets
+
+# Original prototype export (copy kept as docs/lia-prototype.html)
+docs/Lia · Prototype.html

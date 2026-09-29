@@ -1,0 +1,47 @@
+#!/bin/sh
+# Lia: entry point on the Mac. Only needs Docker (OrbStack).
+#   ./lia help       list the commands
+#   ./lia setup      first install (builds the tools image, installs packages)
+#   ./lia dev        local Supabase + the app in the browser
+# Every command runs inside the tools container, through the Makefile.
+set -e
+cd "$(dirname "$0")"
+LIA_ROOT="$(pwd)"
+export LIA_ROOT
+
+if ! command -v docker >/dev/null 2>&1; then
+  echo "Docker est introuvable. Installez et ouvrez OrbStack (https://orbstack.dev/download), puis relancez."
+  exit 1
+fi
+if ! docker info >/dev/null 2>&1; then
+  echo "Docker ne répond pas. Ouvrez l'application OrbStack, attendez quelques secondes, puis relancez."
+  exit 1
+fi
+
+cmd="${1:-help}"
+[ $# -gt 0 ] && shift
+
+case "$cmd" in
+  setup)
+    docker compose build tools
+    ;;
+  rebuild)
+    exec docker compose build --no-cache tools
+    ;;
+  shell)
+    exec docker compose run --rm tools bash
+    ;;
+  build-android)
+    docker build --platform linux/amd64 -t lia-tools:local-amd64 docker/tools
+    docker compose --profile android build android
+    exec docker compose --profile android run --rm android make build-android "$@"
+    ;;
+esac
+
+if ! docker image inspect lia-tools:local >/dev/null 2>&1; then
+  echo "Première utilisation : construction de l'image outils (10 à 15 minutes)."
+  docker compose build tools
+fi
+
+LIA_LAN_IP="$(ipconfig getifaddr en0 2>/dev/null || ipconfig getifaddr en1 2>/dev/null || true)"
+exec docker compose run --rm -e LIA_LAN_IP="$LIA_LAN_IP" tools make "$cmd" "$@"
