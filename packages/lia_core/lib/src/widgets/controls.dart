@@ -42,12 +42,18 @@ class OptionCard extends StatelessWidget {
     this.subtitle,
     required this.selected,
     required this.onTap,
+    this.badge,
+    this.leading,
   });
 
   final String title;
   final String? subtitle;
   final bool selected;
   final VoidCallback onTap;
+
+  /// Small sun label next to the title, e.g. "Bientôt".
+  final String? badge;
+  final Widget? leading;
 
   @override
   Widget build(BuildContext context) {
@@ -74,17 +80,44 @@ class OptionCard extends StatelessWidget {
               padding: const EdgeInsets.all(16),
               child: Row(
                 children: [
+                  if (leading != null) ...[leading!, const SizedBox(width: 12)],
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          title,
-                          style: LiaText.body(
-                            size: 17,
-                            weight: 600,
-                            color: c.ink,
-                          ),
+                        Wrap(
+                          spacing: 8,
+                          runSpacing: 4,
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          children: [
+                            Text(
+                              title,
+                              style: LiaText.body(
+                                size: 17,
+                                weight: 600,
+                                color: c.ink,
+                              ),
+                            ),
+                            if (badge != null)
+                              Container(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 8,
+                                  vertical: 2,
+                                ),
+                                decoration: ShapeDecoration(
+                                  color: c.sun,
+                                  shape: const StadiumBorder(),
+                                ),
+                                child: Text(
+                                  badge!,
+                                  style: LiaText.body(
+                                    size: 11,
+                                    weight: 600,
+                                    color: c.onSun,
+                                  ),
+                                ),
+                              ),
+                          ],
                         ),
                         if (subtitle != null) ...[
                           const SizedBox(height: 3),

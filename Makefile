@@ -21,7 +21,7 @@ ADMIN_PORT ?= 8081
 GIT_NAME ?= Ilona Capo
 GIT_EMAIL ?= ilona.capo@epitech.eu
 
-.PHONY: github-login github-remote push help setup deps gen dev app admin web db-start db-stop db-status db-reset db-seed test test-flutter test-db test-functions lint format build-web build-android clean
+.PHONY: github-login github-remote push help setup deps gen dev app preview admin web db-start db-stop db-status db-reset db-seed test test-flutter test-db test-functions lint format build-web build-android clean
 
 help: ## List the commands
 	@echo "Commandes Lia (à lancer avec ./lia <commande>) :"
@@ -50,6 +50,15 @@ app: ## The mobile app in the browser, without Supabase
 	@echo "  Tapez r pour recharger, q pour quitter."
 	@echo ""
 	cd $(MOBILE) && flutter run -d web-server --web-hostname 0.0.0.0 --web-port $(WEB_PORT) --dart-define-from-file=../../.env
+
+preview: ## Fast optimised version of the app, best to try on the iPhone (no hot reload)
+	cd $(MOBILE) && flutter build web --release --dart-define-from-file=../../.env
+	@echo ""
+	@echo "  Sur ce Mac :    http://localhost:$(WEB_PORT)"
+	@[ -z "$(LIA_LAN_IP)" ] || echo "  Sur l'iPhone :  http://$(LIA_LAN_IP):$(WEB_PORT)  (même Wi-Fi)"
+	@echo "  Ctrl+C pour arrêter."
+	@echo ""
+	node tools/serve.mjs $(MOBILE)/build/web $(WEB_PORT)
 
 admin: ## The Lia team back-office in the browser
 	@echo "  Back-office : http://localhost:$(ADMIN_PORT)"

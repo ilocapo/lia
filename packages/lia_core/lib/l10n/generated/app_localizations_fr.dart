@@ -22,8 +22,17 @@ class AppLocalizationsFr extends AppLocalizations {
   String get retry => 'Réessayer';
 
   @override
+  String get optional => 'facultatif';
+
+  @override
   String get offlineMessage =>
       'Pas de connexion pour l\'instant. Vérifiez votre réseau, puis réessayez.';
+
+  @override
+  String get genericError => 'Ça n\'a pas marché. Réessayez dans un instant.';
+
+  @override
+  String get comingSoon => 'Cet écran arrive bientôt.';
 
   @override
   String get splashGetStarted => 'Commencer · Get started';
@@ -43,6 +52,29 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get languageEnglishHint => 'Continue in English';
+
+  @override
+  String get languageFonHint => 'Bientôt : Lia vous guide à voix haute en fon';
+
+  @override
+  String get soonBadge => 'Bientôt';
+
+  @override
+  String get fonSheetTitle => 'Le fon arrive bientôt';
+
+  @override
+  String get fonSheetBody =>
+      'Nous préparons un assistant qui lira chaque écran à voix haute en fon, pour celles et ceux qui préfèrent écouter plutôt que lire. En attendant, l\'app s\'affiche en français.';
+
+  @override
+  String get fonSheetYes => 'Continuer en français, et me prévenir';
+
+  @override
+  String get fonSheetNo => 'Fermer';
+
+  @override
+  String get fonChosen =>
+      'Guide audio en fon demandé. Nous vous préviendrons dès qu\'il sera prêt ; en attendant, l\'app est en français.';
 
   @override
   String get countryQuestion => 'Où vivez-vous ?';
@@ -85,7 +117,291 @@ class AppLocalizationsFr extends AppLocalizations {
   String get welcomeAssociation => 'Vous êtes une association ?';
 
   @override
-  String get comingSoon => 'Cet écran arrive bientôt.';
+  String guideStep(int current, int total) {
+    return 'Étape $current sur $total';
+  }
+
+  @override
+  String get guideSkip => 'Passer';
+
+  @override
+  String get guideNext => 'Suivant';
+
+  @override
+  String get guidePrevious => 'Étape précédente';
+
+  @override
+  String get guideListen => 'Écouter cette étape';
+
+  @override
+  String get guideStopListening => 'Arrêter la lecture';
+
+  @override
+  String get guide1Title => 'Lia, c\'est quoi ?';
+
+  @override
+  String get guide1Body =>
+      'Lia vous met en relation avec des orphelinats et des associations du Bénin. Notre équipe les a tous visités.';
+
+  @override
+  String get guide2Title => 'Choisissez un besoin';
+
+  @override
+  String get guide2Body =>
+      'Chaque association dit exactement ce qui lui manque, et combien. Le fil montre ce qui est déjà arrivé. Touchez « J\'aide » pour proposer.';
+
+  @override
+  String get guide3Title => 'Donnez un objet ou de l\'argent';
+
+  @override
+  String get guide3Body =>
+      'Vous choisissez. Pour un objet, l\'app vous dit où et quand le déposer. Pour l\'argent, vous payez comme d\'habitude.';
+
+  @override
+  String get guide4Title => 'Suivez chaque étape';
+
+  @override
+  String get guide4Body =>
+      'Nous vous prévenons par e-mail ou WhatsApp à chaque étape. À la fin, l\'association vous envoie la photo de ce qu\'elle a reçu.';
+
+  @override
+  String get guide5Title => 'Vous êtes protégé';
+
+  @override
+  String get guide5Body =>
+      'Associations vérifiées, factures pour chaque don d\'argent, et une vraie personne pour vous aider si vous en avez besoin.';
+
+  @override
+  String get guideNeedExample => 'Cahiers grand format';
+
+  @override
+  String get guideOrgExample => 'Les Colombes, Abomey-Calavi';
+
+  @override
+  String get helpButton => 'J\'aide';
+
+  @override
+  String get guideAnItem => 'Un objet';
+
+  @override
+  String get guideItemBenin => 'Au point relais, ou en main propre';
+
+  @override
+  String get guideItemTogo => 'Colis par car depuis Lomé';
+
+  @override
+  String get guideItemAbroad => 'Colis groupé ou valise d\'un voyageur';
+
+  @override
+  String get guideMoney => 'De l\'argent';
+
+  @override
+  String get guideMoneyAbroad => 'Carte, Apple Pay, Google Pay';
+
+  @override
+  String get trackOffered => 'Proposé';
+
+  @override
+  String get trackAccepted => 'Accepté par l\'association';
+
+  @override
+  String get trackDroppedOff => 'Déposé';
+
+  @override
+  String get trackPhoto => 'Photo de réception';
+
+  @override
+  String get guideVerified => 'Visitée et vérifiée';
+
+  @override
+  String get guideVerifiedSub => 'par notre équipe, sur place';
+
+  @override
+  String get guideReceipt => 'Facture sous 7 jours';
+
+  @override
+  String get guideReceiptSub => 'pour chaque don d\'argent';
+
+  @override
+  String get guideAdvisor => 'Un conseiller sur WhatsApp';
+
+  @override
+  String get signInTitleSignup => 'Créez votre compte';
+
+  @override
+  String get signInSubSignup =>
+      'Choisissez comme c\'est le plus simple pour vous. Aucun mot de passe.';
+
+  @override
+  String get signInTitleLogin => 'Content de vous revoir';
+
+  @override
+  String get signInSubLogin => 'Connectez-vous comme la première fois.';
+
+  @override
+  String get signInTitleAsso => 'Votre espace association';
+
+  @override
+  String get signInSubAsso =>
+      'Connectez-vous avec l\'adresse e-mail de la responsable, celle qui a reçu le code d\'invitation.';
+
+  @override
+  String get continueWithApple => 'Continuer avec Apple';
+
+  @override
+  String get continueWithGoogle => 'Continuer avec Google';
+
+  @override
+  String get continueWithFacebook => 'Continuer avec Facebook';
+
+  @override
+  String get signInOrEmail => 'ou avec votre adresse e-mail';
+
+  @override
+  String get emailLabel => 'Adresse e-mail';
+
+  @override
+  String get emailPlaceholder => 'prenom@exemple.com';
+
+  @override
+  String get emailHelp => 'Vous recevrez un code à 6 chiffres par e-mail.';
+
+  @override
+  String get emailMissing =>
+      'Entrez votre adresse e-mail pour recevoir le code.';
+
+  @override
+  String get emailInvalid =>
+      'Vérifiez l\'adresse. Par exemple : prenom@exemple.com';
+
+  @override
+  String get sendCode => 'Recevoir le code';
+
+  @override
+  String get legalPrefix => 'En continuant, vous acceptez nos ';
+
+  @override
+  String get legalTerms => 'Conditions d\'utilisation';
+
+  @override
+  String get legalAnd => ' et notre ';
+
+  @override
+  String get legalPrivacy => 'Politique de confidentialité';
+
+  @override
+  String get legalSuffix =>
+      '. Lia est réservé aux personnes de 18 ans et plus.';
+
+  @override
+  String get alreadyAccount => 'Déjà un compte ?';
+
+  @override
+  String get signInLink => 'Se connecter';
+
+  @override
+  String get noAccountYet => 'Pas encore de compte ?';
+
+  @override
+  String get createAccountLink => 'Créer un compte';
+
+  @override
+  String get tooManyRequests =>
+      'Trop de demandes d\'un coup. Attendez une minute, puis réessayez.';
+
+  @override
+  String get codeTitle => 'Entrez le code reçu';
+
+  @override
+  String codeSubtitle(String email) {
+    return 'Envoyé par e-mail à $email.';
+  }
+
+  @override
+  String codeDigit(int n) {
+    return 'Chiffre $n';
+  }
+
+  @override
+  String get codeWrong =>
+      'Ce code ne correspond pas. Vérifiez l\'e-mail, ou demandez un nouveau code.';
+
+  @override
+  String codeResendIn(String time) {
+    return 'Vous n\'avez rien reçu ? Nouveau code possible dans $time';
+  }
+
+  @override
+  String get codeResend => 'Recevoir un nouveau code';
+
+  @override
+  String get codeResent => 'Nouveau code envoyé.';
+
+  @override
+  String get codeCheckSpam =>
+      'Pensez à regarder dans les courriers indésirables.';
+
+  @override
+  String get codeLocalHint =>
+      'Version de test : les e-mails arrivent dans Mailpit (http://localhost:54324 sur le Mac).';
+
+  @override
+  String get profileTitle => 'Faisons connaissance';
+
+  @override
+  String get profileSubtitle => 'Deux petites questions, et c\'est tout.';
+
+  @override
+  String get firstNameLabel => 'Votre prénom';
+
+  @override
+  String get firstNamePlaceholder => 'Par exemple : Ayaba';
+
+  @override
+  String get firstNameHelp =>
+      'Les associations vous remercieront par votre prénom.';
+
+  @override
+  String get firstNameMissing =>
+      'Dites-nous votre prénom : c\'est ainsi que les associations vous remercieront.';
+
+  @override
+  String get cityLabel => 'Votre ville';
+
+  @override
+  String get cityPlaceholder => 'Par exemple : Paris';
+
+  @override
+  String get adultLabel => 'J\'ai 18 ans ou plus';
+
+  @override
+  String get adultMissing =>
+      'Lia est réservé aux personnes de 18 ans et plus. Cochez la case si c\'est votre cas.';
+
+  @override
+  String get notifTitle => 'On vous prévient à chaque étape ?';
+
+  @override
+  String get notifBody =>
+      'Quand l\'association accepte, quand votre colis part, quand la photo arrive. Jamais plus d\'un message par jour, et jamais la nuit.';
+
+  @override
+  String get notifNewsTitle => 'Nouvelles de Lia par e-mail';
+
+  @override
+  String get notifNewsSub => 'Une fois par mois. Facultatif.';
+
+  @override
+  String get notifStatsTitle => 'Mesure d\'audience anonyme';
+
+  @override
+  String get notifStatsSub => 'Pour améliorer l\'app. Facultatif.';
+
+  @override
+  String get notifAllow => 'Activer les notifications';
+
+  @override
+  String get notifLater => 'Plus tard';
 
   @override
   String get tabHome => 'Accueil';
@@ -98,6 +414,201 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tabMe => 'Moi';
+
+  @override
+  String get fabLabel => 'Faire un geste';
+
+  @override
+  String get messages => 'Messages';
+
+  @override
+  String get notifications => 'Notifications';
+
+  @override
+  String homeHello(String name) {
+    return 'Bonjour $name';
+  }
+
+  @override
+  String get homeHelloGuest => 'Bonjour';
+
+  @override
+  String get guestRibbon => 'Vous découvrez Lia sans compte.';
+
+  @override
+  String get guestRibbonButton => 'Créer mon compte';
+
+  @override
+  String get guestToast =>
+      'Regardez librement. Le compte ne sera demandé qu\'au moment d\'aider.';
+
+  @override
+  String needOfDay(String city) {
+    return 'Besoin du jour · $city';
+  }
+
+  @override
+  String needHeroTitle(int count, String unit, String org) {
+    return '$count $unit pour $org';
+  }
+
+  @override
+  String needHeroProgress(int have, int missing) {
+    return '$have déjà proposés\nil en manque $missing';
+  }
+
+  @override
+  String get whatIsMissing => 'Ce qui manque';
+
+  @override
+  String get seeAll => 'Tout voir';
+
+  @override
+  String get homeLoadError => 'L\'accueil n\'a pas pu se charger.';
+
+  @override
+  String get tour1 =>
+      'Voici un besoin réel, vérifié par notre équipe. Touchez « J\'aide » pour proposer ce qui manque.';
+
+  @override
+  String get tour2 =>
+      'Cherchez par catégorie : fournitures, vêtements, hygiène, matériel numérique, savoir-faire.';
+
+  @override
+  String get tour3 =>
+      'Le bouton jaune + : pour faire un geste à tout moment, depuis n\'importe quel écran.';
+
+  @override
+  String get tour4 =>
+      'Dans « Moi » : vos dons, leur suivi étape par étape, vos reçus et les réglages.';
+
+  @override
+  String tourCounter(int n, int total) {
+    return '$n / $total';
+  }
+
+  @override
+  String get tourDone => 'C\'est compris';
+
+  @override
+  String get tourEndToast =>
+      'Vous retrouverez cette visite dans Moi, puis Aide.';
+
+  @override
+  String get askAccountTitle => 'Pour aider, créez votre compte';
+
+  @override
+  String get askAccountMeTitle => 'Votre espace se crée avec votre compte';
+
+  @override
+  String get askAccountBody =>
+      'Une minute, sans mot de passe. L\'association saura qui remercier, et vous suivrez votre geste jusqu\'au bout.';
+
+  @override
+  String get assoEntryTitle => 'Votre association et Lia';
+
+  @override
+  String get assoEntrySubtitle =>
+      'Pour protéger les donateurs, notre équipe ajoute elle-même chaque association, après une visite sur place.';
+
+  @override
+  String get assoInvitedTitle => 'J\'ai reçu une invitation';
+
+  @override
+  String get assoInvitedBody =>
+      'Notre équipe vous a envoyé un code par WhatsApp après la visite. Activez votre espace en deux minutes.';
+
+  @override
+  String get assoJoinTitle => 'Nous voulons rejoindre Lia';
+
+  @override
+  String get assoJoinBody =>
+      'Présentez-vous en quelques lignes. Nous vous rappelons pour organiser une visite.';
+
+  @override
+  String get assoAlreadyActive => 'Espace déjà activé ?';
+
+  @override
+  String get assoContactContext => 'Rejoindre Lia';
+
+  @override
+  String get assoContactTitle => 'Présentez votre association';
+
+  @override
+  String get assoContactSubtitle =>
+      'Quelques lignes suffisent. Nous vous rappelons sous 7 jours.';
+
+  @override
+  String get assoNameLabel => 'Nom de l\'association';
+
+  @override
+  String get assoNamePlaceholder => 'Par exemple : Foyer Saint-Joseph';
+
+  @override
+  String get assoKindLabel => 'C\'est plutôt';
+
+  @override
+  String get assoKindOrphanage => 'Orphelinat';
+
+  @override
+  String get assoKindDayCentre => 'Centre d\'accueil';
+
+  @override
+  String get assoKindAssociation => 'Association de quartier';
+
+  @override
+  String get assoKindNgo => 'ONG';
+
+  @override
+  String get assoCityLabel => 'Ville et quartier';
+
+  @override
+  String get assoCityPlaceholder => 'Par exemple : Porto-Novo, Ouando';
+
+  @override
+  String get assoLeadLabel => 'Votre nom et votre rôle';
+
+  @override
+  String get assoLeadPlaceholder => 'Par exemple : Père Anselme, responsable';
+
+  @override
+  String get assoPhoneLabel => 'Votre téléphone';
+
+  @override
+  String get assoPhoneHelp => 'De préférence un numéro WhatsApp.';
+
+  @override
+  String get assoPhoneInvalid =>
+      'Il manque des chiffres. Au Bénin, par exemple : 01 97 12 34 56';
+
+  @override
+  String get assoMessageLabel =>
+      'Qui accueillez-vous, et de quoi avez-vous besoin ?';
+
+  @override
+  String get assoMessagePlaceholder => 'En quelques mots';
+
+  @override
+  String get assoFieldMissing => 'Nous en avons besoin pour vous rappeler.';
+
+  @override
+  String get assoSend => 'Envoyer ma demande';
+
+  @override
+  String get assoSentTitle => 'Merci, nous vous rappelons.';
+
+  @override
+  String get assoSentStep1 => 'Un appel de notre équipe, sous 7 jours';
+
+  @override
+  String get assoSentStep2 => 'Une visite sur place, avec la responsable';
+
+  @override
+  String get assoSentStep3 =>
+      'Un message WhatsApp avec votre code pour activer votre espace';
+
+  @override
+  String get assoSentBack => 'Retour à l\'accueil';
 
   @override
   String get adminTitle => 'Lia · Équipe';

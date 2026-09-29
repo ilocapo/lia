@@ -122,11 +122,29 @@ abstract class AppLocalizations {
   /// **'Réessayer'**
   String get retry;
 
+  /// No description provided for @optional.
+  ///
+  /// In fr, this message translates to:
+  /// **'facultatif'**
+  String get optional;
+
   /// No description provided for @offlineMessage.
   ///
   /// In fr, this message translates to:
   /// **'Pas de connexion pour l\'instant. Vérifiez votre réseau, puis réessayez.'**
   String get offlineMessage;
+
+  /// No description provided for @genericError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ça n\'a pas marché. Réessayez dans un instant.'**
+  String get genericError;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cet écran arrive bientôt.'**
+  String get comingSoon;
 
   /// No description provided for @splashGetStarted.
   ///
@@ -163,6 +181,48 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Continue in English'**
   String get languageEnglishHint;
+
+  /// No description provided for @languageFonHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt : Lia vous guide à voix haute en fon'**
+  String get languageFonHint;
+
+  /// No description provided for @soonBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bientôt'**
+  String get soonBadge;
+
+  /// No description provided for @fonSheetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le fon arrive bientôt'**
+  String get fonSheetTitle;
+
+  /// No description provided for @fonSheetBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous préparons un assistant qui lira chaque écran à voix haute en fon, pour celles et ceux qui préfèrent écouter plutôt que lire. En attendant, l\'app s\'affiche en français.'**
+  String get fonSheetBody;
+
+  /// No description provided for @fonSheetYes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer en français, et me prévenir'**
+  String get fonSheetYes;
+
+  /// No description provided for @fonSheetNo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Fermer'**
+  String get fonSheetNo;
+
+  /// No description provided for @fonChosen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Guide audio en fon demandé. Nous vous préviendrons dès qu\'il sera prêt ; en attendant, l\'app est en français.'**
+  String get fonChosen;
 
   /// No description provided for @countryQuestion.
   ///
@@ -242,11 +302,527 @@ abstract class AppLocalizations {
   /// **'Vous êtes une association ?'**
   String get welcomeAssociation;
 
-  /// No description provided for @comingSoon.
+  /// No description provided for @guideStep.
   ///
   /// In fr, this message translates to:
-  /// **'Cet écran arrive bientôt.'**
-  String get comingSoon;
+  /// **'Étape {current} sur {total}'**
+  String guideStep(int current, int total);
+
+  /// No description provided for @guideSkip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Passer'**
+  String get guideSkip;
+
+  /// No description provided for @guideNext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivant'**
+  String get guideNext;
+
+  /// No description provided for @guidePrevious.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape précédente'**
+  String get guidePrevious;
+
+  /// No description provided for @guideListen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Écouter cette étape'**
+  String get guideListen;
+
+  /// No description provided for @guideStopListening.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrêter la lecture'**
+  String get guideStopListening;
+
+  /// No description provided for @guide1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lia, c\'est quoi ?'**
+  String get guide1Title;
+
+  /// No description provided for @guide1Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lia vous met en relation avec des orphelinats et des associations du Bénin. Notre équipe les a tous visités.'**
+  String get guide1Body;
+
+  /// No description provided for @guide2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un besoin'**
+  String get guide2Title;
+
+  /// No description provided for @guide2Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque association dit exactement ce qui lui manque, et combien. Le fil montre ce qui est déjà arrivé. Touchez « J\'aide » pour proposer.'**
+  String get guide2Body;
+
+  /// No description provided for @guide3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donnez un objet ou de l\'argent'**
+  String get guide3Title;
+
+  /// No description provided for @guide3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous choisissez. Pour un objet, l\'app vous dit où et quand le déposer. Pour l\'argent, vous payez comme d\'habitude.'**
+  String get guide3Body;
+
+  /// No description provided for @guide4Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivez chaque étape'**
+  String get guide4Title;
+
+  /// No description provided for @guide4Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous vous prévenons par e-mail ou WhatsApp à chaque étape. À la fin, l\'association vous envoie la photo de ce qu\'elle a reçu.'**
+  String get guide4Body;
+
+  /// No description provided for @guide5Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous êtes protégé'**
+  String get guide5Title;
+
+  /// No description provided for @guide5Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Associations vérifiées, factures pour chaque don d\'argent, et une vraie personne pour vous aider si vous en avez besoin.'**
+  String get guide5Body;
+
+  /// No description provided for @guideNeedExample.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cahiers grand format'**
+  String get guideNeedExample;
+
+  /// No description provided for @guideOrgExample.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les Colombes, Abomey-Calavi'**
+  String get guideOrgExample;
+
+  /// No description provided for @helpButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'aide'**
+  String get helpButton;
+
+  /// No description provided for @guideAnItem.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un objet'**
+  String get guideAnItem;
+
+  /// No description provided for @guideItemBenin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au point relais, ou en main propre'**
+  String get guideItemBenin;
+
+  /// No description provided for @guideItemTogo.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis par car depuis Lomé'**
+  String get guideItemTogo;
+
+  /// No description provided for @guideItemAbroad.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis groupé ou valise d\'un voyageur'**
+  String get guideItemAbroad;
+
+  /// No description provided for @guideMoney.
+  ///
+  /// In fr, this message translates to:
+  /// **'De l\'argent'**
+  String get guideMoney;
+
+  /// No description provided for @guideMoneyAbroad.
+  ///
+  /// In fr, this message translates to:
+  /// **'Carte, Apple Pay, Google Pay'**
+  String get guideMoneyAbroad;
+
+  /// No description provided for @trackOffered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposé'**
+  String get trackOffered;
+
+  /// No description provided for @trackAccepted.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accepté par l\'association'**
+  String get trackAccepted;
+
+  /// No description provided for @trackDroppedOff.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déposé'**
+  String get trackDroppedOff;
+
+  /// No description provided for @trackPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Photo de réception'**
+  String get trackPhoto;
+
+  /// No description provided for @guideVerified.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visitée et vérifiée'**
+  String get guideVerified;
+
+  /// No description provided for @guideVerifiedSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'par notre équipe, sur place'**
+  String get guideVerifiedSub;
+
+  /// No description provided for @guideReceipt.
+  ///
+  /// In fr, this message translates to:
+  /// **'Facture sous 7 jours'**
+  String get guideReceipt;
+
+  /// No description provided for @guideReceiptSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'pour chaque don d\'argent'**
+  String get guideReceiptSub;
+
+  /// No description provided for @guideAdvisor.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un conseiller sur WhatsApp'**
+  String get guideAdvisor;
+
+  /// No description provided for @signInTitleSignup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créez votre compte'**
+  String get signInTitleSignup;
+
+  /// No description provided for @signInSubSignup.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez comme c\'est le plus simple pour vous. Aucun mot de passe.'**
+  String get signInSubSignup;
+
+  /// No description provided for @signInTitleLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Content de vous revoir'**
+  String get signInTitleLogin;
+
+  /// No description provided for @signInSubLogin.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous comme la première fois.'**
+  String get signInSubLogin;
+
+  /// No description provided for @signInTitleAsso.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre espace association'**
+  String get signInTitleAsso;
+
+  /// No description provided for @signInSubAsso.
+  ///
+  /// In fr, this message translates to:
+  /// **'Connectez-vous avec l\'adresse e-mail de la responsable, celle qui a reçu le code d\'invitation.'**
+  String get signInSubAsso;
+
+  /// No description provided for @continueWithApple.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Apple'**
+  String get continueWithApple;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @continueWithFacebook.
+  ///
+  /// In fr, this message translates to:
+  /// **'Continuer avec Facebook'**
+  String get continueWithFacebook;
+
+  /// No description provided for @signInOrEmail.
+  ///
+  /// In fr, this message translates to:
+  /// **'ou avec votre adresse e-mail'**
+  String get signInOrEmail;
+
+  /// No description provided for @emailLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Adresse e-mail'**
+  String get emailLabel;
+
+  /// No description provided for @emailPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'prenom@exemple.com'**
+  String get emailPlaceholder;
+
+  /// No description provided for @emailHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous recevrez un code à 6 chiffres par e-mail.'**
+  String get emailHelp;
+
+  /// No description provided for @emailMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez votre adresse e-mail pour recevoir le code.'**
+  String get emailMissing;
+
+  /// No description provided for @emailInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiez l\'adresse. Par exemple : prenom@exemple.com'**
+  String get emailInvalid;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir le code'**
+  String get sendCode;
+
+  /// No description provided for @legalPrefix.
+  ///
+  /// In fr, this message translates to:
+  /// **'En continuant, vous acceptez nos '**
+  String get legalPrefix;
+
+  /// No description provided for @legalTerms.
+  ///
+  /// In fr, this message translates to:
+  /// **'Conditions d\'utilisation'**
+  String get legalTerms;
+
+  /// No description provided for @legalAnd.
+  ///
+  /// In fr, this message translates to:
+  /// **' et notre '**
+  String get legalAnd;
+
+  /// No description provided for @legalPrivacy.
+  ///
+  /// In fr, this message translates to:
+  /// **'Politique de confidentialité'**
+  String get legalPrivacy;
+
+  /// No description provided for @legalSuffix.
+  ///
+  /// In fr, this message translates to:
+  /// **'. Lia est réservé aux personnes de 18 ans et plus.'**
+  String get legalSuffix;
+
+  /// No description provided for @alreadyAccount.
+  ///
+  /// In fr, this message translates to:
+  /// **'Déjà un compte ?'**
+  String get alreadyAccount;
+
+  /// No description provided for @signInLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Se connecter'**
+  String get signInLink;
+
+  /// No description provided for @noAccountYet.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas encore de compte ?'**
+  String get noAccountYet;
+
+  /// No description provided for @createAccountLink.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer un compte'**
+  String get createAccountLink;
+
+  /// No description provided for @tooManyRequests.
+  ///
+  /// In fr, this message translates to:
+  /// **'Trop de demandes d\'un coup. Attendez une minute, puis réessayez.'**
+  String get tooManyRequests;
+
+  /// No description provided for @codeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Entrez le code reçu'**
+  String get codeTitle;
+
+  /// No description provided for @codeSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyé par e-mail à {email}.'**
+  String codeSubtitle(String email);
+
+  /// No description provided for @codeDigit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chiffre {n}'**
+  String codeDigit(int n);
+
+  /// No description provided for @codeWrong.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce code ne correspond pas. Vérifiez l\'e-mail, ou demandez un nouveau code.'**
+  String get codeWrong;
+
+  /// No description provided for @codeResendIn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous n\'avez rien reçu ? Nouveau code possible dans {time}'**
+  String codeResendIn(String time);
+
+  /// No description provided for @codeResend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Recevoir un nouveau code'**
+  String get codeResend;
+
+  /// No description provided for @codeResent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouveau code envoyé.'**
+  String get codeResent;
+
+  /// No description provided for @codeCheckSpam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pensez à regarder dans les courriers indésirables.'**
+  String get codeCheckSpam;
+
+  /// No description provided for @codeLocalHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version de test : les e-mails arrivent dans Mailpit (http://localhost:54324 sur le Mac).'**
+  String get codeLocalHint;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faisons connaissance'**
+  String get profileTitle;
+
+  /// No description provided for @profileSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Deux petites questions, et c\'est tout.'**
+  String get profileSubtitle;
+
+  /// No description provided for @firstNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre prénom'**
+  String get firstNameLabel;
+
+  /// No description provided for @firstNamePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple : Ayaba'**
+  String get firstNamePlaceholder;
+
+  /// No description provided for @firstNameHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les associations vous remercieront par votre prénom.'**
+  String get firstNameHelp;
+
+  /// No description provided for @firstNameMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dites-nous votre prénom : c\'est ainsi que les associations vous remercieront.'**
+  String get firstNameMissing;
+
+  /// No description provided for @cityLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre ville'**
+  String get cityLabel;
+
+  /// No description provided for @cityPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple : Paris'**
+  String get cityPlaceholder;
+
+  /// No description provided for @adultLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai 18 ans ou plus'**
+  String get adultLabel;
+
+  /// No description provided for @adultMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lia est réservé aux personnes de 18 ans et plus. Cochez la case si c\'est votre cas.'**
+  String get adultMissing;
+
+  /// No description provided for @notifTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'On vous prévient à chaque étape ?'**
+  String get notifTitle;
+
+  /// No description provided for @notifBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand l\'association accepte, quand votre colis part, quand la photo arrive. Jamais plus d\'un message par jour, et jamais la nuit.'**
+  String get notifBody;
+
+  /// No description provided for @notifNewsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nouvelles de Lia par e-mail'**
+  String get notifNewsTitle;
+
+  /// No description provided for @notifNewsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une fois par mois. Facultatif.'**
+  String get notifNewsSub;
+
+  /// No description provided for @notifStatsTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Mesure d\'audience anonyme'**
+  String get notifStatsTitle;
+
+  /// No description provided for @notifStatsSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour améliorer l\'app. Facultatif.'**
+  String get notifStatsSub;
+
+  /// No description provided for @notifAllow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Activer les notifications'**
+  String get notifAllow;
+
+  /// No description provided for @notifLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get notifLater;
 
   /// No description provided for @tabHome.
   ///
@@ -271,6 +847,348 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Moi'**
   String get tabMe;
+
+  /// No description provided for @fabLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faire un geste'**
+  String get fabLabel;
+
+  /// No description provided for @messages.
+  ///
+  /// In fr, this message translates to:
+  /// **'Messages'**
+  String get messages;
+
+  /// No description provided for @notifications.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notifications'**
+  String get notifications;
+
+  /// No description provided for @homeHello.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour {name}'**
+  String homeHello(String name);
+
+  /// No description provided for @homeHelloGuest.
+  ///
+  /// In fr, this message translates to:
+  /// **'Bonjour'**
+  String get homeHelloGuest;
+
+  /// No description provided for @guestRibbon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous découvrez Lia sans compte.'**
+  String get guestRibbon;
+
+  /// No description provided for @guestRibbonButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Créer mon compte'**
+  String get guestRibbonButton;
+
+  /// No description provided for @guestToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Regardez librement. Le compte ne sera demandé qu\'au moment d\'aider.'**
+  String get guestToast;
+
+  /// No description provided for @needOfDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Besoin du jour · {city}'**
+  String needOfDay(String city);
+
+  /// No description provided for @needHeroTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count} {unit} pour {org}'**
+  String needHeroTitle(int count, String unit, String org);
+
+  /// No description provided for @needHeroProgress.
+  ///
+  /// In fr, this message translates to:
+  /// **'{have} déjà proposés\nil en manque {missing}'**
+  String needHeroProgress(int have, int missing);
+
+  /// No description provided for @whatIsMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qui manque'**
+  String get whatIsMissing;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout voir'**
+  String get seeAll;
+
+  /// No description provided for @homeLoadError.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'accueil n\'a pas pu se charger.'**
+  String get homeLoadError;
+
+  /// No description provided for @tour1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Voici un besoin réel, vérifié par notre équipe. Touchez « J\'aide » pour proposer ce qui manque.'**
+  String get tour1;
+
+  /// No description provided for @tour2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cherchez par catégorie : fournitures, vêtements, hygiène, matériel numérique, savoir-faire.'**
+  String get tour2;
+
+  /// No description provided for @tour3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le bouton jaune + : pour faire un geste à tout moment, depuis n\'importe quel écran.'**
+  String get tour3;
+
+  /// No description provided for @tour4.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans « Moi » : vos dons, leur suivi étape par étape, vos reçus et les réglages.'**
+  String get tour4;
+
+  /// No description provided for @tourCounter.
+  ///
+  /// In fr, this message translates to:
+  /// **'{n} / {total}'**
+  String tourCounter(int n, int total);
+
+  /// No description provided for @tourDone.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est compris'**
+  String get tourDone;
+
+  /// No description provided for @tourEndToast.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous retrouverez cette visite dans Moi, puis Aide.'**
+  String get tourEndToast;
+
+  /// No description provided for @askAccountTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour aider, créez votre compte'**
+  String get askAccountTitle;
+
+  /// No description provided for @askAccountMeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre espace se crée avec votre compte'**
+  String get askAccountMeTitle;
+
+  /// No description provided for @askAccountBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une minute, sans mot de passe. L\'association saura qui remercier, et vous suivrez votre geste jusqu\'au bout.'**
+  String get askAccountBody;
+
+  /// No description provided for @assoEntryTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre association et Lia'**
+  String get assoEntryTitle;
+
+  /// No description provided for @assoEntrySubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour protéger les donateurs, notre équipe ajoute elle-même chaque association, après une visite sur place.'**
+  String get assoEntrySubtitle;
+
+  /// No description provided for @assoInvitedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'J\'ai reçu une invitation'**
+  String get assoInvitedTitle;
+
+  /// No description provided for @assoInvitedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notre équipe vous a envoyé un code par WhatsApp après la visite. Activez votre espace en deux minutes.'**
+  String get assoInvitedBody;
+
+  /// No description provided for @assoJoinTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous voulons rejoindre Lia'**
+  String get assoJoinTitle;
+
+  /// No description provided for @assoJoinBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentez-vous en quelques lignes. Nous vous rappelons pour organiser une visite.'**
+  String get assoJoinBody;
+
+  /// No description provided for @assoAlreadyActive.
+  ///
+  /// In fr, this message translates to:
+  /// **'Espace déjà activé ?'**
+  String get assoAlreadyActive;
+
+  /// No description provided for @assoContactContext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rejoindre Lia'**
+  String get assoContactContext;
+
+  /// No description provided for @assoContactTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentez votre association'**
+  String get assoContactTitle;
+
+  /// No description provided for @assoContactSubtitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quelques lignes suffisent. Nous vous rappelons sous 7 jours.'**
+  String get assoContactSubtitle;
+
+  /// No description provided for @assoNameLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nom de l\'association'**
+  String get assoNameLabel;
+
+  /// No description provided for @assoNamePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple : Foyer Saint-Joseph'**
+  String get assoNamePlaceholder;
+
+  /// No description provided for @assoKindLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est plutôt'**
+  String get assoKindLabel;
+
+  /// No description provided for @assoKindOrphanage.
+  ///
+  /// In fr, this message translates to:
+  /// **'Orphelinat'**
+  String get assoKindOrphanage;
+
+  /// No description provided for @assoKindDayCentre.
+  ///
+  /// In fr, this message translates to:
+  /// **'Centre d\'accueil'**
+  String get assoKindDayCentre;
+
+  /// No description provided for @assoKindAssociation.
+  ///
+  /// In fr, this message translates to:
+  /// **'Association de quartier'**
+  String get assoKindAssociation;
+
+  /// No description provided for @assoKindNgo.
+  ///
+  /// In fr, this message translates to:
+  /// **'ONG'**
+  String get assoKindNgo;
+
+  /// No description provided for @assoCityLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ville et quartier'**
+  String get assoCityLabel;
+
+  /// No description provided for @assoCityPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple : Porto-Novo, Ouando'**
+  String get assoCityPlaceholder;
+
+  /// No description provided for @assoLeadLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre nom et votre rôle'**
+  String get assoLeadLabel;
+
+  /// No description provided for @assoLeadPlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'Par exemple : Père Anselme, responsable'**
+  String get assoLeadPlaceholder;
+
+  /// No description provided for @assoPhoneLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre téléphone'**
+  String get assoPhoneLabel;
+
+  /// No description provided for @assoPhoneHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'De préférence un numéro WhatsApp.'**
+  String get assoPhoneHelp;
+
+  /// No description provided for @assoPhoneInvalid.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il manque des chiffres. Au Bénin, par exemple : 01 97 12 34 56'**
+  String get assoPhoneInvalid;
+
+  /// No description provided for @assoMessageLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Qui accueillez-vous, et de quoi avez-vous besoin ?'**
+  String get assoMessageLabel;
+
+  /// No description provided for @assoMessagePlaceholder.
+  ///
+  /// In fr, this message translates to:
+  /// **'En quelques mots'**
+  String get assoMessagePlaceholder;
+
+  /// No description provided for @assoFieldMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous en avons besoin pour vous rappeler.'**
+  String get assoFieldMissing;
+
+  /// No description provided for @assoSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer ma demande'**
+  String get assoSend;
+
+  /// No description provided for @assoSentTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci, nous vous rappelons.'**
+  String get assoSentTitle;
+
+  /// No description provided for @assoSentStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un appel de notre équipe, sous 7 jours'**
+  String get assoSentStep1;
+
+  /// No description provided for @assoSentStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Une visite sur place, avec la responsable'**
+  String get assoSentStep2;
+
+  /// No description provided for @assoSentStep3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un message WhatsApp avec votre code pour activer votre espace'**
+  String get assoSentStep3;
+
+  /// No description provided for @assoSentBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à l\'accueil'**
+  String get assoSentBack;
 
   /// No description provided for @adminTitle.
   ///

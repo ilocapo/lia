@@ -16,11 +16,11 @@ On coche « Implémenté » quand l'écran est construit avec les vrais textes, 
 | `splash` | Bienvenue multilingue | `/splash` | [x] | [x] |
 | `langue` | Langue, pays, lecture | `/language` | [x] | [x] |
 | `welcome` | Bienvenue | `/welcome` | [x] | [x] |
-| `guide` | Guide avant inscription | `/guide` | [ ] | [ ] |
-| `connexion` | Connexion | `/sign-in` | [ ] | [ ] |
-| `otp` | Code SMS | `/sign-in/code` | [ ] | [ ] |
-| `profilSetup` | Faisons connaissance | `/sign-in/profile` | [ ] | [ ] |
-| `permissions` | Notifications et choix | `/sign-in/notifications` | [ ] | [ ] |
+| `guide` | Guide avant inscription | `/guide` | [x] | [x] |
+| `connexion` | Connexion | `/sign-in` | [x] | [x] |
+| `otp` | Code SMS | `/sign-in/code` | [x] | [x] |
+| `profilSetup` | Faisons connaissance | `/sign-in/profile` | [x] | [x] |
+| `permissions` | Notifications et choix | `/sign-in/notifications` | [x] | [x] |
 
 ### Découvrir
 
@@ -100,9 +100,9 @@ On coche « Implémenté » quand l'écran est construit avec les vrais textes, 
 
 | Écran (prototype) | Nom | Route Flutter | Implémenté | Testé |
 |---|---|---|---|---|
-| `assoEntry` | Espace association | `/association` | [ ] | [ ] |
-| `assoContact` | Demande pour rejoindre | `/association/join` | [ ] | [ ] |
-| `assoContactOk` | Demande envoyée | `/association/join/sent` | [ ] | [ ] |
+| `assoEntry` | Espace association | `/association` | [x] | [x] |
+| `assoContact` | Demande pour rejoindre | `/association/join` | [x] | [x] |
+| `assoContactOk` | Demande envoyée | `/association/join/sent` | [x] | [x] |
 | `assoActivation` | Activer mon espace | `/association/activate` | [ ] | [ ] |
 | `assoVerifInfos` | Vérifier nos informations | `/association/activate/check` | [ ] | [ ] |
 | `assoCharte` | Charte de l'association | `/association/activate/charter` | [ ] | [ ] |
@@ -141,8 +141,8 @@ On coche « Implémenté » quand l'écran est construit avec les vrais textes, 
 
 | Écran | Route | Implémenté | Testé |
 |---|---|---|---|
-| Visite guidée de l'accueil (surcouche) | `/home?tour=1` | [ ] | [ ] |
-| Connexion par e-mail (remplace le numéro tant que `PHONE_OTP_ENABLED=false`) | `/sign-in/email` | [ ] | [ ] |
+| Visite guidée de l'accueil (surcouche) | `/home?tour=1` | [x] | [x] |
+| Connexion par e-mail (remplace le numéro tant que `PHONE_OTP_ENABLED=false`) | `/sign-in/email` | [x] | [x] |
 | Invitation d'un proche (arrivée par lien) | `/i/:code` | [ ] | [ ] |
 | Signaler un message ou un contenu | feuille sur `/messages/:id` | [ ] | [ ] |
 | Bloquer une personne | feuille sur `/messages/:id` | [ ] | [ ] |
@@ -153,6 +153,7 @@ On coche « Implémenté » quand l'écran est construit avec les vrais textes, 
 | Paiement manuel (numéro Mobile Money, référence, preuve) | `/donate/manual/:id` | [ ] | [ ] |
 | Retour du paiement web (`/don`) | `/donate/return` | [ ] | [ ] |
 | Hors connexion (message et « Réessayer ») | composant partagé | [ ] | [ ] |
+| Choix du fon (assistant audio annoncé, inactif) | feuille sur `/language` | [x] | [x] |
 
 ## Back-office de l'équipe Lia (web, rôle `admin`)
 

@@ -20,11 +20,12 @@ class LanguageScreen extends ConsumerWidget {
     final lang = Localizations.localeOf(context).languageCode;
     final theme = Theme.of(context);
     final isOther = !_mainCountries.contains(settings.country);
+    final fon = settings.audioGuide == 'fon';
 
     return Scaffold(
       body: SafeArea(
         child: ListView(
-          padding: const EdgeInsets.fromLTRB(24, 32, 24, 24),
+          padding: const EdgeInsets.fromLTRB(24, 16, 24, 16),
           children: [
             Semantics(
               header: true,
@@ -35,21 +36,41 @@ class LanguageScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 8),
             Text(l10n.languageSubtitle, style: theme.textTheme.bodySmall),
-            const SizedBox(height: 24),
+            const SizedBox(height: 18),
             OptionCard(
               title: 'Français',
               subtitle: l10n.languageFrenchHint,
-              selected: lang == 'fr',
-              onTap: () => notifier.setLocale(const Locale('fr')),
+              selected: lang == 'fr' && !fon,
+              onTap: () {
+                notifier.setAudioGuide(null);
+                notifier.setLocale(const Locale('fr'));
+              },
             ),
-            const SizedBox(height: 10),
+            const SizedBox(height: 8),
             OptionCard(
               title: 'English',
               subtitle: l10n.languageEnglishHint,
               selected: lang == 'en',
-              onTap: () => notifier.setLocale(const Locale('en')),
+              onTap: () {
+                notifier.setAudioGuide(null);
+                notifier.setLocale(const Locale('en'));
+              },
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 8),
+            // Fon: an audio assistant, announced before it exists.
+            OptionCard(
+              title: 'Fɔngbè',
+              subtitle: fon ? l10n.fonChosen : l10n.languageFonHint,
+              badge: l10n.soonBadge,
+              selected: fon,
+              leading: LiaIcon(
+                LiaIconPaths.speaker,
+                size: 22,
+                color: context.colors.ink,
+              ),
+              onTap: () => _showFon(context, ref),
+            ),
+            const SizedBox(height: 20),
             Text(l10n.countryQuestion, style: theme.textTheme.labelMedium),
             const SizedBox(height: 8),
             Wrap(
@@ -71,7 +92,7 @@ class LanguageScreen extends ConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 28),
+            const SizedBox(height: 20),
             Text(l10n.textSizeLabel, style: theme.textTheme.labelMedium),
             const SizedBox(height: 8),
             LiaSegmented<TextSizeLevel>(
@@ -130,4 +151,70 @@ class LanguageScreen extends ConsumerWidget {
       await ref.read(appSettingsProvider.notifier).setCountry(picked);
     }
   }
+}
+
+/// Explains the coming Fon audio assistant; the person can ask to be told.
+Future<void> _showFon(BuildContext context, WidgetRef ref) {
+  final l = AppLocalizations.of(context);
+  final c = context.colors;
+  final notifier = ref.read(appSettingsProvider.notifier);
+  return showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    builder: (context) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  color: c.sun,
+                  borderRadius: BorderRadius.circular(22),
+                ),
+                child: Center(
+                  child: LiaIcon(
+                    LiaIconPaths.speaker,
+                    size: 34,
+                    color: c.onSun,
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 12),
+            Text(
+              l.fonSheetTitle,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.headlineMedium,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l.fonSheetBody,
+              textAlign: TextAlign.center,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
+            const SizedBox(height: 20),
+            FilledButton(
+              onPressed: () {
+                notifier.setLocale(const Locale('fr'));
+                notifier.setAudioGuide('fon');
+                Navigator.of(context).pop();
+              },
+              child: Text(l.fonSheetYes, textAlign: TextAlign.center),
+            ),
+            const SizedBox(height: 8),
+            TextButton(
+              style: TextButton.styleFrom(foregroundColor: c.ink),
+              onPressed: () => Navigator.of(context).pop(),
+              child: Text(l.fonSheetNo),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 }

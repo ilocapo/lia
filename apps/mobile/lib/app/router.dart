@@ -1,36 +1,117 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lia_core/lia_core.dart';
 
+import '../features/association/ui/association_entry_screen.dart';
+import '../features/association/ui/association_join_screen.dart';
+import '../features/auth/ui/code_screen.dart';
+import '../features/auth/ui/notifications_permission_screen.dart';
+import '../features/auth/ui/profile_setup_screen.dart';
+import '../features/auth/ui/sign_in_screen.dart';
+import '../features/entry/ui/guide_screen.dart';
 import '../features/entry/ui/language_screen.dart';
 import '../features/entry/ui/splash_screen.dart';
 import '../features/entry/ui/welcome_screen.dart';
+import '../features/home/ui/home_screen.dart';
 import '../features/shell/ui/coming_soon_screen.dart';
+import '../features/shell/ui/home_shell.dart';
+import 'entry_redirect.dart';
+import 'entry_state.dart';
 import 'routes.dart';
 
 final routerProvider = Provider<GoRouter>((ref) {
-  // Read once: the router must not be rebuilt when a setting changes.
-  final settings = ref.read(appSettingsProvider);
-  return GoRouter(
-    initialLocation: !settings.splashSeen
-        ? Routes.splash
-        : settings.locale == null
-        ? Routes.language
-        : Routes.welcome,
+  // Re-run the redirect whenever the session, the profile or the entry state change.
+  final refresh = ValueNotifier(0);
+  void bump(Object? _, Object? _) => refresh.value++;
+  ref.listen(currentUserIdProvider, bump);
+  ref.listen(profileProvider, bump);
+  ref.listen(entryStateProvider, bump);
+  ref.listen(appSettingsProvider.select((s) => (s.splashSeen, s.locale)), bump);
+  ref.onDispose(refresh.dispose);
+
+  GoRoute soon(String path) => GoRoute(
+    path: path,
+    builder: (_, s) => ComingSoonScreen(path: s.uri.path),
+  );
+
+  final router = GoRouter(
+    initialLocation: Routes.home,
+    refreshListenable: refresh,
+    redirect: (context, state) {
+      final target = entryRedirect(
+        location: state.matchedLocation,
+        settings: ref.read(appSettingsProvider),
+        entry: ref.read(entryStateProvider),
+        userId: ref.read(currentUserIdProvider),
+        profile: ref.read(profileProvider),
+      );
+      return target;
+    },
     routes: [
       GoRoute(path: Routes.splash, builder: (_, _) => const SplashScreen()),
       GoRoute(path: Routes.language, builder: (_, _) => const LanguageScreen()),
       GoRoute(path: Routes.welcome, builder: (_, _) => const WelcomeScreen()),
-      for (final path in [
-        Routes.guide,
-        Routes.signIn,
-        Routes.home,
-        Routes.associationEntry,
-      ])
-        GoRoute(
-          path: path,
-          builder: (_, _) => ComingSoonScreen(path: path),
-        ),
+      GoRoute(path: Routes.guide, builder: (_, _) => const GuideScreen()),
+      GoRoute(
+        path: Routes.signIn,
+        builder: (_, _) => const SignInScreen(),
+        routes: [
+          GoRoute(path: 'code', builder: (_, _) => const CodeScreen()),
+          GoRoute(
+            path: 'profile',
+            builder: (_, _) => const ProfileSetupScreen(),
+          ),
+          GoRoute(
+            path: 'notifications',
+            builder: (_, _) => const NotificationsPermissionScreen(),
+          ),
+        ],
+      ),
+      GoRoute(
+        path: Routes.associationEntry,
+        builder: (_, _) => const AssociationEntryScreen(),
+        routes: [
+          GoRoute(
+            path: 'join',
+            builder: (_, _) => const AssociationJoinScreen(),
+            routes: [
+              GoRoute(
+                path: 'sent',
+                builder: (_, _) => const AssociationJoinSentScreen(),
+              ),
+            ],
+          ),
+          GoRoute(
+            path: 'activate',
+            builder: (_, s) => ComingSoonScreen(path: s.uri.path),
+          ),
+        ],
+      ),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, shell) => HomeShell(shell: shell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
+            ],
+          ),
+          StatefulShellBranch(routes: [soon(Routes.explore)]),
+          StatefulShellBranch(routes: [soon(Routes.news)]),
+          StatefulShellBranch(routes: [soon(Routes.me)]),
+        ],
+      ),
+      soon(Routes.helpNow),
+      soon(Routes.messages),
+      soon(Routes.notifications),
+      soon('/a/:slug'),
+      soon(Routes.legalTerms),
+      soon(Routes.legalPrivacy),
     ],
   );
+  // The place where a guest wanted to help (pendingRoute) is kept until
+  // sign-out or the next request: a refresh re-runs the redirect from the
+  // last navigated address, and must keep landing on the same page.
+  ref.onDispose(router.dispose);
+  return router;
 });

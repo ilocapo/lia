@@ -1,21 +1,29 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:lia_core/lia_core.dart';
 
+import '../../../app/entry_state.dart';
 import '../../../app/routes.dart';
 import 'logo_with_thread.dart';
 
 /// The value screen with four doors: create an account, sign in, look around
 /// without an account (Apple 5.1.1), or the association space.
-class WelcomeScreen extends StatelessWidget {
+class WelcomeScreen extends ConsumerWidget {
   const WelcomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final c = context.colors;
     final l10n = AppLocalizations.of(context);
+    final entry = ref.read(entryStateProvider.notifier);
     final ink = c.onSun;
-    final width = MediaQuery.sizeOf(context).width;
+    final size = MediaQuery.sizeOf(context);
+    final width = size.width;
+    // Everything fits on one screen: the logo and the gaps follow the height.
+    // Scrolling stays only as a last resort (extra large text, tiny phone).
+    final compact = size.height < 760;
+    final logo = (size.height * 0.15).clamp(84.0, 150.0);
     return Scaffold(
       backgroundColor: c.sun,
       body: SafeArea(
@@ -24,7 +32,7 @@ class WelcomeScreen extends StatelessWidget {
             SliverFillRemaining(
               hasScrollBody: false,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(28, 8, 28, 32),
+                padding: EdgeInsets.fromLTRB(24, 4, 24, compact ? 12 : 24),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -37,36 +45,36 @@ class WelcomeScreen extends StatelessWidget {
                       onPressed: () => context.go(Routes.language),
                       icon: const LiaIcon(LiaIconPaths.back),
                     ),
-                    const SizedBox(height: 40),
-                    LogoWithThread(fontSize: 150, color: ink),
-                    const SizedBox(height: 60),
+                    SizedBox(height: compact ? 8 : 28),
+                    LogoWithThread(fontSize: logo, color: ink),
+                    SizedBox(height: logo * 0.34),
                     const Spacer(),
                     Text(
                       l10n.welcomeEyebrow,
                       style: LiaText.body(size: 15, weight: 600, color: ink),
                     ),
-                    const SizedBox(height: 14),
+                    SizedBox(height: compact ? 8 : 14),
                     Semantics(
                       header: true,
                       child: Text(
                         l10n.welcomeTitle,
                         style: LiaText.display(
-                          size: (width * 0.1).clamp(32, 40),
+                          size: (width * 0.1).clamp(28, compact ? 34 : 40),
                           letterSpacing: -1.6,
                           height: 1.02,
                         ).copyWith(color: ink),
                       ),
                     ),
-                    const SizedBox(height: 14),
+                    SizedBox(height: compact ? 8 : 14),
                     Text(
                       l10n.welcomeBody,
                       style: LiaText.body(
-                        size: 17,
-                        height: 25 / 17,
+                        size: compact ? 15 : 17,
+                        height: compact ? 21 / 15 : 25 / 17,
                         color: ink,
                       ),
                     ),
-                    const SizedBox(height: 26),
+                    SizedBox(height: compact ? 16 : 26),
                     SizedBox(
                       width: double.infinity,
                       child: FilledButton(
@@ -74,7 +82,10 @@ class WelcomeScreen extends StatelessWidget {
                           backgroundColor: ink,
                           foregroundColor: LiaColors.light.paper,
                         ),
-                        onPressed: () => context.push(Routes.guide),
+                        onPressed: () {
+                          entry.startSignIn(SignInMode.signup);
+                          context.push(Routes.guide);
+                        },
                         child: Text(l10n.welcomeCreateAccount),
                       ),
                     ),
@@ -87,16 +98,26 @@ class WelcomeScreen extends StatelessWidget {
                           foregroundColor: ink,
                           side: BorderSide(color: ink, width: 1.5),
                         ),
-                        onPressed: () => context.push(Routes.signIn),
+                        onPressed: () {
+                          entry.startSignIn(SignInMode.login);
+                          context.push(Routes.signIn);
+                        },
                         child: Text(l10n.welcomeHaveAccount),
                       ),
                     ),
                     const SizedBox(height: 6),
+                    // Both links on one line when they fit.
                     Wrap(
                       alignment: WrapAlignment.spaceBetween,
-                      spacing: 12,
+                      spacing: 16,
                       children: [
-                        _Link(l10n.welcomeGuest, () => context.go(Routes.home)),
+                        _Link(l10n.welcomeGuest, () {
+                          entry.browseAsGuest();
+                          context.go(Routes.home);
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text(l10n.guestToast)),
+                          );
+                        }),
                         _Link(
                           l10n.welcomeAssociation,
                           () => context.push(Routes.associationEntry),

@@ -15,6 +15,7 @@ class AppSettings {
     this.textSize = TextSizeLevel.normal,
     this.themeMode = ThemeMode.system,
     this.splashSeen = false,
+    this.audioGuide,
   });
 
   /// Null until the donor picks a language (the device language is used meanwhile).
@@ -26,6 +27,10 @@ class AppSettings {
   /// The multilingual splash only plays on the very first launch.
   final bool splashSeen;
 
+  /// Local language wanted for the audio guide ("fon"), not ready yet:
+  /// the screens stay in French until the Fon assistant exists.
+  final String? audioGuide;
+
   CountryContext get context => CountryContext.of(country);
 
   AppSettings copyWith({
@@ -34,12 +39,14 @@ class AppSettings {
     TextSizeLevel? textSize,
     ThemeMode? themeMode,
     bool? splashSeen,
+    String? audioGuide,
   }) => AppSettings(
     locale: locale ?? this.locale,
     country: country ?? this.country,
     textSize: textSize ?? this.textSize,
     themeMode: themeMode ?? this.themeMode,
     splashSeen: splashSeen ?? this.splashSeen,
+    audioGuide: audioGuide ?? this.audioGuide,
   );
 }
 
@@ -59,6 +66,7 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
   static const _kTextSize = 'settings.textSize';
   static const _kTheme = 'settings.themeMode';
   static const _kSplash = 'settings.splashSeen';
+  static const _kAudio = 'settings.audioGuide';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
@@ -76,6 +84,7 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
           ThemeMode.values.asNameMap()[p.getString(_kTheme)] ??
           ThemeMode.system,
       splashSeen: p.getBool(_kSplash) ?? false,
+      audioGuide: p.getString(_kAudio),
     );
   }
 
@@ -97,6 +106,23 @@ class AppSettingsNotifier extends Notifier<AppSettings> {
   Future<void> setThemeMode(ThemeMode mode) async {
     state = state.copyWith(themeMode: mode);
     await _prefs.setString(_kTheme, mode.name);
+  }
+
+  /// Wants the audio guide in [language] (e.g. "fon"); the text stays in French.
+  Future<void> setAudioGuide(String? language) async {
+    state = AppSettings(
+      locale: state.locale,
+      country: state.country,
+      textSize: state.textSize,
+      themeMode: state.themeMode,
+      splashSeen: state.splashSeen,
+      audioGuide: language,
+    );
+    if (language == null) {
+      await _prefs.remove(_kAudio);
+    } else {
+      await _prefs.setString(_kAudio, language);
+    }
   }
 
   Future<void> markSplashSeen() async {

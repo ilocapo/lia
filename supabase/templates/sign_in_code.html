@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="fr">
+  <body style="margin:0;padding:32px 20px;background:#F4F4F0;font-family:Helvetica,Arial,sans-serif;color:#141816">
+    <table role="presentation" width="100%" style="max-width:480px;margin:0 auto">
+      <tr><td style="font-size:40px;font-weight:800;letter-spacing:-1px">lia</td></tr>
+      <tr><td style="padding-top:24px;font-size:18px;line-height:26px">
+        Bonne arrivée ! Voici votre code pour vous connecter à Lia :
+      </td></tr>
+      <tr><td style="padding:20px 0">
+        <span style="display:inline-block;padding:14px 22px;border-radius:16px;background:#FFC21A;font-family:Menlo,monospace;font-size:32px;letter-spacing:8px;font-weight:700">{{ .Token }}</span>
+      </td></tr>
+      <tr><td style="font-size:15px;line-height:22px;color:#5E645F">
+        Il est valable une heure. Si vous n'avez rien demandé, ignorez simplement ce message.
+      </td></tr>
+      <tr><td style="padding-top:28px;border-top:1px solid #DCDCD5;font-size:15px;line-height:22px;color:#5E645F">
+        Welcome! Here is your code to sign in to Lia: <b style="font-family:Menlo,monospace;color:#141816">{{ .Token }}</b>.
+        It is valid for one hour. If you did not ask for it, just ignore this message.
+      </td></tr>
+    </table>
+  </body>
+</html>
