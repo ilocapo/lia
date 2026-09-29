@@ -9,7 +9,8 @@ Légende : ✅ fait · ⏳ à faire maintenant · 💤 pas encore nécessaire
 |---|---|---|---|---|
 | ✅ | OrbStack (Docker) sur le Mac | gratuit (usage personnel) | Phase 1 | Application Mac |
 | ✅ | Nom et e-mail pour les commits | gratuit | Phase 1 | `git config` du dépôt |
-| 💤 | Compte GitHub et dépôt privé `lia` | gratuit | Fin de phase 1 (CI) | `git remote` |
+| ✅ | Dépôt GitHub privé `ilocapo/lia` | gratuit | Phase 1 | `git remote` (SSH) |
+| ⏳ | Clé SSH `~/.ssh/lia_github` ajoutée sur GitHub (https://github.com/settings/ssh/new) | gratuit | Maintenant (pour `./lia push`) | Compte GitHub → SSH keys |
 | 💤 | Projet Supabase `lia-dev` | gratuit | Phase 3 | `.env` : `SUPABASE_URL`, `SUPABASE_ANON_KEY` |
 | 💤 | Identifiants « Se connecter avec Google » (Google Cloud) | gratuit | Phase 3 | Tableau de bord Supabase → Auth → Google |
 | 💤 | Application Facebook (Meta for Developers) | gratuit | Phase 3 (peut attendre) | Tableau de bord Supabase → Auth → Facebook |

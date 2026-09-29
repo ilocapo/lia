@@ -21,7 +21,7 @@ ADMIN_PORT ?= 8081
 GIT_NAME ?= Ilona Capo
 GIT_EMAIL ?= ilona.capo@epitech.eu
 
-.PHONY: help setup deps gen dev app admin web db-start db-stop db-status db-reset db-seed test test-flutter test-db test-functions lint format build-web build-android clean
+.PHONY: github-login github-remote push help setup deps gen dev app admin web db-start db-stop db-status db-reset db-seed test test-flutter test-db test-functions lint format build-web build-android clean
 
 help: ## List the commands
 	@echo "Commandes Lia (à lancer avec ./lia <commande>) :"
@@ -98,6 +98,20 @@ build-web: ## Release web builds of the app and the back-office
 build-android: ## Android release build (run through ./lia build-android)
 	@command -v sdkmanager >/dev/null || { echo "Lancez ./lia build-android depuis le Mac."; exit 1; }
 	cd $(MOBILE) && flutter build appbundle --release --dart-define-from-file=../../.env
+
+GITHUB_REPO ?= git@github.com:ilocapo/lia.git
+
+github-login: ## Optional: sign in the GitHub CLI (CI status, pull requests)
+	gh auth login --hostname github.com --git-protocol ssh --skip-ssh-key --web
+
+github-remote:
+	@git config --unset credential.https://github.com.helper 2>/dev/null || true
+	@git config core.sshCommand "ssh -i /root/.ssh/lia_github -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile=/root/.config/gh/known_hosts"
+	@git remote get-url origin >/dev/null 2>&1 && git remote set-url origin $(GITHUB_REPO) || git remote add origin $(GITHUB_REPO)
+	@echo "Dépôt relié : $(GITHUB_REPO)"
+
+push: github-remote ## Send the commits to GitHub
+	git push -u origin HEAD
 
 clean: ## Remove build outputs
 	@for p in $(PACKAGES); do (cd $$p && flutter clean); done

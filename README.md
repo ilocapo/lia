@@ -41,6 +41,13 @@ Chaque fonctionnalité de l'app suit `features/<nom>/data|domain|ui`.
 | [docs/INSTALL_MAC.md](docs/INSTALL_MAC.md) | Installation pas à pas |
 | [docs/JOURNAL.md](docs/JOURNAL.md) | Ce qui est fait, phase par phase |
 
+## Données de démonstration (en local)
+
+`./lia db-reset` recharge la base avec les données du prototype : 5 associations, besoins, départs, événements, dons…
+Comptes de démo sans mot de passe (connexion par code e-mail, lisible dans Mailpit : http://localhost:54324) :
+`admin@lia.test` (équipe Lia), `colombes@lia.test` (responsable des Colombes), `ayaba@lia.test` (donatrice en France), `rodrigue@lia.test` et `sena@lia.test` (donateurs au Bénin).
+Code d'invitation de démo des Petites Mains : `246810`. Studio de la base : http://localhost:54323.
+
 ## Pile technique (gratuite)
 
 Flutter (Riverpod, go_router, flutter_map) · Supabase (PostgreSQL + RLS, Auth, Storage, Realtime, Edge Functions) · Cloudflare Pages · Firebase Cloud Messaging (push uniquement) · Resend · Sentry · GitHub Actions.

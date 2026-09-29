@@ -20,6 +20,9 @@ x-tools: &tools
     - pub-cache:/root/.pub-cache
     - deno-cache:/root/.cache/deno
     - npm-cache:/root/.npm
+    - gh-config:/root/.config/gh
+    # SSH key for GitHub (~/.ssh/lia_github), read-only. /dev/null when absent.
+    - ${LIA_SSH_KEY:-/dev/null}:/root/.ssh/lia_github:ro
   stdin_open: true
   tty: true
 
@@ -48,4 +51,5 @@ volumes:
   pub-cache-amd64:
   deno-cache:
   npm-cache:
+  gh-config:
   gradle-cache:

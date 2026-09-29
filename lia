@@ -8,6 +8,10 @@ set -e
 cd "$(dirname "$0")"
 LIA_ROOT="$(pwd)"
 export LIA_ROOT
+if [ -f "$HOME/.ssh/lia_github" ]; then
+  LIA_SSH_KEY="$HOME/.ssh/lia_github"
+  export LIA_SSH_KEY
+fi
 
 if ! command -v docker >/dev/null 2>&1; then
   echo "Docker est introuvable. Installez et ouvrez OrbStack (https://orbstack.dev/download), puis relancez."

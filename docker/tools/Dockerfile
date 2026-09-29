@@ -8,6 +8,7 @@ ARG FLUTTER_VERSION=3.47.5
 ARG SUPABASE_CLI_VERSION=2.118.0
 ARG DENO_VERSION=2.9.7
 ARG NODE_VERSION=24.21.0
+ARG GH_VERSION=2.101.0
 ARG TARGETARCH
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -51,6 +52,13 @@ RUN flutter config --no-analytics --no-cli-animations --enable-web \
  && dart --disable-analytics \
  && flutter precache --web \
  && flutter --version
+
+# GitHub CLI: sign in once with `./lia github-login` (browser, no SSH key).
+RUN set -eux; \
+    curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${TARGETARCH}.tar.gz" \
+      | tar -xz -C /tmp; \
+    mv /tmp/gh_${GH_VERSION}_linux_${TARGETARCH}/bin/gh /usr/local/bin/gh; \
+    rm -rf /tmp/gh_*
 
 WORKDIR /workspace
 CMD ["bash"]
