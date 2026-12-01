@@ -223,7 +223,7 @@ class ReviewRow extends StatelessWidget {
     final c = context.colors;
     final l = AppLocalizations.of(context);
     return Container(
-      padding: const EdgeInsets.fromLTRB(16, 14, 8, 14),
+      padding: const EdgeInsets.fromLTRB(0, 16, 0, 16),
       decoration: BoxDecoration(
         border: first ? null : Border(top: BorderSide(color: c.line)),
       ),

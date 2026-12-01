@@ -56,7 +56,7 @@
       }
     }
   },
-  "demoNote": "Version de démonstration : les associations et les besoins affichés sont des exemples.",
+  "demoNote": "Exemples pour la démonstration.",
   "exploreTitle": "Explorer",
   "exploreSearchHint": "Un besoin, une ville…",
   "exploreSearchClear": "Effacer la recherche",
@@ -175,7 +175,7 @@
     }
   },
   "helpTitle": "Comment voulez-vous aider ?",
-  "helpSub": "Chaque geste compte autant.",
+  "helpSub": "",
   "helpObjectTitle": "Offrir un objet",
   "helpObjectBody": "Cahiers, vêtements, matériel : ce qui manque vraiment, neuf ou en très bon état.",
   "helpMoneyTitle": "Donner de l'argent",
@@ -202,7 +202,7 @@
       }
     }
   },
-  "giveWhatTitle": "Que pouvez-vous offrir ?",
+  "giveWhatTitle": "Qu'est-ce que vous offrez ?",
   "giveMissing": "Il en manque {count}",
   "@giveMissing": {
     "placeholders": {
@@ -237,7 +237,7 @@
       }
     }
   },
-  "giveHowTitle": "Comment vos articles vont-ils voyager ?",
+  "giveHowTitle": "Comment ça voyage ?",
   "modeRelayTitle": "Au point relais Lia de Fidjrossè",
   "modeRelayBody": "Ouvert du lundi au samedi, de 9 h à 18 h. Notre équipe livre l'association chaque jeudi.",
   "modeInPersonTitle": "Je le remets moi-même",
@@ -250,11 +250,10 @@
   "modeCoachBody": "Vous déposez à la gare routière d'Agbalépédogan. Arrivée le lendemain au relais de Cotonou.",
   "modeTripTitle": "Je viens au Bénin",
   "modeTripBody": "Vous remettez vous-même vos articles pendant votre séjour, sur rendez-vous.",
-  "giveHowTip": "Les frais de transport sont indiqués avant de valider. La valise solidaire est gratuite.",
   "giveDepartureTitle": "Choisissez un départ",
-  "giveDepSubGrouped": "Un départ par mois en avion, et un conteneur par trimestre pour les gros volumes.",
-  "giveDepSubSuitcase": "Des voyageurs qui partent au Bénin et offrent leurs kilos libres.",
-  "giveDepSubCoach": "Le car part deux fois par semaine de Lomé.",
+  "giveDepSubGrouped": "Un départ par mois en avion.",
+  "giveDepSubSuitcase": "Des voyageurs qui partent au Bénin.",
+  "giveDepSubCoach": "Deux départs par semaine.",
   "giveDeposit": "Dépôt",
   "giveDeparture": "Départ",
   "giveArrival": "Arrivée",
@@ -283,7 +282,7 @@
       }
     }
   },
-  "giveDropTitle": "Où déposer votre colis ?",
+  "giveDropTitle": "Où le déposer ?",
   "giveDropSub": "À déposer avant le {date}.",
   "@giveDropSub": {
     "placeholders": {
@@ -340,13 +339,12 @@
   "giveTodo1": "Un carton ou un sac bien fermé, 20 kg au maximum",
   "giveTodo2": "Le code écrit sur le carton : nous vous le donnons à la fin",
   "giveTodo3": "Pas de liquides, de médicaments, de piles ni de nourriture",
-  "giveTripTitle": "Quand venez-vous au Bénin ?",
+  "giveTripTitle": "Vous venez quand ?",
   "giveTripSub": "L'association vous proposera un rendez-vous pendant votre séjour.",
   "giveArrivalDate": "Arrivée",
   "giveDepartureDate": "Départ",
-  "giveTripTip": "Pendant les fêtes, pensez à prévenir tôt : beaucoup de familles viennent en décembre.",
-  "giveWhenDropTitle": "Quand pouvez-vous déposer ?",
-  "giveWhenVisitTitle": "Quand pouvez-vous passer ?",
+  "giveWhenDropTitle": "Quand le déposer ?",
+  "giveWhenVisitTitle": "Quand passer ?",
   "giveWhenRelaySub": "Point relais de Fidjrossè",
   "giveWhenVisitSub": "À l'association. La responsable confirme sous 24 h.",
   "giveDay": "Jour",
@@ -355,9 +353,8 @@
   "giveMorningSub": "L'équipe est là tout le temps",
   "giveAfternoon": "L'après-midi, de 14 h à 18 h",
   "giveAfternoonSub": "Un peu plus de monde en fin de journée",
-  "giveReminderTip": "Nous vous envoyons un rappel la veille.",
   "giveToday": "Auj.",
-  "giveReviewTitle": "Tout est bon ?",
+  "giveReviewTitle": "Votre proposition",
   "giveRowWhat": "Quoi",
   "giveRowHow": "Comment",
   "giveRowWhen": "Quand",
@@ -563,6 +560,17 @@
   "@needOfDay": {
     "placeholders": {
       "city": {
+        "type": "String"
+      }
+    }
+  },
+  "needHeroRest": "{unit} pour {org}",
+  "@needHeroRest": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      },
+      "org": {
         "type": "String"
       }
     }

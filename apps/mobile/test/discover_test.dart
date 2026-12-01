@@ -47,7 +47,16 @@ void main() {
     expect(find.text('4 associations'), findsOneWidget);
     expect(find.text('Orphelinat Les Colombes'), findsOneWidget);
     expect(find.text('Foyer Saint-Joseph'), findsNothing);
-    expect(find.textContaining('Version de démonstration'), findsOneWidget);
+    await tester.scrollUntilVisible(
+      find.textContaining('démonstration'),
+      300,
+      scrollable: find
+          .byWidgetPredicate(
+            (w) => w is Scrollable && w.axisDirection == AxisDirection.down,
+          )
+          .first,
+    );
+    expect(find.textContaining('démonstration'), findsOneWidget);
   });
 
   testWidgets('turning "verified only" off adds the one awaiting a visit', (
@@ -105,7 +114,7 @@ void main() {
     await openExplore(tester);
     await tapOn(tester, find.text('Orphelinat Les Colombes'));
     expect(find.text('Cahiers grand format'), findsOneWidget);
-    expect(find.text('26 / 40'), findsOneWidget);
+    expect(find.text('25 / 38'), findsOneWidget);
     expect(find.text('Aider Les Colombes'), findsOneWidget);
 
     await tapOn(tester, find.textContaining('Visitée et vérifiée le'));

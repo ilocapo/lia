@@ -384,19 +384,18 @@ class _WhatStep extends StatelessWidget {
       body: [
         for (final n in needs)
           Container(
-            padding: const EdgeInsets.all(12),
+            padding: const EdgeInsets.symmetric(vertical: 12),
             decoration: BoxDecoration(
-              color: c.card,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(
-                color: (d.quantities[n.id] ?? 0) > 0 ? c.ink : c.line,
-                width: (d.quantities[n.id] ?? 0) > 0 ? 2 : 1,
-              ),
+              border: Border(bottom: BorderSide(color: c.line)),
             ),
             child: Row(
               children: [
-                IllustrationPlate(n.picture, size: 48, radius: 14),
-                const SizedBox(width: 12),
+                LiaObject(
+                  n.picture,
+                  size: 64,
+                  angle: n.id.hashCode.isEven ? -0.06 : 0.05,
+                ),
+                const SizedBox(width: 14),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
@@ -404,7 +403,7 @@ class _WhatStep extends StatelessWidget {
                       Text(
                         n.label,
                         style: LiaText.body(
-                          size: 15,
+                          size: 16,
                           weight: 700,
                           color: c.ink,
                         ),
@@ -430,18 +429,16 @@ class _WhatStep extends StatelessWidget {
           ),
         for (var i = 0; i < d.custom.length; i++)
           Container(
-            padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+            padding: const EdgeInsets.symmetric(vertical: 4),
             decoration: BoxDecoration(
-              color: c.card,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: c.ink, width: 2),
+              border: Border(bottom: BorderSide(color: c.line)),
             ),
             child: Row(
               children: [
                 Expanded(
                   child: Text(
                     d.custom[i],
-                    style: LiaText.body(size: 15, weight: 700, color: c.ink),
+                    style: LiaText.body(size: 16, weight: 700, color: c.ink),
                   ),
                 ),
                 TextButton(
@@ -519,7 +516,6 @@ class _HowStep extends StatelessWidget {
         : modes.first;
     return _StepPage(
       title: l.giveHowTitle,
-      meta: l.giveStepOf(2, 4),
       button: LiaButton(
         label: l.continueLabel,
         onPressed: () {
@@ -536,15 +532,118 @@ class _HowStep extends StatelessWidget {
       ),
       body: [
         for (final m in modes)
-          OptionCard(
-            leading: ModeTile(modeIcon(m)),
+          _Choice(
+            leading: modeIcon(m),
             title: modeTitle(l, m),
             subtitle: modeBody(l, m),
             selected: selected == m,
             onTap: () => ctx.set((d) => d.copyWith(mode: m)),
           ),
-        if (ctx.abroad) TipBox(text: l.giveHowTip),
       ],
+    );
+  }
+}
+
+/// A choice in a list: icon, words, a radio at the end, a line below. No box.
+class _Choice extends StatelessWidget {
+  const _Choice({
+    this.leading,
+    required this.title,
+    this.subtitle,
+    this.extra,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final Widget? leading;
+  final String title;
+  final String? subtitle;
+
+  /// More under the words (the dates of a departure).
+  final Widget? extra;
+  final bool selected;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Semantics(
+      inMutuallyExclusiveGroup: true,
+      checked: selected,
+      button: true,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: c.line)),
+          ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              if (leading != null) ...[
+                IconTheme(
+                  data: IconThemeData(color: c.ink, size: 26),
+                  child: ExcludeSemantics(child: leading!),
+                ),
+                const SizedBox(width: 16),
+              ],
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      title,
+                      style: LiaText.body(
+                        size: 17,
+                        weight: selected ? 800 : 600,
+                        color: c.ink,
+                      ),
+                    ),
+                    if (subtitle != null) ...[
+                      const SizedBox(height: 3),
+                      Text(
+                        subtitle!,
+                        style: LiaText.body(
+                          size: 13,
+                          height: 18 / 13,
+                          color: c.muted,
+                        ),
+                      ),
+                    ],
+                    ?extra,
+                  ],
+                ),
+              ),
+              const SizedBox(width: 14),
+              Container(
+                width: 24,
+                height: 24,
+                margin: const EdgeInsets.only(top: 2),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: selected ? c.ink : c.line2,
+                    width: 2,
+                  ),
+                ),
+                child: selected
+                    ? Center(
+                        child: Container(
+                          width: 12,
+                          height: 12,
+                          decoration: BoxDecoration(
+                            color: c.ink,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      )
+                    : null,
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 }
@@ -597,7 +696,6 @@ class _DepartureStep extends ConsumerWidget {
         return _StepPage(
           title: l.giveDepartureTitle,
           subtitle: sub,
-          meta: l.giveStepOf(3, 4),
           button: LiaButton(
             label: l.continueLabel,
             onPressed: selected == null
@@ -658,69 +756,48 @@ class _DepartureCard extends StatelessWidget {
         ],
       ),
     );
-    return Semantics(
-      inMutuallyExclusiveGroup: true,
-      checked: selected,
-      button: true,
-      child: Material(
-        color: c.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(
-            color: selected ? c.ink : c.line,
-            width: selected ? 2 : 1,
+    return _Choice(
+      title: dep.title,
+      selected: selected,
+      onTap: onTap,
+      subtitle: dep.traveller != null
+          ? dep.route
+          : l.giveDepositBefore(dateFormat.format(dep.depositBy)),
+      extra: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: 12),
+          Row(
+            children: [
+              cell(l.giveDeposit, dateFormat.format(dep.depositBy)),
+              cell(l.giveDeparture, dateFormat.format(dep.departsOn)),
+              cell(l.giveArrival, dep.arrival),
+            ],
           ),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  dep.title,
-                  style: LiaText.body(size: 17, weight: 700, color: c.ink),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  dep.traveller != null
-                      ? (dep.route ?? '')
-                      : l.giveDepositBefore(dateFormat.format(dep.depositBy)),
+          if (dep.fill > 0) ...[
+            const SizedBox(height: 12),
+            ThreadProgress(have: dep.fill * 100, want: 100, height: 8),
+          ],
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  dep.availability ?? '',
                   style: LiaText.body(size: 13, color: c.muted),
                 ),
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    cell(l.giveDeposit, dateFormat.format(dep.depositBy)),
-                    cell(l.giveDeparture, dateFormat.format(dep.departsOn)),
-                    cell(l.giveArrival, dep.arrival),
-                  ],
+              ),
+              const SizedBox(width: 12),
+              Flexible(
+                child: Text(
+                  price,
+                  textAlign: TextAlign.end,
+                  style: LiaText.body(size: 14, weight: 800, color: c.ink),
                 ),
-                if (dep.fill > 0) ...[
-                  const SizedBox(height: 12),
-                  ThreadProgress(have: dep.fill * 100, want: 100, height: 8),
-                ],
-                const SizedBox(height: 10),
-                Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        dep.availability ?? '',
-                        style: LiaText.body(size: 13, color: c.muted),
-                      ),
-                    ),
-                    Text(
-                      price,
-                      style: LiaText.body(size: 14, weight: 700, color: c.ink),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
-        ),
+        ],
       ),
     );
   }
@@ -766,7 +843,6 @@ class _DropOffStep extends ConsumerWidget {
               ctx.day.format(dep.depositBy),
             )
           : l.giveDropSub(ctx.day.format(dep.depositBy)),
-      meta: l.giveStepOf(3, 4),
       button: LiaButton(
         label: l.continueLabel,
         onPressed: () {
@@ -779,13 +855,11 @@ class _DropOffStep extends ConsumerWidget {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: c.card,
-              borderRadius: BorderRadius.circular(22),
-              border: Border.all(color: c.line),
+              border: Border(bottom: BorderSide(color: c.line)),
             ),
             child: Row(
               children: [
-                const LiaIconTile(LiaBrandIcons.explorer, size: 44),
+                const LiaBrandIcon(LiaBrandIcons.explorer, size: 28),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -811,8 +885,8 @@ class _DropOffStep extends ConsumerWidget {
           )
         else
           for (final p in list)
-            OptionCard(
-              leading: const LiaIconTile(LiaBrandIcons.explorer),
+            _Choice(
+              leading: const LiaBrandIcon(LiaBrandIcons.explorer),
               title: p.name,
               subtitle: [p.city, if (p.hours != null) p.hours!].join(' · '),
               selected: selected?.id == p.id,
@@ -848,9 +922,7 @@ class _DropOffStep extends ConsumerWidget {
         Container(
           padding: const EdgeInsets.all(16),
           decoration: BoxDecoration(
-            color: c.card,
-            borderRadius: BorderRadius.circular(22),
-            border: Border.all(color: c.line),
+            border: Border(bottom: BorderSide(color: c.line)),
           ),
           child: Row(
             children: [
@@ -1002,7 +1074,6 @@ class _TripStep extends StatelessWidget {
     return _StepPage(
       title: l.giveTripTitle,
       subtitle: l.giveTripSub,
-      meta: l.giveStepOf(3, 4),
       button: LiaButton(
         label: l.continueLabel,
         onPressed: () {
@@ -1019,7 +1090,6 @@ class _TripStep extends StatelessWidget {
             field(l.giveDepartureDate, _to, false),
           ],
         ),
-        TipBox(text: l.giveTripTip),
       ],
     );
   }
@@ -1093,7 +1163,6 @@ class _WhenStepState extends ConsumerState<_WhenStep> {
         return _StepPage(
           title: relay ? l.giveWhenDropTitle : l.giveWhenVisitTitle,
           subtitle: relay ? l.giveWhenRelaySub : l.giveWhenVisitSub,
-          meta: l.giveStepOf(3, 4),
           button: LiaButton(
             label: l.continueLabel,
             onPressed: chosen == null
@@ -1140,7 +1209,7 @@ class _WhenStepState extends ConsumerState<_WhenStep> {
                 ),
                 const SizedBox(height: 8),
                 if (hasMorning)
-                  OptionCard(
+                  _Choice(
                     title: l.giveMorning,
                     subtitle: l.giveMorningSub,
                     selected: morning,
@@ -1148,7 +1217,7 @@ class _WhenStepState extends ConsumerState<_WhenStep> {
                   ),
                 if (hasMorning && hasAfternoon) const SizedBox(height: 10),
                 if (hasAfternoon)
-                  OptionCard(
+                  _Choice(
                     title: l.giveAfternoon,
                     subtitle: l.giveAfternoonSub,
                     selected: !morning,
@@ -1156,7 +1225,6 @@ class _WhenStepState extends ConsumerState<_WhenStep> {
                   ),
               ],
             ),
-            TipBox(text: l.giveReminderTip, icon: LiaIconPaths.bell),
           ],
         );
       },
@@ -1255,15 +1323,15 @@ class _ReviewStep extends StatelessWidget {
       ReviewRow(
         first: true,
         leading: first != null
-            ? IllustrationPlate(first.picture, size: 44, radius: 14)
-            : const ModeTile(LiaIcon(LiaIconPaths.gift), size: 44),
+            ? LiaObject(first.picture, size: 48, angle: -0.06)
+            : const LiaIcon(LiaIconPaths.gift, size: 28),
         label: l.giveRowWhat,
         value: offerSummary(a, d, l),
         detail: d.goodCondition ? l.giveGood : l.giveNew,
         onEdit: () => onEdit(GiveStep.what),
       ),
       ReviewRow(
-        leading: ModeTile(modeIcon(mode), size: 44),
+        leading: modeIcon(mode),
         label: l.giveRowHow,
         value: modeTitle(l, mode),
         detail: dep != null
@@ -1278,7 +1346,7 @@ class _ReviewStep extends StatelessWidget {
       final fmt = DateFormat.yMMMMd(ctx.locale);
       rows.add(
         ReviewRow(
-          leading: const LiaIconTile(LiaBrandIcons.departs, size: 44),
+          leading: const LiaBrandIcon(LiaBrandIcons.departs, size: 28),
           label: l.giveRowWhen,
           value: l.giveDuringStay,
           detail: l.giveStayDates(
@@ -1292,7 +1360,7 @@ class _ReviewStep extends StatelessWidget {
       final cost = dep.costXof(kg);
       rows.add(
         ReviewRow(
-          leading: const LiaIconTile(LiaBrandIcons.explorer, size: 44),
+          leading: const LiaBrandIcon(LiaBrandIcons.explorer, size: 28),
           label: l.giveRowDrop,
           value: dep.traveller != null
               ? l.giveMeetTitle(dep.traveller!)
@@ -1306,12 +1374,16 @@ class _ReviewStep extends StatelessWidget {
       final s = d.slot!;
       rows.add(
         ReviewRow(
-          leading: ModeTile(
-            Text(
+          leading: SizedBox(
+            width: 28,
+            child: Text(
               '${s.start.day}',
-              style: LiaText.mono(size: 18, weight: 700).copyWith(color: c.ink),
+              textAlign: TextAlign.center,
+              style: LiaText.display(
+                size: 24,
+                letterSpacing: -0.5,
+              ).copyWith(color: c.ink),
             ),
-            size: 44,
           ),
           label: l.giveRowWhen,
           value: DateFormat.MMMMEEEEd(ctx.locale).format(s.start),
@@ -1322,22 +1394,13 @@ class _ReviewStep extends StatelessWidget {
     }
     return _StepPage(
       title: l.giveReviewTitle,
-      meta: l.giveStepOf(4, 4),
       button: LiaButton(
         label: l.giveSend,
         busy: sending,
         onPressed: d.engaged ? onSend : null,
       ),
       body: [
-        Container(
-          decoration: BoxDecoration(
-            color: c.card,
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: c.line),
-          ),
-          clipBehavior: Clip.antiAlias,
-          child: Column(children: rows),
-        ),
+        Column(children: rows),
         CheckRow(
           label: ctx.abroad && mode != DeliveryMode.trip
               ? l.giveCommitDrop

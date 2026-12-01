@@ -127,8 +127,8 @@ class DemoHomeRepository implements HomeRepository {
     orgShortName: 'Les Colombes',
     city: 'Abomey-Calavi',
     unitPlural: 'cahiers',
-    received: 26,
-    wanted: 40,
+    received: 25,
+    wanted: 38,
   );
 
   @override

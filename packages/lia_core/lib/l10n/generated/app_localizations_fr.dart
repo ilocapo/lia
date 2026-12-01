@@ -172,8 +172,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get demoNote =>
-      'Version de démonstration : les associations et les besoins affichés sont des exemples.';
+  String get demoNote => 'Exemples pour la démonstration.';
 
   @override
   String get exploreTitle => 'Explorer';
@@ -340,7 +339,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get helpTitle => 'Comment voulez-vous aider ?';
 
   @override
-  String get helpSub => 'Chaque geste compte autant.';
+  String get helpSub => '';
 
   @override
   String get helpObjectTitle => 'Offrir un objet';
@@ -396,7 +395,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get giveWhatTitle => 'Que pouvez-vous offrir ?';
+  String get giveWhatTitle => 'Qu\'est-ce que vous offrez ?';
 
   @override
   String giveMissing(int count) {
@@ -450,7 +449,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get giveHowTitle => 'Comment vos articles vont-ils voyager ?';
+  String get giveHowTitle => 'Comment ça voyage ?';
 
   @override
   String get modeRelayTitle => 'Au point relais Lia de Fidjrossè';
@@ -495,22 +494,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'Vous remettez vous-même vos articles pendant votre séjour, sur rendez-vous.';
 
   @override
-  String get giveHowTip =>
-      'Les frais de transport sont indiqués avant de valider. La valise solidaire est gratuite.';
-
-  @override
   String get giveDepartureTitle => 'Choisissez un départ';
 
   @override
-  String get giveDepSubGrouped =>
-      'Un départ par mois en avion, et un conteneur par trimestre pour les gros volumes.';
+  String get giveDepSubGrouped => 'Un départ par mois en avion.';
 
   @override
-  String get giveDepSubSuitcase =>
-      'Des voyageurs qui partent au Bénin et offrent leurs kilos libres.';
+  String get giveDepSubSuitcase => 'Des voyageurs qui partent au Bénin.';
 
   @override
-  String get giveDepSubCoach => 'Le car part deux fois par semaine de Lomé.';
+  String get giveDepSubCoach => 'Deux départs par semaine.';
 
   @override
   String get giveDeposit => 'Dépôt';
@@ -540,7 +533,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get giveDropTitle => 'Où déposer votre colis ?';
+  String get giveDropTitle => 'Où le déposer ?';
 
   @override
   String giveDropSub(String date) {
@@ -601,7 +594,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Pas de liquides, de médicaments, de piles ni de nourriture';
 
   @override
-  String get giveTripTitle => 'Quand venez-vous au Bénin ?';
+  String get giveTripTitle => 'Vous venez quand ?';
 
   @override
   String get giveTripSub =>
@@ -614,14 +607,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get giveDepartureDate => 'Départ';
 
   @override
-  String get giveTripTip =>
-      'Pendant les fêtes, pensez à prévenir tôt : beaucoup de familles viennent en décembre.';
+  String get giveWhenDropTitle => 'Quand le déposer ?';
 
   @override
-  String get giveWhenDropTitle => 'Quand pouvez-vous déposer ?';
-
-  @override
-  String get giveWhenVisitTitle => 'Quand pouvez-vous passer ?';
+  String get giveWhenVisitTitle => 'Quand passer ?';
 
   @override
   String get giveWhenRelaySub => 'Point relais de Fidjrossè';
@@ -649,13 +638,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get giveAfternoonSub => 'Un peu plus de monde en fin de journée';
 
   @override
-  String get giveReminderTip => 'Nous vous envoyons un rappel la veille.';
-
-  @override
   String get giveToday => 'Auj.';
 
   @override
-  String get giveReviewTitle => 'Tout est bon ?';
+  String get giveReviewTitle => 'Votre proposition';
 
   @override
   String get giveRowWhat => 'Quoi';
@@ -1093,6 +1079,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String needOfDay(String city) {
     return 'Besoin du jour · $city';
+  }
+
+  @override
+  String needHeroRest(String unit, String org) {
+    return '$unit pour $org';
   }
 
   @override

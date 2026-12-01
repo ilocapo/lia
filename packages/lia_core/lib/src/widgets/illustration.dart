@@ -105,3 +105,40 @@ class IllustrationPlate extends StatelessWidget {
     );
   }
 }
+
+/// An object drawn straight on the page, a little off-square, like something
+/// put down on a table. No tile behind it: that is what makes lists look alike.
+class LiaObject extends StatelessWidget {
+  const LiaObject(
+    this.illustration, {
+    super.key,
+    this.size = 56,
+    this.angle = 0,
+  });
+
+  final LiaIllustration illustration;
+
+  /// Height and width of the box the drawing fits in.
+  final double size;
+
+  /// In radians; a few hundredths is enough.
+  final double angle;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: SizedBox.square(
+        dimension: size,
+        child: Transform.rotate(
+          angle: angle,
+          child: Image.asset(
+            illustration.asset,
+            package: 'lia_core',
+            fit: BoxFit.contain,
+            cacheWidth: (size * MediaQuery.devicePixelRatioOf(context)).round(),
+          ),
+        ),
+      ),
+    );
+  }
+}

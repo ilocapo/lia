@@ -395,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @demoNote.
   ///
   /// In fr, this message translates to:
-  /// **'Version de démonstration : les associations et les besoins affichés sont des exemples.'**
+  /// **'Exemples pour la démonstration.'**
   String get demoNote;
 
   /// No description provided for @exploreTitle.
@@ -653,7 +653,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpSub.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque geste compte autant.'**
+  /// **''**
   String get helpSub;
 
   /// No description provided for @helpObjectTitle.
@@ -755,7 +755,7 @@ abstract class AppLocalizations {
   /// No description provided for @giveWhatTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Que pouvez-vous offrir ?'**
+  /// **'Qu\'est-ce que vous offrez ?'**
   String get giveWhatTitle;
 
   /// No description provided for @giveMissing.
@@ -839,7 +839,7 @@ abstract class AppLocalizations {
   /// No description provided for @giveHowTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Comment vos articles vont-ils voyager ?'**
+  /// **'Comment ça voyage ?'**
   String get giveHowTitle;
 
   /// No description provided for @modeRelayTitle.
@@ -914,12 +914,6 @@ abstract class AppLocalizations {
   /// **'Vous remettez vous-même vos articles pendant votre séjour, sur rendez-vous.'**
   String get modeTripBody;
 
-  /// No description provided for @giveHowTip.
-  ///
-  /// In fr, this message translates to:
-  /// **'Les frais de transport sont indiqués avant de valider. La valise solidaire est gratuite.'**
-  String get giveHowTip;
-
   /// No description provided for @giveDepartureTitle.
   ///
   /// In fr, this message translates to:
@@ -929,19 +923,19 @@ abstract class AppLocalizations {
   /// No description provided for @giveDepSubGrouped.
   ///
   /// In fr, this message translates to:
-  /// **'Un départ par mois en avion, et un conteneur par trimestre pour les gros volumes.'**
+  /// **'Un départ par mois en avion.'**
   String get giveDepSubGrouped;
 
   /// No description provided for @giveDepSubSuitcase.
   ///
   /// In fr, this message translates to:
-  /// **'Des voyageurs qui partent au Bénin et offrent leurs kilos libres.'**
+  /// **'Des voyageurs qui partent au Bénin.'**
   String get giveDepSubSuitcase;
 
   /// No description provided for @giveDepSubCoach.
   ///
   /// In fr, this message translates to:
-  /// **'Le car part deux fois par semaine de Lomé.'**
+  /// **'Deux départs par semaine.'**
   String get giveDepSubCoach;
 
   /// No description provided for @giveDeposit.
@@ -989,7 +983,7 @@ abstract class AppLocalizations {
   /// No description provided for @giveDropTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Où déposer votre colis ?'**
+  /// **'Où le déposer ?'**
   String get giveDropTitle;
 
   /// No description provided for @giveDropSub.
@@ -1091,7 +1085,7 @@ abstract class AppLocalizations {
   /// No description provided for @giveTripTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Quand venez-vous au Bénin ?'**
+  /// **'Vous venez quand ?'**
   String get giveTripTitle;
 
   /// No description provided for @giveTripSub.
@@ -1112,22 +1106,16 @@ abstract class AppLocalizations {
   /// **'Départ'**
   String get giveDepartureDate;
 
-  /// No description provided for @giveTripTip.
-  ///
-  /// In fr, this message translates to:
-  /// **'Pendant les fêtes, pensez à prévenir tôt : beaucoup de familles viennent en décembre.'**
-  String get giveTripTip;
-
   /// No description provided for @giveWhenDropTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Quand pouvez-vous déposer ?'**
+  /// **'Quand le déposer ?'**
   String get giveWhenDropTitle;
 
   /// No description provided for @giveWhenVisitTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Quand pouvez-vous passer ?'**
+  /// **'Quand passer ?'**
   String get giveWhenVisitTitle;
 
   /// No description provided for @giveWhenRelaySub.
@@ -1178,12 +1166,6 @@ abstract class AppLocalizations {
   /// **'Un peu plus de monde en fin de journée'**
   String get giveAfternoonSub;
 
-  /// No description provided for @giveReminderTip.
-  ///
-  /// In fr, this message translates to:
-  /// **'Nous vous envoyons un rappel la veille.'**
-  String get giveReminderTip;
-
   /// No description provided for @giveToday.
   ///
   /// In fr, this message translates to:
@@ -1193,7 +1175,7 @@ abstract class AppLocalizations {
   /// No description provided for @giveReviewTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Tout est bon ?'**
+  /// **'Votre proposition'**
   String get giveReviewTitle;
 
   /// No description provided for @giveRowWhat.
@@ -1975,6 +1957,12 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Besoin du jour · {city}'**
   String needOfDay(String city);
+
+  /// No description provided for @needHeroRest.
+  ///
+  /// In fr, this message translates to:
+  /// **'{unit} pour {org}'**
+  String needHeroRest(String unit, String org);
 
   /// No description provided for @needHeroTitle.
   ///

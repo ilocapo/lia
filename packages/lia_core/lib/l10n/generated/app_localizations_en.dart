@@ -171,8 +171,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get demoNote =>
-      'Demo version: the associations and needs shown are examples.';
+  String get demoNote => 'Examples for the demo.';
 
   @override
   String get exploreTitle => 'Explore';
@@ -337,7 +336,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get helpTitle => 'How would you like to help?';
 
   @override
-  String get helpSub => 'Every gesture counts just as much.';
+  String get helpSub => '';
 
   @override
   String get helpObjectTitle => 'Give an object';
@@ -393,7 +392,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get giveWhatTitle => 'What can you give?';
+  String get giveWhatTitle => 'What are you giving?';
 
   @override
   String giveMissing(int count) {
@@ -447,7 +446,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get giveHowTitle => 'How will your items travel?';
+  String get giveHowTitle => 'How does it travel?';
 
   @override
   String get modeRelayTitle => 'At the Lia relay point in Fidjrossè';
@@ -492,22 +491,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'You hand over your items yourself during your stay, by appointment.';
 
   @override
-  String get giveHowTip =>
-      'Transport costs are shown before you confirm. The solidarity suitcase is free.';
-
-  @override
   String get giveDepartureTitle => 'Choose a departure';
 
   @override
-  String get giveDepSubGrouped =>
-      'One flight a month, and a container every quarter for large volumes.';
+  String get giveDepSubGrouped => 'One flight a month.';
 
   @override
-  String get giveDepSubSuitcase =>
-      'Travellers going to Benin who offer their spare kilos.';
+  String get giveDepSubSuitcase => 'Travellers going to Benin.';
 
   @override
-  String get giveDepSubCoach => 'The coach leaves Lomé twice a week.';
+  String get giveDepSubCoach => 'Two departures a week.';
 
   @override
   String get giveDeposit => 'Drop-off';
@@ -537,7 +530,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get giveDropTitle => 'Where to drop your parcel?';
+  String get giveDropTitle => 'Where to drop it?';
 
   @override
   String giveDropSub(String date) {
@@ -597,7 +590,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get giveTodo3 => 'No liquids, medicines, batteries or food';
 
   @override
-  String get giveTripTitle => 'When are you coming to Benin?';
+  String get giveTripTitle => 'When are you coming?';
 
   @override
   String get giveTripSub =>
@@ -610,14 +603,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get giveDepartureDate => 'Departure';
 
   @override
-  String get giveTripTip =>
-      'During the holidays, tell us early: many families come in December.';
+  String get giveWhenDropTitle => 'When to drop it?';
 
   @override
-  String get giveWhenDropTitle => 'When can you drop it off?';
-
-  @override
-  String get giveWhenVisitTitle => 'When can you come by?';
+  String get giveWhenVisitTitle => 'When to come by?';
 
   @override
   String get giveWhenRelaySub => 'Fidjrossè relay point';
@@ -645,13 +634,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get giveAfternoonSub => 'A bit busier at the end of the day';
 
   @override
-  String get giveReminderTip => 'We send you a reminder the day before.';
-
-  @override
   String get giveToday => 'Today';
 
   @override
-  String get giveReviewTitle => 'All good?';
+  String get giveReviewTitle => 'Your offer';
 
   @override
   String get giveRowWhat => 'What';
@@ -1085,6 +1071,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String needOfDay(String city) {
     return 'Need of the day · $city';
+  }
+
+  @override
+  String needHeroRest(String unit, String org) {
+    return '$unit for $org';
   }
 
   @override

@@ -8,6 +8,7 @@ import '../../../app/routes.dart';
 import '../../shell/ui/ask_account_sheet.dart';
 import '../data/association.dart';
 import '../data/discover_repository.dart';
+import 'verified_badge.dart';
 
 /// In the preview (no database) a guest may try the journey: nothing is saved.
 final guestHelpAllowedProvider = Provider<bool>((ref) => !LiaEnv.hasSupabase);
@@ -74,37 +75,47 @@ class _AssociationScreenState extends ConsumerState<AssociationScreen> {
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          // Mango banner with the motif (brand book, "Écrans clés").
-          ClipRRect(
-            borderRadius: const BorderRadius.vertical(
-              bottom: Radius.circular(32),
+          // Mango banner: the association's objects, put down on it.
+          Container(
+            height: 210,
+            width: double.infinity,
+            clipBehavior: Clip.none,
+            decoration: BoxDecoration(
+              color: c.sun,
+              borderRadius: const BorderRadius.vertical(
+                bottom: Radius.circular(32),
+              ),
             ),
-            child: LiaMotif(
-              tone: MotifTone.jaune,
-              strength: MotifStrength.present,
-              child: SizedBox(
-                height: 190,
-                width: double.infinity,
-                child: SafeArea(
-                  child: Align(
-                    alignment: Alignment.topLeft,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                      child: LiaIconButton(
-                        icon: LiaIconPaths.back,
-                        tooltip: l.back,
-                        onPressed: () => context.canPop()
-                            ? context.pop()
-                            : context.go(Routes.explore),
-                      ),
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                for (var j = 0; j < a.pictures.length; j++)
+                  Positioned(
+                    left: 24 + j * 104.0,
+                    bottom: -22.0 + (j.isOdd ? 10 : 0),
+                    child: LiaObject(
+                      a.pictures[j],
+                      size: [138.0, 112.0, 124.0][j],
+                      angle: [-0.1, 0.07, -0.04][j],
+                    ),
+                  ),
+                SafeArea(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                    child: LiaIconButton(
+                      icon: LiaIconPaths.back,
+                      tooltip: l.back,
+                      onPressed: () => context.canPop()
+                          ? context.pop()
+                          : context.go(Routes.explore),
                     ),
                   ),
                 ),
-              ),
+              ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 40, 20, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -120,19 +131,19 @@ class _AssociationScreenState extends ConsumerState<AssociationScreen> {
                   ].join(' · '),
                   style: theme.textTheme.bodyMedium,
                 ),
-                if (!LiaEnv.hasSupabase) ...[
-                  const SizedBox(height: 6),
-                  Text(l.demoNote, style: theme.textTheme.bodySmall),
-                ],
-                const SizedBox(height: 18),
+                const SizedBox(height: 16),
                 if (a.verified)
-                  _VerifiedCard(
+                  _VerifiedLine(
                     date: DateFormat.yMMMMd(locale).format(a.verifiedAt!),
                     onTap: () => context.push(Routes.trust),
                   )
                 else
-                  TipBox(text: l.orgPending),
-                const SizedBox(height: 18),
+                  Text(l.orgPending, style: theme.textTheme.bodyMedium),
+                if (_quote(a) != null) ...[
+                  const SizedBox(height: 22),
+                  _Quote(text: _quote(a)!, who: a.leadName),
+                ],
+                const SizedBox(height: 22),
                 LiaSegmented<int>(
                   values: const [0, 1],
                   labels: [l.orgTabNeeds, l.orgTabAbout],
@@ -141,6 +152,12 @@ class _AssociationScreenState extends ConsumerState<AssociationScreen> {
                 ),
                 const SizedBox(height: 18),
                 if (_tab == 0) _Needs(a) else _About(a),
+                if (!LiaEnv.hasSupabase) ...[
+                  const SizedBox(height: 28),
+                  Center(
+                    child: Text(l.demoNote, style: theme.textTheme.bodySmall),
+                  ),
+                ],
               ],
             ),
           ),
@@ -150,8 +167,9 @@ class _AssociationScreenState extends ConsumerState<AssociationScreen> {
   }
 }
 
-class _VerifiedCard extends StatelessWidget {
-  const _VerifiedCard({required this.date, required this.onTap});
+/// "Visitée et vérifiée le 12 septembre 2026": one line, not a framed box.
+class _VerifiedLine extends StatelessWidget {
+  const _VerifiedLine({required this.date, required this.onTap});
 
   final String date;
   final VoidCallback onTap;
@@ -163,46 +181,79 @@ class _VerifiedCard extends StatelessWidget {
     return Semantics(
       button: true,
       child: InkWell(
-        borderRadius: BorderRadius.circular(20),
         onTap: onTap,
-        child: Container(
-          padding: const EdgeInsets.all(14),
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(20),
-            border: Border.all(color: c.ink, width: 1.5),
-          ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 4),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                width: 28,
-                height: 28,
-                decoration: BoxDecoration(color: c.ink, shape: BoxShape.circle),
-                child: Center(
-                  child: LiaIcon(LiaIconPaths.check, size: 14, color: c.paper),
-                ),
-              ),
+              const VerifiedBadge(),
               const SizedBox(width: 12),
               Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.orgVerifiedOn(date),
-                      style: LiaText.body(size: 13, weight: 700, color: c.ink),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      l.orgVerifiedHow,
-                      style: LiaText.body(size: 13, color: c.muted),
-                    ),
-                  ],
+                child: Text.rich(
+                  TextSpan(
+                    children: [
+                      TextSpan(
+                        text: '${l.orgVerifiedOn(date)}. ',
+                        style: LiaText.body(size: 14, color: c.ink),
+                      ),
+                      TextSpan(
+                        text: l.orgVerifiedHow,
+                        style: LiaText.body(
+                          size: 14,
+                          weight: 700,
+                          color: c.link,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// What the association says about its most pressing need, in its own words.
+String? _quote(Association a) {
+  final withNote = [
+    for (final n in a.needs)
+      if (n.note != null && n.note!.trim().isNotEmpty) n,
+  ];
+  if (withNote.isEmpty) return null;
+  withNote.sort((x, y) => (y.urgent ? 1 : 0).compareTo(x.urgent ? 1 : 0));
+  return withNote.first.note!.trim();
+}
+
+class _Quote extends StatelessWidget {
+  const _Quote({required this.text, this.who});
+
+  final String text;
+  final String? who;
+
+  @override
+  Widget build(BuildContext context) {
+    final c = context.colors;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(
+          '«\u00a0$text\u00a0»',
+          style: LiaText.display(
+            size: 21,
+            weight: 700,
+            letterSpacing: -0.2,
+            height: 1.2,
+          ).copyWith(color: c.ink),
+        ),
+        if (who != null && who!.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Text('— $who', style: LiaText.body(size: 13, color: c.muted)),
+        ],
+      ],
     );
   }
 }
@@ -230,7 +281,11 @@ class _Needs extends StatelessWidget {
             child: Row(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                IllustrationPlate(n.picture, size: 48, radius: 14),
+                LiaObject(
+                  n.picture,
+                  size: 60,
+                  angle: n.id.hashCode.isEven ? -0.05 : 0.06,
+                ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -274,17 +329,6 @@ class _Needs extends StatelessWidget {
                             ),
                         ],
                       ),
-                      if (n.note != null) ...[
-                        const SizedBox(height: 4),
-                        Text(
-                          n.note!,
-                          style: LiaText.body(
-                            size: 13,
-                            height: 18 / 13,
-                            color: c.muted,
-                          ),
-                        ),
-                      ],
                       const SizedBox(height: 8),
                       ThreadProgress(
                         have: n.received,

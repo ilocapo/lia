@@ -7,8 +7,8 @@ import '../../../app/routes.dart';
 import '../../discover/ui/association_screen.dart';
 import '../data/give_repository.dart';
 
-/// "Comment voulez-vous aider ?": an object, money, every month, time, or a
-/// collection with others. Only the object path is built so far.
+/// "Comment voulez-vous aider ?": an object first (the one built so far), then
+/// money, every month, time, or a collection with others, as a plain list.
 class HelpScreen extends ConsumerWidget {
   const HelpScreen({super.key, required this.slug});
 
@@ -19,7 +19,7 @@ class HelpScreen extends ConsumerWidget {
     final l = AppLocalizations.of(context);
     final c = context.colors;
     final association = ref.watch(associationProvider(slug)).value;
-    void soon(String route) => context.push(route);
+    void go(String route) => context.push(route);
     return LiaPage(
       contextLabel: association == null
           ? null
@@ -28,218 +28,187 @@ class HelpScreen extends ConsumerWidget {
           ? context.pop()
           : context.go(Routes.association(slug)),
       title: l.helpTitle,
-      subtitle: l.helpSub,
-      gap: 14,
+      gap: 8,
       body: [
-        _BigCard(
-          illustration: LiaIllustration.cartable,
-          title: l.helpObjectTitle,
-          body: l.helpObjectBody,
-          outlined: true,
-          onTap: () {
-            ref.read(offerDraftProvider.notifier).start(slug);
-            context.push(Routes.give(slug));
-          },
-        ),
-        _BigCard(
-          illustration: LiaIllustration.etiquette,
-          title: l.helpMoneyTitle,
-          body: l.helpMoneyBody,
-          filled: true,
-          onTap: () => soon('${Routes.association(slug)}/give/money'),
-        ),
-        Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Expanded(
-              child: _SmallCard(
-                illustration: LiaIllustration.cahier,
-                title: l.helpMonthlyTitle,
-                body: l.helpMonthlyBody,
-                onTap: () => soon(Routes.monthly),
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _SmallCard(
-                illustration: LiaIllustration.livre,
-                title: l.helpTimeTitle,
-                body: l.helpTimeBody,
-                onTap: () => soon(Routes.volunteer),
-              ),
-            ),
-          ],
-        ),
         Semantics(
           button: true,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(20),
-            onTap: () => soon(Routes.newCollection),
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(20),
-                border: Border.all(color: c.line2, width: 1.5),
-              ),
-              child: Row(
-                children: [
-                  const LiaIconTile(LiaBrandIcons.collecte, size: 44),
-                  const SizedBox(width: 14),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          l.helpGroupTitle,
-                          style: LiaText.body(
-                            size: 14,
-                            weight: 700,
-                            color: c.ink,
+          child: Material(
+            color: c.sun,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(28),
+            ),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: () {
+                ref.read(offerDraftProvider.notifier).start(slug);
+                go(Routes.give(slug));
+              },
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(22, 18, 22, 22),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    SizedBox(
+                      height: 96,
+                      child: Stack(
+                        clipBehavior: Clip.none,
+                        children: [
+                          const Positioned(
+                            left: 0,
+                            top: 0,
+                            child: LiaObject(
+                              LiaIllustration.cartable,
+                              size: 100,
+                              angle: -0.08,
+                            ),
                           ),
-                        ),
-                        Text(
-                          l.helpGroupBody,
-                          style: LiaText.body(
-                            size: 13,
-                            height: 18 / 13,
-                            color: c.muted,
+                          const Positioned(
+                            left: 86,
+                            top: 14,
+                            child: LiaObject(
+                              LiaIllustration.cahier,
+                              size: 84,
+                              angle: 0.1,
+                            ),
                           ),
-                        ),
-                      ],
+                          Positioned(
+                            right: 0,
+                            top: 0,
+                            child: LiaIcon(
+                              LiaIconPaths.caret,
+                              size: 20,
+                              color: c.onSun,
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  LiaIcon(LiaIconPaths.caret, size: 18, color: c.muted),
-                ],
+                    const SizedBox(height: 8),
+                    Text(
+                      l.helpObjectTitle,
+                      style: LiaText.display(
+                        size: 26,
+                        letterSpacing: -0.4,
+                      ).copyWith(color: c.onSun),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l.helpObjectBody,
+                      style: LiaText.body(
+                        size: 15,
+                        height: 21 / 15,
+                        color: c.onSun,
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
+        ),
+        const SizedBox(height: 8),
+        _Way(
+          object: LiaIllustration.etiquette,
+          tilt: 0.09,
+          title: l.helpMoneyTitle,
+          body: l.helpMoneyBody,
+          onTap: () => go('${Routes.association(slug)}/give/money'),
+        ),
+        _Way(
+          object: LiaIllustration.lienCahier,
+          tilt: -0.05,
+          title: l.helpMonthlyTitle,
+          body: l.helpMonthlyBody,
+          onTap: () => go(Routes.monthly),
+        ),
+        _Way(
+          object: LiaIllustration.livre,
+          tilt: 0.04,
+          title: l.helpTimeTitle,
+          body: l.helpTimeBody,
+          onTap: () => go(Routes.volunteer),
+        ),
+        _Way(
+          icon: LiaBrandIcons.collecte,
+          title: l.helpGroupTitle,
+          body: l.helpGroupBody,
+          onTap: () => go(Routes.newCollection),
+          last: true,
         ),
       ],
     );
   }
 }
 
-class _BigCard extends StatelessWidget {
-  const _BigCard({
-    required this.illustration,
+/// One way to help, as a line of a list: a drawing, two sentences, a caret.
+class _Way extends StatelessWidget {
+  const _Way({
+    this.object,
+    this.icon,
+    this.tilt = 0,
     required this.title,
     required this.body,
     required this.onTap,
-    this.outlined = false,
-    this.filled = false,
+    this.last = false,
   });
 
-  final LiaIllustration illustration;
+  final LiaIllustration? object;
+  final String? icon;
+  final double tilt;
   final String title;
   final String body;
   final VoidCallback onTap;
-  final bool outlined;
-  final bool filled;
+  final bool last;
 
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    final fg = filled ? c.onSun : c.ink;
     return Semantics(
       button: true,
-      child: Material(
-        color: filled ? c.sun : c.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(
-            color: outlined ? c.ink : c.line,
-            width: outlined ? 1.5 : 1,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 14),
+          decoration: BoxDecoration(
+            border: last ? null : Border(bottom: BorderSide(color: c.line)),
           ),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(24),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
+          child: Row(
+            children: [
+              SizedBox(
+                width: 64,
+                child: object != null
+                    ? LiaObject(object!, size: 60, angle: tilt)
+                    : Center(
+                        child: LiaBrandIcon(icon!, size: 30, color: c.ink),
+                      ),
+              ),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    IllustrationPlate(illustration, size: 54, radius: 16),
-                    const Spacer(),
-                    LiaIcon(LiaIconPaths.caret, size: 18, color: fg),
+                    Text(
+                      title,
+                      style: LiaText.display(
+                        size: 19,
+                        weight: 700,
+                        letterSpacing: -0.2,
+                      ).copyWith(color: c.ink),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      body,
+                      style: LiaText.body(
+                        size: 13,
+                        height: 18 / 13,
+                        color: c.muted,
+                      ),
+                    ),
                   ],
                 ),
-                const SizedBox(height: 10),
-                Text(
-                  title,
-                  style: Theme.of(context).textTheme.headlineMedium
-                      ?.copyWith(color: fg),
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  body,
-                  style: LiaText.body(
-                    size: 14,
-                    height: 20 / 14,
-                    weight: filled ? 500 : 400,
-                    color: filled ? fg : c.muted,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _SmallCard extends StatelessWidget {
-  const _SmallCard({
-    required this.illustration,
-    required this.title,
-    required this.body,
-    required this.onTap,
-  });
-
-  final LiaIllustration illustration;
-  final String title;
-  final String body;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Semantics(
-      button: true,
-      child: Material(
-        color: c.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
-          side: BorderSide(color: c.line),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(22),
-          onTap: onTap,
-          child: Padding(
-            padding: const EdgeInsets.all(14),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                IllustrationPlate(illustration, size: 44, radius: 14),
-                const SizedBox(height: 8),
-                Text(
-                  title,
-                  style: LiaText.body(size: 15, weight: 700, color: c.ink),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  body,
-                  style: LiaText.body(
-                    size: 13,
-                    height: 18 / 13,
-                    color: c.muted,
-                  ),
-                ),
-              ],
-            ),
+              ),
+              LiaIcon(LiaIconPaths.caret, size: 18, color: c.muted),
+            ],
           ),
         ),
       ),

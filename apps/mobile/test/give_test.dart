@@ -108,6 +108,7 @@ void main() {
     expect(find.text('Offrir un objet'), findsOneWidget);
     expect(find.text('Donner de l\'argent'), findsOneWidget);
     expect(find.text('Aider chaque mois'), findsOneWidget);
+    await see(tester, find.text('Donner du temps'));
     expect(find.text('Donner du temps'), findsOneWidget);
     await see(tester, find.text('Aider à plusieurs'));
     expect(find.text('Aider à plusieurs'), findsOneWidget);
@@ -115,7 +116,7 @@ void main() {
 
   testWidgets('Bénin: relay point, a day, review, sent', (tester) async {
     await openHelp(tester);
-    expect(find.text('Que pouvez-vous offrir ?'), findsOneWidget);
+    expect(find.text('Qu\'est-ce que vous offrez ?'), findsOneWidget);
     // Nothing chosen: no way forward.
     FilledButton cont() => tester.widget<FilledButton>(
       find.ancestor(
@@ -130,21 +131,18 @@ void main() {
     expect(find.textContaining('≈'), findsNothing);
     await next(tester);
 
-    expect(
-      find.text('Comment vos articles vont-ils voyager ?'),
-      findsOneWidget,
-    );
+    expect(find.text('Comment ça voyage ?'), findsOneWidget);
     expect(find.text('Au point relais Lia de Fidjrossè'), findsOneWidget);
     expect(find.text('Je le remets moi-même'), findsOneWidget);
     expect(find.text('Colis groupé depuis la France'), findsNothing);
     await next(tester);
 
-    expect(find.text('Quand pouvez-vous déposer ?'), findsOneWidget);
+    expect(find.text('Quand le déposer ?'), findsOneWidget);
     expect(find.text('Le matin, de 9 h à 12 h'), findsOneWidget);
     await tapOn(tester, find.text('L\'après-midi, de 14 h à 18 h'));
     await next(tester);
 
-    expect(find.text('Tout est bon ?'), findsOneWidget);
+    expect(find.text('Votre proposition'), findsOneWidget);
     expect(find.text('1 cahier'), findsOneWidget);
     await see(tester, find.text('Livré à l\'association chaque jeudi'));
     expect(find.text('Livré à l\'association chaque jeudi'), findsOneWidget);
@@ -175,7 +173,7 @@ void main() {
     await next(tester);
     await tapOn(tester, find.text('Je le remets moi-même'));
     await next(tester);
-    expect(find.text('Quand pouvez-vous passer ?'), findsOneWidget);
+    expect(find.text('Quand passer ?'), findsOneWidget);
     await next(tester);
     expect(find.text('Je le remets moi-même'), findsOneWidget);
   });
@@ -194,12 +192,6 @@ void main() {
     await see(tester, find.text('Je viens au Bénin'));
     expect(find.text('Je viens au Bénin'), findsOneWidget);
     expect(find.text('Au point relais Lia de Fidjrossè'), findsNothing);
-    expect(
-      find.text(
-        'Les frais de transport sont indiqués avant de valider. La valise solidaire est gratuite.',
-      ),
-      findsOneWidget,
-    );
     await next(tester);
 
     expect(find.text('Choisissez un départ'), findsOneWidget);
@@ -208,7 +200,7 @@ void main() {
     expect(find.text('180 kg encore disponibles'), findsOneWidget);
     await next(tester);
 
-    expect(find.text('Où déposer votre colis ?'), findsOneWidget);
+    expect(find.text('Où le déposer ?'), findsOneWidget);
     expect(find.text('Afro Market, 12 rue Myrha'), findsOneWidget);
     await see(tester, find.textContaining('Lyon 7e'));
     expect(find.textContaining('Lyon 7e'), findsOneWidget);
@@ -224,7 +216,7 @@ void main() {
     expect(price('21 €'), findsOneWidget);
     await next(tester);
 
-    expect(find.text('Tout est bon ?'), findsOneWidget);
+    expect(find.text('Votre proposition'), findsOneWidget);
     await see(tester, price('transport 21 €', contains: true));
     expect(price('transport 21 €', contains: true), findsOneWidget);
     await engageAndSend(tester);
@@ -264,7 +256,7 @@ void main() {
     await see(tester, find.text('Je viens au Bénin'));
     await tapOn(tester, find.text('Je viens au Bénin'));
     await next(tester);
-    expect(find.text('Quand venez-vous au Bénin ?'), findsOneWidget);
+    expect(find.text('Vous venez quand ?'), findsOneWidget);
     expect(find.text('Arrivée'), findsOneWidget);
     await next(tester);
     expect(find.text('Pendant votre séjour'), findsOneWidget);
@@ -300,8 +292,8 @@ void main() {
       await tester.pump();
     }
     await settle(tester);
-    expect(find.text('14'), findsOneWidget); // 14 notebooks are missing
-    expect(find.text('Il en manque 14'), findsOneWidget);
+    expect(find.text('13'), findsOneWidget); // 13 notebooks are missing
+    expect(find.text('Il en manque 13'), findsOneWidget);
   });
 
   testWidgets('something else can be added, then removed', (tester) async {
@@ -320,12 +312,9 @@ void main() {
     await openHelp(tester);
     await addOneNotebook(tester);
     await next(tester);
-    expect(
-      find.text('Comment vos articles vont-ils voyager ?'),
-      findsOneWidget,
-    );
+    expect(find.text('Comment ça voyage ?'), findsOneWidget);
     await tapOn(tester, find.byTooltip('Retour'));
-    expect(find.text('Que pouvez-vous offrir ?'), findsOneWidget);
+    expect(find.text('Qu\'est-ce que vous offrez ?'), findsOneWidget);
     expect(find.text('1 article'), findsOneWidget);
   });
 
@@ -337,20 +326,20 @@ void main() {
     await next(tester);
     await next(tester);
     await next(tester);
-    expect(find.text('Tout est bon ?'), findsOneWidget);
+    expect(find.text('Votre proposition'), findsOneWidget);
     await tapOn(tester, find.text('Modifier').first);
-    expect(find.text('Que pouvez-vous offrir ?'), findsOneWidget);
+    expect(find.text('Qu\'est-ce que vous offrez ?'), findsOneWidget);
     expect(find.text('1 article'), findsOneWidget);
   });
 
   testWidgets('in English', (tester) async {
     await openHelp(tester, country: 'FR', locale: 'en');
-    expect(find.text('What can you give?'), findsOneWidget);
+    expect(find.text('What are you giving?'), findsOneWidget);
     await tester.tap(plus.first);
     await settle(tester);
     expect(find.text('1 item · ≈ 1 kg'), findsOneWidget);
     await tapOn(tester, find.text('Continue'));
-    expect(find.text('How will your items travel?'), findsOneWidget);
+    expect(find.text('How does it travel?'), findsOneWidget);
     expect(find.text('Grouped parcel from France'), findsOneWidget);
   });
 }

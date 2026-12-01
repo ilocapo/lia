@@ -281,68 +281,79 @@ class _HeroCard extends StatelessWidget {
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onOpen,
-        child: LiaMotif(
-          tone: MotifTone.jaune,
-          child: Stack(
+        child: Padding(
+          padding: const EdgeInsets.all(22),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.all(20),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.needOfDay(need.city),
-                      style: LiaText.body(size: 13, weight: 600, color: ink),
-                    ),
-                    const SizedBox(height: 14),
-                    ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 240),
+              Text(
+                l.needOfDay(need.city),
+                style: LiaText.body(size: 13, weight: 600, color: ink),
+              ),
+              const SizedBox(height: 6),
+              // The number is the headline: how many are still missing.
+              Row(
+                crossAxisAlignment: CrossAxisAlignment.end,
+                children: [
+                  Text(
+                    '${need.missing}',
+                    style: LiaText.display(
+                      size: 92,
+                      letterSpacing: -4,
+                      height: 0.95,
+                    ).copyWith(color: ink),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 10),
                       child: Text(
-                        l.needHeroTitle(
-                          need.missing,
-                          need.unitPlural,
-                          need.orgShortName,
-                        ),
-                        style: LiaText.display(size: 27).copyWith(color: ink),
+                        l.needHeroRest(need.unitPlural, need.orgShortName),
+                        style: LiaText.display(
+                          size: 22,
+                          weight: 700,
+                          letterSpacing: -0.2,
+                          height: 1.05,
+                        ).copyWith(color: ink),
                       ),
                     ),
-                    const SizedBox(height: 14),
-                    ThreadProgress(
-                      have: need.received,
-                      want: need.wanted,
-                      height: 12,
-                      fillColor: ink,
-                      trackColor: ink.withValues(alpha: 0.2),
-                      semanticsLabel: '${need.received} / ${need.wanted}',
+                  ),
+                ],
+              ),
+              const SizedBox(height: 14),
+              ThreadProgress(
+                have: need.received,
+                want: need.wanted,
+                height: 12,
+                fillColor: ink,
+                trackColor: ink.withValues(alpha: 0.2),
+                semanticsLabel: '${need.received} / ${need.wanted}',
+              ),
+              const SizedBox(height: 14),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l.needHeroProgress(need.received, need.missing),
+                      style: LiaText.body(
+                        size: 13,
+                        height: 18 / 13,
+                        color: ink,
+                      ),
                     ),
-                    const SizedBox(height: 14),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            l.needHeroProgress(need.received, need.missing),
-                            style: LiaText.body(
-                              size: 13,
-                              height: 18 / 13,
-                              color: ink,
-                            ),
-                          ),
-                        ),
-                        FilledButton(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: ink,
-                            foregroundColor: LiaColors.light.paper,
-                            minimumSize: const Size(0, 44),
-                            padding: const EdgeInsets.symmetric(horizontal: 18),
-                            textStyle: LiaText.body(size: 14, weight: 600),
-                          ),
-                          onPressed: onHelp,
-                          child: Text(l.helpButton),
-                        ),
-                      ],
+                  ),
+                  FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: ink,
+                      foregroundColor: LiaColors.light.paper,
+                      minimumSize: const Size(0, 44),
+                      padding: const EdgeInsets.symmetric(horizontal: 18),
+                      textStyle: LiaText.body(size: 14, weight: 600),
                     ),
-                  ],
-                ),
+                    onPressed: onHelp,
+                    child: Text(l.helpButton),
+                  ),
+                ],
               ),
             ],
           ),

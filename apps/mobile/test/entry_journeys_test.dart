@@ -149,7 +149,7 @@ void main() {
       await tapOn(tester, find.text('Découvrir sans compte'));
       await settle(tester);
       expect(find.text('Vous découvrez Lia sans compte.'), findsOneWidget);
-      expect(find.text('14 cahiers pour Les Colombes'), findsOneWidget);
+      expect(find.text('cahiers pour Les Colombes'), findsOneWidget);
 
       await tapOn(tester, find.text("J'aide"));
       await settle(tester);

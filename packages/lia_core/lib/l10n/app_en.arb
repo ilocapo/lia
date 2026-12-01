@@ -8,7 +8,6 @@
   "offlineMessage": "No connection right now. Check your network, then try again.",
   "genericError": "That didn't work. Please try again in a moment.",
   "comingSoon": "This screen is coming soon.",
-
   "brandTagline": "Every gesture counts, at your own pace.",
   "splashGetStarted": "Commencer · Get started",
   "splashSkipHint": "Tap the screen to skip",
@@ -29,7 +28,6 @@
   "textSizeNormal": "Normal",
   "textSizeLarge": "Large",
   "textSizeExtraLarge": "Extra large",
-
   "welcomeEyebrow": "Welcome to Lia",
   "welcomeTitle": "Real needs, gestures that count.",
   "welcomeBody": "Orphanages and local associations in Benin, each one visited by our team. See exactly what they need and help however you can, from near or far.",
@@ -37,7 +35,6 @@
   "welcomeHaveAccount": "I already have an account",
   "welcomeGuest": "Look around first",
   "welcomeAssociation": "Are you an association?",
-
   "installTitle": "Keep Lia on your phone",
   "installBody": "Add Lia to your home screen: you find it again in one tap, like an app. Nothing to download from a store.",
   "installButton": "Install Lia",
@@ -52,7 +49,7 @@
   "installDoneTitle": "All done!",
   "installDoneBody": "Lia is on your home screen. Open it from there whenever you like.",
   "installStepNumber": "Step {number}",
-  "demoNote": "Demo version: the associations and needs shown are examples.",
+  "demoNote": "Examples for the demo.",
   "exploreTitle": "Explore",
   "exploreSearchHint": "A need, a city…",
   "exploreSearchClear": "Clear the search",
@@ -95,7 +92,7 @@
   "linkStepDelivered": "Handed to the association",
   "helpContext": "For {org}",
   "helpTitle": "How would you like to help?",
-  "helpSub": "Every gesture counts just as much.",
+  "helpSub": "",
   "helpObjectTitle": "Give an object",
   "helpObjectBody": "Notebooks, clothes, equipment: what is really missing, new or in very good condition.",
   "helpMoneyTitle": "Give money",
@@ -112,7 +109,7 @@
   "giveStepDeparture": "Departure",
   "giveStepReview": "Review",
   "giveStepOf": "Step {n} of {total}",
-  "giveWhatTitle": "What can you give?",
+  "giveWhatTitle": "What are you giving?",
   "giveMissing": "{count} still missing",
   "giveLess": "One less",
   "giveMore": "One more",
@@ -126,7 +123,7 @@
   "giveGood": "Very good condition",
   "giveItemsCount": "{count, plural, =1{1 item} other{{count} items}}",
   "giveKgApprox": "≈ {kg} kg",
-  "giveHowTitle": "How will your items travel?",
+  "giveHowTitle": "How does it travel?",
   "modeRelayTitle": "At the Lia relay point in Fidjrossè",
   "modeRelayBody": "Open Monday to Saturday, 9 am to 6 pm. Our team delivers to the association every Thursday.",
   "modeInPersonTitle": "I hand it over myself",
@@ -139,11 +136,10 @@
   "modeCoachBody": "You drop it at the Agbalépédogan coach station. It arrives the next day at the Cotonou relay.",
   "modeTripTitle": "I am coming to Benin",
   "modeTripBody": "You hand over your items yourself during your stay, by appointment.",
-  "giveHowTip": "Transport costs are shown before you confirm. The solidarity suitcase is free.",
   "giveDepartureTitle": "Choose a departure",
-  "giveDepSubGrouped": "One flight a month, and a container every quarter for large volumes.",
-  "giveDepSubSuitcase": "Travellers going to Benin who offer their spare kilos.",
-  "giveDepSubCoach": "The coach leaves Lomé twice a week.",
+  "giveDepSubGrouped": "One flight a month.",
+  "giveDepSubSuitcase": "Travellers going to Benin.",
+  "giveDepSubCoach": "Two departures a week.",
   "giveDeposit": "Drop-off",
   "giveDeparture": "Departure",
   "giveArrival": "Arrival",
@@ -151,7 +147,7 @@
   "giveFree": "Free",
   "givePerKg": "{price} per kilo",
   "givePerParcel": "{price} per parcel",
-  "giveDropTitle": "Where to drop your parcel?",
+  "giveDropTitle": "Where to drop it?",
   "giveDropSub": "Drop it off before {date}.",
   "giveMeetTitle": "Meet {who}",
   "giveMeetSub": "{route} · {date}. {who} will write to you to set a meeting before {deadline}.",
@@ -168,13 +164,12 @@
   "giveTodo1": "A closed box or bag, 20 kg at most",
   "giveTodo2": "The code written on the box: we give it to you at the end",
   "giveTodo3": "No liquids, medicines, batteries or food",
-  "giveTripTitle": "When are you coming to Benin?",
+  "giveTripTitle": "When are you coming?",
   "giveTripSub": "The association will suggest a meeting during your stay.",
   "giveArrivalDate": "Arrival",
   "giveDepartureDate": "Departure",
-  "giveTripTip": "During the holidays, tell us early: many families come in December.",
-  "giveWhenDropTitle": "When can you drop it off?",
-  "giveWhenVisitTitle": "When can you come by?",
+  "giveWhenDropTitle": "When to drop it?",
+  "giveWhenVisitTitle": "When to come by?",
   "giveWhenRelaySub": "Fidjrossè relay point",
   "giveWhenVisitSub": "At the association. The manager confirms within 24 hours.",
   "giveDay": "Day",
@@ -183,9 +178,8 @@
   "giveMorningSub": "The team is there all the time",
   "giveAfternoon": "In the afternoon, 2 pm to 6 pm",
   "giveAfternoonSub": "A bit busier at the end of the day",
-  "giveReminderTip": "We send you a reminder the day before.",
   "giveToday": "Today",
-  "giveReviewTitle": "All good?",
+  "giveReviewTitle": "Your offer",
   "giveRowWhat": "What",
   "giveRowHow": "How",
   "giveRowWhen": "When",
@@ -216,9 +210,17 @@
   "trustStep4Title": "The follow-up",
   "trustStep4Body": "Needs are reviewed every month. Every money donation must be justified by an invoice within 7 days.",
   "trustTip": "If an association does not respect these rules, it is suspended and the donors concerned are told.",
-
   "guideStep": "Step {current} of {total}",
-  "@guideStep": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@guideStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "guideSkip": "Skip",
   "guideNext": "Next",
   "guidePrevious": "Previous step",
@@ -252,7 +254,6 @@
   "guideReceipt": "Receipt within 7 days",
   "guideReceiptSub": "for every money gift",
   "guideAdvisor": "An advisor on WhatsApp",
-
   "signInTitleSignup": "Create your account",
   "signInSubSignup": "Pick whatever is easiest for you. No password.",
   "signInTitleLogin": "Good to see you again",
@@ -279,20 +280,36 @@
   "noAccountYet": "No account yet?",
   "createAccountLink": "Create one",
   "tooManyRequests": "Too many requests at once. Wait a minute, then try again.",
-
   "codeTitle": "Enter the code",
   "codeSubtitle": "Emailed to {email}.",
-  "@codeSubtitle": {"placeholders": {"email": {"type": "String"}}},
+  "@codeSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "codeDigit": "Digit {n}",
-  "@codeDigit": {"placeholders": {"n": {"type": "int"}}},
+  "@codeDigit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "codeWrong": "This code doesn't match. Check the email, or ask for a new code.",
   "codeResendIn": "Nothing yet? New code in {time}",
-  "@codeResendIn": {"placeholders": {"time": {"type": "String"}}},
+  "@codeResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "codeResend": "Send a new code",
   "codeResent": "New code sent.",
   "codeCheckSpam": "Check your spam folder too.",
   "codeLocalHint": "Test version: emails arrive in Mailpit (http://localhost:54324 on the Mac).",
-
   "profileTitle": "Nice to meet you",
   "profileSubtitle": "Two quick questions, that's all.",
   "firstNameLabel": "Your first name",
@@ -303,7 +320,6 @@
   "cityPlaceholder": "For example: Paris",
   "adultLabel": "I am 18 or older",
   "adultMissing": "Lia is for people aged 18 and over. Tick the box if that's you.",
-
   "notifTitle": "Shall we keep you posted?",
   "notifBody": "When the association accepts, when your parcel leaves, when the photo arrives. Never more than one message a day, never at night.",
   "notifNewsTitle": "News from Lia by email",
@@ -312,7 +328,6 @@
   "notifStatsSub": "To improve the app. Optional.",
   "notifAllow": "Turn on notifications",
   "notifLater": "Not now",
-
   "tabHome": "Home",
   "tabExplore": "Explore",
   "tabNews": "News",
@@ -321,34 +336,74 @@
   "messages": "Messages",
   "notifications": "Notifications",
   "homeHello": "Hello {name}",
-  "@homeHello": {"placeholders": {"name": {"type": "String"}}},
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeHelloGuest": "Hello",
   "guestRibbon": "You are looking around without an account.",
   "guestRibbonButton": "Create account",
   "guestToast": "Look around freely. We'll only ask for an account when you want to help.",
   "needOfDay": "Need of the day · {city}",
-  "@needOfDay": {"placeholders": {"city": {"type": "String"}}},
+  "@needOfDay": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
+  "needHeroRest": "{unit} for {org}",
   "needHeroTitle": "{count} {unit} for {org}",
-  "@needHeroTitle": {"placeholders": {"count": {"type": "int"}, "unit": {"type": "String"}, "org": {"type": "String"}}},
+  "@needHeroTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "org": {
+        "type": "String"
+      }
+    }
+  },
   "needHeroProgress": "{have} already offered\n{missing} still missing",
-  "@needHeroProgress": {"placeholders": {"have": {"type": "int"}, "missing": {"type": "int"}}},
+  "@needHeroProgress": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
   "whatIsMissing": "What's missing",
   "seeAll": "See all",
   "homeLoadError": "The home screen could not load.",
-
   "tour1": "This is a real need, checked by our team. Tap \"I'll help\" to offer what's missing.",
   "tour2": "Browse by category: school supplies, clothes, hygiene, digital, skills.",
   "tour3": "The yellow + button: help at any time, from any screen.",
   "tour4": "In \"Me\": your gifts, step-by-step tracking, receipts and settings.",
   "tourCounter": "{n} / {total}",
-  "@tourCounter": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@tourCounter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "tourDone": "Got it",
   "tourEndToast": "You can replay this tour from Me, then Help.",
-
   "askAccountTitle": "To help, create your account",
   "askAccountMeTitle": "Your space comes with your account",
   "askAccountBody": "One minute, no password. The association will know whom to thank, and you can follow your gift all the way.",
-
   "assoEntryTitle": "Your association and Lia",
   "assoEntrySubtitle": "To protect donors, our team adds every association itself, after a visit on site.",
   "assoInvitedTitle": "I received an invitation",
@@ -382,7 +437,6 @@
   "assoSentStep2": "A visit on site, with the manager",
   "assoSentStep3": "A WhatsApp message with your code to activate your space",
   "assoSentBack": "Back to the start",
-
   "adminTitle": "Lia · Team",
   "adminSubtitle": "The Lia team back-office arrives in phase 9."
 }

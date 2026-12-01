@@ -44,6 +44,19 @@ Ce fichier dit comment la marque est appliquée dans le code et ce qu'il ne faut
 - Sources SVG dans `assets/illustrations/src` (non embarquées dans l'app). Les images de l'app en sont tirées : `tools/render-illustrations.js` (Playwright), puis conversion en WebP sans perte.
 - Règle des photos : voir plus haut. Une illustration n'est jamais un enfant.
 
+## Éviter l'effet « fait par une IA »
+
+Retour de l'équipe du 1er décembre 2026 : l'app faisait trop générique. Règles qui en découlent :
+
+- **Une carte, pas dix.** Pas de pile de cartes blanches à bord fin et pastille d'icône. Une liste se fait avec un simple filet entre les lignes. Une carte (en mangue) est réservée au seul élément à mettre en avant (le premier résultat, « Offrir un objet », le besoin du jour).
+- **Les objets sont posés sur la page**, un peu de travers (`LiaObject`), sans tuile derrière. `IllustrationPlate` n'est plus utilisé dans les listes.
+- **Pas d'encadré gris avec un « i »**, pas de sous-titre sous chaque titre. Si une information compte, elle va dans la phrase qui la porte.
+- **Un écran ne ressemble pas au précédent.** Un grand chiffre (le nombre qui manque), une grande illustration qui déborde, une phrase en grand : on varie.
+- **Le motif seulement à deux endroits** : l'écran de bienvenue et « Le lien est fait ». Pas de papier peint sur les cartes ni les bandeaux.
+- **Des mots de personnes** : la phrase de la responsable (le champ « note » d'un besoin) en grand, signée de son nom. Des chiffres qui ne sont pas tous ronds.
+- **Pas de compteur « Étape 3 sur 4 »** quand la barre du haut le dit déjà.
+- **La mention de démonstration** (sans base de données) est une ligne discrète en bas de page.
+
 ## Structure des écrans
 
 Le brand book sert à appliquer le style. La structure des écrans (onglets, accueil, parcours) suit le prototype du projet (`docs/lia-prototype.html`) et `docs/ECRANS.md`, pas les maquettes du brand book.

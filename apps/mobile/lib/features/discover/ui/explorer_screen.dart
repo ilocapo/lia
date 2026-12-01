@@ -10,7 +10,7 @@ import '../data/discover_repository.dart';
 import 'verified_badge.dart';
 
 /// Explore: search, city, category and "verified only" filters, then the
-/// associations. The map view comes later in phase 4.
+/// associations. The first one is shown big, the others as a plain list.
 class ExplorerScreen extends ConsumerStatefulWidget {
   const ExplorerScreen({super.key, this.initialCategory});
 
@@ -99,10 +99,6 @@ class _ExplorerScreenState extends ConsumerState<ExplorerScreen> {
                   style: theme.textTheme.headlineLarge,
                 ),
               ),
-              if (!LiaEnv.hasSupabase) ...[
-                const SizedBox(height: 8),
-                Text(l.demoNote, style: theme.textTheme.bodySmall),
-              ],
               const SizedBox(height: 16),
               TextField(
                 controller: _search,
@@ -154,7 +150,7 @@ class _ExplorerScreenState extends ConsumerState<ExplorerScreen> {
                 value: _verifiedOnly,
                 onChanged: (v) => setState(() => _verifiedOnly = v),
               ),
-              if (categoryName != null) ...[
+              if (categoryName != null)
                 Align(
                   alignment: Alignment.centerLeft,
                   child: Padding(
@@ -166,8 +162,7 @@ class _ExplorerScreenState extends ConsumerState<ExplorerScreen> {
                     ),
                   ),
                 ),
-              ],
-              const SizedBox(height: 8),
+              const SizedBox(height: 12),
               associations.when(
                 loading: () => const _Skeletons(),
                 error: (_, _) => _ErrorCard(
@@ -195,17 +190,22 @@ class _ExplorerScreenState extends ConsumerState<ExplorerScreen> {
                           ),
                         ),
                       ),
-                      for (var i = 0; i < shown.length; i++)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 12),
-                          child: i == 0
-                              ? _BigCard(shown[i])
-                              : _RowCard(shown[i], odd: i.isOdd),
-                        ),
+                      _Feature(shown.first),
+                      for (var i = 1; i < shown.length; i++)
+                        _Row(shown[i], tilt: i.isOdd ? -0.06 : 0.05),
                     ],
                   );
                 },
               ),
+              if (!LiaEnv.hasSupabase)
+                Padding(
+                  padding: const EdgeInsets.only(top: 24),
+                  child: Text(
+                    l.demoNote,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
             ],
           ),
         ),
@@ -217,9 +217,13 @@ class _ExplorerScreenState extends ConsumerState<ExplorerScreen> {
 void _open(BuildContext context, Association a) =>
     context.push(Routes.association(a.slug));
 
-/// The first result, with its pictures on a yellow or plate background.
-class _BigCard extends StatelessWidget {
-  const _BigCard(this.a);
+/// "14 cahiers · 8 paires": what is missing, as plain text.
+String _missing(Association a) =>
+    a.needs.map((n) => n.missingLabel).join(' · ');
+
+/// The first result: one mango block, objects put down on it.
+class _Feature extends StatelessWidget {
+  const _Feature(this.a);
 
   final Association a;
 
@@ -228,94 +232,82 @@ class _BigCard extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final c = context.colors;
     final pictures = a.pictures;
+    const tilts = [-0.12, 0.08, -0.04];
     return Semantics(
       button: true,
       child: Material(
-        color: c.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: c.line),
-        ),
+        color: c.sun,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
         clipBehavior: Clip.antiAlias,
         child: InkWell(
           onTap: () => _open(context, a),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Container(
-                height: 128,
-                width: double.infinity,
-                color: a.verified && a.slug == 'les-colombes' ? c.sun : c.plate,
-                padding: const EdgeInsets.only(top: 14),
-                child: ExcludeSemantics(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      for (var j = 0; j < pictures.length; j++)
-                        Transform.translate(
-                          offset: Offset(0, [6.0, 12.0, 8.0][j]),
-                          child: Transform.rotate(
-                            angle: [-0.1, 0.07, -0.03][j],
-                            child: Image.asset(
-                              pictures[j].asset,
-                              package: 'lia_core',
-                              height: [100.0, 84.0, 92.0][j],
-                            ),
-                          ),
+              SizedBox(
+                height: 132,
+                child: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    for (var j = 0; j < pictures.length; j++)
+                      Positioned(
+                        left: 20 + j * 92.0,
+                        bottom: -14.0 + (j.isOdd ? 8 : 0),
+                        child: LiaObject(
+                          pictures[j],
+                          size: [118.0, 98.0, 108.0][j],
+                          angle: tilts[j],
                         ),
-                    ],
-                  ),
+                      ),
+                  ],
                 ),
               ),
               Padding(
-                padding: const EdgeInsets.fromLTRB(16, 14, 16, 16),
+                padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(
-                          child: Text(
-                            a.name,
-                            style: LiaText.display(
-                              size: 19,
-                              letterSpacing: -0.5,
-                            ),
-                          ),
-                        ),
-                        if (a.verified) const VerifiedBadge(),
-                      ],
+                    Text(
+                      a.name,
+                      style: LiaText.display(
+                        size: 24,
+                        letterSpacing: -0.4,
+                      ).copyWith(color: c.onSun),
                     ),
-                    const SizedBox(height: 6),
+                    const SizedBox(height: 4),
                     Text(
                       [
                         a.place,
                         if (a.beneficiaries != null) a.beneficiaries!,
                       ].join(' · '),
-                      style: LiaText.body(size: 13, color: c.muted),
+                      style: LiaText.body(size: 14, color: c.onSun),
                     ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 6,
-                      runSpacing: 6,
+                    const SizedBox(height: 12),
+                    Row(
                       children: [
-                        for (var j = 0; j < a.needs.length; j++)
-                          _Tag(a.needs[j].missingLabel, highlight: j == 0),
+                        Expanded(
+                          child: Text(
+                            _missing(a),
+                            style: LiaText.body(
+                              size: 14,
+                              weight: 700,
+                              color: c.onSun,
+                            ),
+                          ),
+                        ),
+                        if (a.verified)
+                          const VerifiedBadge()
+                        else
+                          Text(
+                            l.visitPlanned,
+                            style: LiaText.body(
+                              size: 12,
+                              weight: 700,
+                              color: c.onSun,
+                            ),
+                          ),
                       ],
                     ),
-                    if (!a.verified) ...[
-                      const SizedBox(height: 8),
-                      Text(
-                        l.visitPlanned,
-                        style: LiaText.body(
-                          size: 12,
-                          weight: 600,
-                          color: c.ink,
-                        ),
-                      ),
-                    ],
                   ],
                 ),
               ),
@@ -327,11 +319,12 @@ class _BigCard extends StatelessWidget {
   }
 }
 
-class _RowCard extends StatelessWidget {
-  const _RowCard(this.a, {required this.odd});
+/// The other results: no box, no tile, just a line between them.
+class _Row extends StatelessWidget {
+  const _Row(this.a, {required this.tilt});
 
   final Association a;
-  final bool odd;
+  final double tilt;
 
   @override
   Widget build(BuildContext context) {
@@ -339,93 +332,46 @@ class _RowCard extends StatelessWidget {
     final c = context.colors;
     return Semantics(
       button: true,
-      child: Material(
-        color: c.card,
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
-          side: BorderSide(color: c.line),
-        ),
-        child: InkWell(
-          customBorder: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(24),
+      child: InkWell(
+        onTap: () => _open(context, a),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          decoration: BoxDecoration(
+            border: Border(bottom: BorderSide(color: c.line)),
           ),
-          onTap: () => _open(context, a),
-          child: Padding(
-            padding: const EdgeInsets.all(12),
-            child: Row(
-              children: [
-                IllustrationPlate(
-                  a.pictures.first,
-                  size: 68,
-                  radius: odd ? 22 : 18,
+          child: Row(
+            children: [
+              LiaObject(a.pictures.first, size: 64, angle: tilt),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      a.name,
+                      style: LiaText.display(
+                        size: 18,
+                        weight: 700,
+                        letterSpacing: -0.2,
+                      ).copyWith(color: c.ink),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      a.verified ? a.place : '${a.place} · ${l.visitPlanned}',
+                      style: LiaText.body(size: 13, color: c.muted),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      _missing(a),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: LiaText.body(size: 13, weight: 600, color: c.ink),
+                    ),
+                  ],
                 ),
-                const SizedBox(width: 14),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        a.name,
-                        style: LiaText.body(
-                          size: 15,
-                          weight: 700,
-                          color: c.ink,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        a.place,
-                        style: LiaText.body(size: 13, color: c.muted),
-                      ),
-                      const SizedBox(height: 4),
-                      Text(
-                        [
-                          if (!a.verified) l.visitPlanned,
-                          a.needs.map((n) => n.label).join(', '),
-                        ].join(' · '),
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: LiaText.body(
-                          size: 12,
-                          weight: 500,
-                          color: c.ink,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                LiaIcon(LiaIconPaths.caret, size: 18, color: c.muted),
-              ],
-            ),
+              ),
+            ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Tag extends StatelessWidget {
-  const _Tag(this.text, {this.highlight = false});
-
-  final String text;
-  final bool highlight;
-
-  @override
-  Widget build(BuildContext context) {
-    final c = context.colors;
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-      decoration: BoxDecoration(
-        color: highlight ? c.sun : Colors.transparent,
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: highlight ? c.sun : c.line2),
-      ),
-      child: Text(
-        text,
-        style: LiaText.body(
-          size: 12,
-          weight: 600,
-          color: highlight ? c.onSun : c.ink,
         ),
       ),
     );
@@ -438,20 +384,20 @@ class _Skeletons extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final c = context.colors;
-    Widget box(double h) => Container(
+    Widget box(double h, double r) => Container(
       height: h,
       decoration: BoxDecoration(
         color: c.soft,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: BorderRadius.circular(r),
       ),
     );
     return Column(
       children: [
-        box(210),
-        const SizedBox(height: 12),
-        box(92),
-        const SizedBox(height: 12),
-        box(92),
+        box(230, 28),
+        const SizedBox(height: 16),
+        box(64, 12),
+        const SizedBox(height: 16),
+        box(64, 12),
       ],
     );
   }
@@ -471,11 +417,7 @@ class _Empty extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 24, 10, 0),
       child: Column(
         children: [
-          const IllustrationPlate(
-            LiaIllustration.etiquette,
-            size: 96,
-            radius: 28,
-          ),
+          const LiaObject(LiaIllustration.etiquette, size: 110, angle: 0.1),
           const SizedBox(height: 14),
           Text(
             l.exploreEmptyTitle(query ?? l.exploreEmptyFilters),
@@ -504,25 +446,16 @@ class _ErrorCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context);
-    final c = context.colors;
     final theme = Theme.of(context);
-    return Container(
-      padding: const EdgeInsets.all(22),
-      decoration: BoxDecoration(
-        color: c.card,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: c.line),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(l.exploreErrorTitle, style: theme.textTheme.headlineMedium),
-          const SizedBox(height: 8),
-          Text(l.exploreErrorBody, style: theme.textTheme.bodyMedium),
-          const SizedBox(height: 14),
-          FilledButton(onPressed: onRetry, child: Text(l.retry)),
-        ],
-      ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(l.exploreErrorTitle, style: theme.textTheme.headlineMedium),
+        const SizedBox(height: 8),
+        Text(l.exploreErrorBody, style: theme.textTheme.bodyMedium),
+        const SizedBox(height: 14),
+        FilledButton(onPressed: onRetry, child: Text(l.retry)),
+      ],
     );
   }
 }
