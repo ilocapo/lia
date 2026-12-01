@@ -90,6 +90,10 @@ update public.profiles set role = 'admin'
 where id = (select id from auth.users where email = 'VOTRE@ADRESSE');
 ```
 
+## État de lia-dev (décembre 2026)
+- Projet Supabase `lia-dev` créé ; ses deux valeurs publiques sont enregistrées comme variables Actions du dépôt (`SUPABASE_URL`, `SUPABASE_ANON_KEY`).
+- Supabase impose un SMTP personnalisé pour modifier les modèles d'e-mail : Resend branché (`smtp.resend.com`, port 465). Sans domaine, Resend n'envoie qu'à l'adresse du compte Resend.
+
 ## Ce qui ne marchera pas, et pourquoi
 
 **Tant que `lia-dev` n'existe pas** (ou que les deux variables manquent) :
