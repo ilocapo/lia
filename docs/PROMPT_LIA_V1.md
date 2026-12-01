@@ -249,9 +249,19 @@ Au minimum : profils (rôle `donor`, `org_member`, `admin` ; langue, pays, taill
 8. **Association** : demande pour rejoindre, activation, charte, guide, tous les écrans du quotidien.
 9. **Back-office** complet (rôle `admin`), avec le circuit d'ajout des associations, le compte géré, l'expiration des vérifications et le suivi d'accompagnement.
 10. **Pages web** : légales, `/don`, partages, suppression de compte.
+11. **Notifications** : push web (Firebase Cloud Messaging + service worker), e-mails (Resend) comme canal de secours principal, rappels mensuels, heures calmes.
+12. **Finitions et PWA** : manifeste PWA, icônes, mode hors connexion, test de performance sur réseau lent, animations, accessibilité, tests de bout en bout, relecture de tous les textes FR et EN contre le prototype. Écran « Installer Lia sur votre téléphone ».
+13. **Mise en production (web)** : Cloudflare Pages, nom de domaine, projet Supabase `lia-prod`, `docs/MISE_EN_PROD.md` pas à pas. Repoussé à « plus tard » : Codemagic, TestFlight, signature Android, fiches des stores (`docs/STORES.md`).
+
+> **Mise à jour du 2026-12-01 : lancement web-first (PWA).** Les phases 11, 12 et 13 ci-dessus remplacent l'ancien plan (voir `docs/DECISIONS.md`). Les phases 1 à 10 sont inchangées. Les apps natives iOS et Android viennent plus tard.
+
+<details><summary>Ancien plan des phases 11 à 13 (conservé pour mémoire)</summary>
+
 11. **Notifications** : push, e-mails, rappels mensuels, heures calmes.
 12. **Finitions** : animations, accessibilité, hors connexion, tests de bout en bout, relecture de tous les textes FR et EN contre le prototype.
 13. **Mise en production** : projet Supabase `lia-prod`, domaines, signature Android, construction iOS sur mon Mac, fiches des stores, `docs/MISE_EN_PROD.md` pas à pas.
+
+</details>
 
 ---
 
