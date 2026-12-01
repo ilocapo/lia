@@ -75,47 +75,13 @@ class _AssociationScreenState extends ConsumerState<AssociationScreen> {
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          // Mango banner: the association's objects, put down on it.
-          Container(
-            height: 210,
-            width: double.infinity,
-            clipBehavior: Clip.none,
-            decoration: BoxDecoration(
-              color: c.sun,
-              borderRadius: const BorderRadius.vertical(
-                bottom: Radius.circular(32),
-              ),
-            ),
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                for (var j = 0; j < a.pictures.length; j++)
-                  Positioned(
-                    left: 24 + j * 104.0,
-                    bottom: -22.0 + (j.isOdd ? 10 : 0),
-                    child: LiaObject(
-                      a.pictures[j],
-                      size: [138.0, 112.0, 124.0][j],
-                      angle: [-0.1, 0.07, -0.04][j],
-                    ),
-                  ),
-                SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                    child: LiaIconButton(
-                      icon: LiaIconPaths.back,
-                      tooltip: l.back,
-                      onPressed: () => context.canPop()
-                          ? context.pop()
-                          : context.go(Routes.explore),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+          _Banner(
+            a,
+            onBack: () =>
+                context.canPop() ? context.pop() : context.go(Routes.explore),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(20, 40, 20, 24),
+            padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -474,6 +440,74 @@ class _Missing extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// The top of the page. With a photo: the place, and the association's first
+/// object put down on its lower edge. Without: a mango block with the objects.
+class _Banner extends StatelessWidget {
+  const _Banner(this.a, {required this.onBack});
+
+  final Association a;
+  final VoidCallback onBack;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    final c = context.colors;
+    final pictures = a.pictures;
+    final photo = a.photo;
+    const radius = BorderRadius.vertical(bottom: Radius.circular(32));
+    return SizedBox(
+      height: photo != null ? 262 : 232,
+      child: Stack(
+        clipBehavior: Clip.none,
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            top: 0,
+            height: photo != null ? 236 : 210,
+            child: ClipRRect(
+              borderRadius: radius,
+              child: photo != null
+                  ? KeyedSubtree(
+                      key: ValueKey('photo-${a.slug}'),
+                      child: LiaPhotoView(photo),
+                    )
+                  : ColoredBox(color: c.sun, child: const SizedBox.expand()),
+            ),
+          ),
+          if (photo == null)
+            for (var j = 0; j < pictures.length; j++)
+              Positioned(
+                left: 24 + j * 104.0,
+                bottom: 0.0 + (j.isOdd ? 12 : 0),
+                child: LiaObject(
+                  pictures[j],
+                  size: [138.0, 112.0, 124.0][j],
+                  angle: [-0.1, 0.07, -0.04][j],
+                ),
+              )
+          else
+            Positioned(
+              right: 22,
+              bottom: 0,
+              child: LiaObject(pictures.first, size: 104, angle: 0.09),
+            ),
+          SafeArea(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+              child: LiaIconButton(
+                icon: LiaIconPaths.back,
+                tooltip: l.back,
+                onPressed: onBack,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

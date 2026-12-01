@@ -1,3 +1,5 @@
+import 'package:lia_core/lia_core.dart';
+
 import 'association.dart';
 
 // Examples taken from the prototype (docs/lia-prototype.html) and from
@@ -6,6 +8,7 @@ import 'association.dart';
 final demoAssociations = <Association>[
   Association(
     slug: 'les-colombes',
+    photo: LiaPhoto.ecole,
     name: 'Orphelinat Les Colombes',
     shortName: 'Les Colombes',
     city: 'Abomey-Calavi',
@@ -61,6 +64,7 @@ final demoAssociations = <Association>[
   ),
   Association(
     slug: 'sainte-famille',
+    photo: LiaPhoto.tableau,
     name: 'Centre Sainte-Famille',
     shortName: 'Sainte-Famille',
     city: 'Cotonou',
@@ -103,6 +107,7 @@ final demoAssociations = <Association>[
   ),
   Association(
     slug: 'petites-mains',
+    photo: LiaPhoto.vetements,
     name: 'Les Petites Mains',
     shortName: 'Petites Mains',
     city: 'Cotonou',
@@ -130,6 +135,7 @@ final demoAssociations = <Association>[
   ),
   const Association(
     slug: 'saint-joseph',
+    photo: LiaPhoto.collecte,
     name: 'Foyer Saint-Joseph',
     shortName: 'Saint-Joseph',
     city: 'Porto-Novo',
@@ -156,6 +162,7 @@ final demoAssociations = <Association>[
   ),
   Association(
     slug: 'espoir-parakou',
+    photo: LiaPhoto.tissus,
     name: "Maison d'accueil Espoir",
     shortName: 'Espoir',
     city: 'Parakou',

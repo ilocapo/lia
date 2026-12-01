@@ -62,6 +62,7 @@ class Association {
     this.mission = const [],
     this.leadName,
     this.staffLabel,
+    this.photo,
   });
 
   final String slug;
@@ -81,6 +82,9 @@ class Association {
   final String? leadName;
   final String? staffLabel;
   final List<NeedLine> needs;
+
+  /// A photo of the place (null: the mango banner with the objects).
+  final LiaPhoto? photo;
 
   bool get verified => verifiedAt != null;
 

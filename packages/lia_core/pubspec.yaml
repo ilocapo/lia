@@ -29,6 +29,7 @@ flutter:
   assets:
     - assets/illustrations/
     - assets/brand/
+    - assets/photos/
   fonts:
     - family: Baloo2
       fonts:

@@ -244,35 +244,59 @@ class _Feature extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                height: 132,
-                child: Stack(
-                  clipBehavior: Clip.none,
-                  children: [
-                    for (var j = 0; j < pictures.length; j++)
-                      Positioned(
-                        left: 20 + j * 92.0,
-                        bottom: -14.0 + (j.isOdd ? 8 : 0),
-                        child: LiaObject(
-                          pictures[j],
-                          size: [118.0, 98.0, 108.0][j],
-                          angle: tilts[j],
+              if (a.photo != null)
+                SizedBox(
+                  height: 168,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      Positioned.fill(
+                        child: KeyedSubtree(
+                          key: ValueKey('photo-${a.slug}'),
+                          child: LiaPhotoView(a.photo!),
                         ),
                       ),
-                  ],
+                      Positioned(
+                        right: 18,
+                        bottom: -34,
+                        child: LiaObject(pictures.first, size: 96, angle: 0.1),
+                      ),
+                    ],
+                  ),
+                )
+              else
+                SizedBox(
+                  height: 132,
+                  child: Stack(
+                    clipBehavior: Clip.none,
+                    children: [
+                      for (var j = 0; j < pictures.length; j++)
+                        Positioned(
+                          left: 20 + j * 92.0,
+                          bottom: -14.0 + (j.isOdd ? 8 : 0),
+                          child: LiaObject(
+                            pictures[j],
+                            size: [118.0, 98.0, 108.0][j],
+                            angle: tilts[j],
+                          ),
+                        ),
+                    ],
+                  ),
                 ),
-              ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(20, 14, 20, 20),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text(
-                      a.name,
-                      style: LiaText.display(
-                        size: 24,
-                        letterSpacing: -0.4,
-                      ).copyWith(color: c.onSun),
+                    Padding(
+                      padding: EdgeInsets.only(right: a.photo != null ? 84 : 0),
+                      child: Text(
+                        a.name,
+                        style: LiaText.display(
+                          size: 24,
+                          letterSpacing: -0.4,
+                        ).copyWith(color: c.onSun),
+                      ),
                     ),
                     const SizedBox(height: 4),
                     Text(
@@ -417,7 +441,14 @@ class _Empty extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(10, 24, 10, 0),
       child: Column(
         children: [
-          const LiaObject(LiaIllustration.etiquette, size: 110, angle: 0.1),
+          const SizedBox(
+            height: 150,
+            width: double.infinity,
+            child: ClipRRect(
+              borderRadius: BorderRadius.all(Radius.circular(24)),
+              child: LiaPhotoView(LiaPhoto.poteries),
+            ),
+          ),
           const SizedBox(height: 14),
           Text(
             l.exploreEmptyTitle(query ?? l.exploreEmptyFilters),

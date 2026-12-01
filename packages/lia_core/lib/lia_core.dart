@@ -23,5 +23,6 @@ export 'src/widgets/lia_brand_icons.dart';
 export 'src/widgets/lia_brand_paths.dart';
 export 'src/widgets/lia_icon.dart';
 export 'src/widgets/page.dart';
+export 'src/widgets/photo.dart';
 export 'src/widgets/phone_frame.dart';
 export 'src/widgets/thread_progress.dart';
