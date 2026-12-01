@@ -9,8 +9,15 @@ enum SocialProvider { apple, google, facebook }
 enum AuthFailure { invalidCode, tooManyRequests, network, unknown }
 
 class SignInException implements Exception {
-  const SignInException(this.failure);
+  const SignInException(this.failure, [this.detail]);
   final AuthFailure failure;
+
+  /// Technical cause, shown only outside production to help diagnose.
+  final String? detail;
+
+  /// The message to show, with the technical cause added outside production.
+  String describe(String message) =>
+      (LiaEnv.isProd || detail == null) ? message : '$message\n[$detail]';
 }
 
 /// Sign-in without a password: code by e-mail, or Apple / Google / Facebook.
@@ -76,15 +83,21 @@ class SupabaseAuthRepository implements AuthRepository {
           e.statusCode == '403') {
         throw const SignInException(AuthFailure.invalidCode);
       }
-      throw const SignInException(AuthFailure.unknown);
-    } on AuthRetryableFetchException {
-      throw const SignInException(AuthFailure.network);
+      throw SignInException(
+        AuthFailure.unknown,
+        'AuthApiException ${e.statusCode} ${e.code}: ${e.message}',
+      );
+    } on AuthRetryableFetchException catch (e) {
+      throw SignInException(
+        AuthFailure.network,
+        'AuthRetryableFetchException ${e.statusCode}: ${e.message}',
+      );
     } catch (e) {
       if (e.toString().contains('SocketException') ||
           e.toString().contains('ClientException')) {
-        throw const SignInException(AuthFailure.network);
+        throw SignInException(AuthFailure.network, e.toString());
       }
-      throw const SignInException(AuthFailure.unknown);
+      throw SignInException(AuthFailure.unknown, e.toString());
     }
   }
 }

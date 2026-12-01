@@ -51,7 +51,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
       ref.read(entryStateProvider.notifier).codeSentTo(email);
       if (mounted) unawaited(context.push(Routes.signInCode));
     } on SignInException catch (e) {
-      setState(() => _error = _message(l, e.failure));
+      setState(() => _error = e.describe(_message(l, e.failure)));
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -63,7 +63,9 @@ class _SignInScreenState extends ConsumerState<SignInScreen> {
     } on SignInException catch (e) {
       if (mounted) {
         setState(
-          () => _error = _message(AppLocalizations.of(context), e.failure),
+          () => _error = e.describe(
+            _message(AppLocalizations.of(context), e.failure),
+          ),
         );
       }
     }

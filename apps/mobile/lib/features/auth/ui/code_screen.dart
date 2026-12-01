@@ -69,12 +69,12 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
       if (!mounted) return;
       final l = AppLocalizations.of(context);
       setState(() {
-        _error = switch (e.failure) {
+        _error = e.describe(switch (e.failure) {
           AuthFailure.invalidCode => l.codeWrong,
           AuthFailure.network => l.offlineMessage,
           AuthFailure.tooManyRequests => l.tooManyRequests,
           AuthFailure.unknown => l.genericError,
-        };
+        });
         _controller.clear();
       });
       unawaited(HapticFeedback.mediumImpact());
@@ -97,9 +97,11 @@ class _CodeScreenState extends ConsumerState<CodeScreen> {
       _startTimer();
     } on SignInException catch (e) {
       setState(
-        () => _error = e.failure == AuthFailure.tooManyRequests
-            ? l.tooManyRequests
-            : l.genericError,
+        () => _error = e.describe(
+          e.failure == AuthFailure.tooManyRequests
+              ? l.tooManyRequests
+              : l.genericError,
+        ),
       );
     }
   }
