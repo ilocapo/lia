@@ -117,8 +117,61 @@ class SupabaseHomeRepository implements HomeRepository {
   }
 }
 
+/// Examples from the prototype, shown when no Supabase project is configured
+/// (the public preview). Never mixed with real data.
+class DemoHomeRepository implements HomeRepository {
+  const DemoHomeRepository();
+
+  @override
+  Future<HeroNeed?> heroNeed() async => const HeroNeed(
+    needId: 'cahiers',
+    orgSlug: 'les-colombes',
+    orgShortName: 'Les Colombes',
+    city: 'Abomey-Calavi',
+    unitPlural: 'cahiers',
+    received: 26,
+    wanted: 40,
+  );
+
+  @override
+  Future<List<Category>> categories() async => const [
+    Category(
+      id: 'scolaire',
+      labelFr: 'Fournitures',
+      labelEn: 'School supplies',
+      illustration: 'cahier',
+    ),
+    Category(
+      id: 'vetements',
+      labelFr: 'Vêtements',
+      labelEn: 'Clothes',
+      illustration: 'sandales',
+    ),
+    Category(
+      id: 'hygiene',
+      labelFr: 'Hygiène',
+      labelEn: 'Hygiene',
+      illustration: 'hygiene',
+    ),
+    Category(
+      id: 'numerique',
+      labelFr: 'Numérique',
+      labelEn: 'Digital',
+      illustration: 'numerique',
+    ),
+    Category(
+      id: 'savoir',
+      labelFr: 'Savoir-faire',
+      labelEn: 'Know-how',
+      illustration: 'savoir',
+    ),
+  ];
+}
+
 final homeRepositoryProvider = Provider<HomeRepository>(
-  (ref) => SupabaseHomeRepository(ref.watch(supabaseProvider)),
+  (ref) => LiaEnv.hasSupabase
+      ? SupabaseHomeRepository(ref.watch(supabaseProvider))
+      : const DemoHomeRepository(),
 );
 
 final heroNeedProvider = FutureProvider<HeroNeed?>(

@@ -168,6 +168,175 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get demoNote =>
+      'Demo version: the associations and needs shown are examples.';
+
+  @override
+  String get exploreTitle => 'Explore';
+
+  @override
+  String get exploreSearchHint => 'A need, a city, an association';
+
+  @override
+  String get exploreSearchClear => 'Clear the search';
+
+  @override
+  String get exploreAllCities => 'All of Benin';
+
+  @override
+  String get exploreVerifiedOnly => 'Verified on site only';
+
+  @override
+  String exploreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count associations',
+      one: '1 association',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get verifiedBadge => 'Verified';
+
+  @override
+  String get visitPlanned => 'Visit planned';
+
+  @override
+  String exploreEmptyTitle(String query) {
+    return 'Nothing for “$query”';
+  }
+
+  @override
+  String get exploreEmptyFilters => 'these filters';
+
+  @override
+  String get exploreEmptyBody =>
+      'No verified association is asking for this right now. Widen the search, or come back soon: needs change every week.';
+
+  @override
+  String get exploreWiden => 'All of Benin, no filter';
+
+  @override
+  String get exploreErrorTitle => 'The connection is not working';
+
+  @override
+  String get exploreErrorBody =>
+      'The associations could not be shown. Your filters are kept, try again whenever you like.';
+
+  @override
+  String get orgTabNeeds => 'Needs';
+
+  @override
+  String get orgTabAbout => 'About';
+
+  @override
+  String orgHosts(String who) {
+    return 'hosts $who';
+  }
+
+  @override
+  String orgVerifiedOn(String date) {
+    return 'Visited and verified on $date';
+  }
+
+  @override
+  String get orgVerifiedHow => 'Our team went there in person. How we verify';
+
+  @override
+  String get orgPending =>
+      'Verification in progress: our team is visiting soon. Until then, donations are not open yet.';
+
+  @override
+  String orgHelp(String short) {
+    return 'Help $short';
+  }
+
+  @override
+  String orgNeedsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count needs',
+      one: '1 need',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orgUrgent => 'Urgent';
+
+  @override
+  String orgReceived(int have, int want) {
+    return '$have of $want received';
+  }
+
+  @override
+  String get orgHostsLabel => 'Hosts';
+
+  @override
+  String get orgSince => 'Since';
+
+  @override
+  String get orgTeam => 'Team';
+
+  @override
+  String get orgLead => 'Lead';
+
+  @override
+  String get orgDoes => 'What they do';
+
+  @override
+  String get orgNoNeeds => 'No need published right now. Come back soon.';
+
+  @override
+  String get orgNotFound =>
+      'This association does not exist or is no longer visible.';
+
+  @override
+  String get orgBack => 'Back to Explore';
+
+  @override
+  String get trustTitle => 'How we verify associations';
+
+  @override
+  String get trustSub =>
+      'No association appears on Lia without going through these four steps.';
+
+  @override
+  String get trustStep1Title => 'The file';
+
+  @override
+  String get trustStep1Body =>
+      'Approval from the Ministry of Social Affairs or registration receipt, and the manager\'s ID.';
+
+  @override
+  String get trustStep2Title => 'The call';
+
+  @override
+  String get trustStep2Body =>
+      'A member of our team calls the manager and a person from the neighbourhood who knows her.';
+
+  @override
+  String get trustStep3Title => 'The visit';
+
+  @override
+  String get trustStep3Body =>
+      'We visit the premises, meet the team and check every published need.';
+
+  @override
+  String get trustStep4Title => 'The follow-up';
+
+  @override
+  String get trustStep4Body =>
+      'Needs are reviewed every month. Every money donation must be justified by an invoice within 7 days.';
+
+  @override
+  String get trustTip =>
+      'If an association does not respect these rules, it is suspended and the donors concerned are told.';
+
+  @override
   String guideStep(int current, int total) {
     return 'Step $current of $total';
   }

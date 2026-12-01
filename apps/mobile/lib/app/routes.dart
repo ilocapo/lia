@@ -18,6 +18,8 @@ abstract final class Routes {
   static const messages = '/messages';
   static const notifications = '/notifications';
   static String association(String slug) => '/a/$slug';
+  static String help(String slug) => '/a/$slug/help';
+  static const trust = '/trust';
 
   static const associationEntry = '/association';
   static const associationJoin = '/association/join';

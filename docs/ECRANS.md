@@ -29,9 +29,9 @@ On coche « Implémenté » quand l'écran est construit avec les vrais textes, 
 |---|---|---|---|---|
 | `accueil` | Accueil | `/home` | [ ] | [ ] |
 | `notifs` | Notifications | `/notifications` | [ ] | [ ] |
-| `explorer` | Explorer | `/explore` | [ ] | [ ] |
-| `orga` | Fiche association | `/a/:slug` | [ ] | [ ] |
-| `confiance` | Comment on vérifie | `/trust` | [ ] | [ ] |
+| `explorer` | Explorer (liste ; la carte arrive ensuite) | `/explore` | [x] | [x] |
+| `orga` | Fiche association (besoins et présentation ; actus à venir) | `/a/:slug` | [x] | [x] |
+| `confiance` | Comment on vérifie | `/trust` | [x] | [x] |
 
 ### Offrir un objet
 

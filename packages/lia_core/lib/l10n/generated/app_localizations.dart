@@ -386,6 +386,270 @@ abstract class AppLocalizations {
   /// **'Étape {number}'**
   String installStepNumber(int number);
 
+  /// No description provided for @demoNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Version de démonstration : les associations et les besoins affichés sont des exemples.'**
+  String get demoNote;
+
+  /// No description provided for @exploreTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Explorer'**
+  String get exploreTitle;
+
+  /// No description provided for @exploreSearchHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un besoin, une ville, une association'**
+  String get exploreSearchHint;
+
+  /// No description provided for @exploreSearchClear.
+  ///
+  /// In fr, this message translates to:
+  /// **'Effacer la recherche'**
+  String get exploreSearchClear;
+
+  /// No description provided for @exploreAllCities.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout le Bénin'**
+  String get exploreAllCities;
+
+  /// No description provided for @exploreVerifiedOnly.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiées sur place uniquement'**
+  String get exploreVerifiedOnly;
+
+  /// No description provided for @exploreCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 association} other{{count} associations}}'**
+  String exploreCount(int count);
+
+  /// No description provided for @verifiedBadge.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifiée'**
+  String get verifiedBadge;
+
+  /// No description provided for @visitPlanned.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visite prévue'**
+  String get visitPlanned;
+
+  /// No description provided for @exploreEmptyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien pour « {query} »'**
+  String exploreEmptyTitle(String query);
+
+  /// No description provided for @exploreEmptyFilters.
+  ///
+  /// In fr, this message translates to:
+  /// **'ces filtres'**
+  String get exploreEmptyFilters;
+
+  /// No description provided for @exploreEmptyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune association vérifiée ne demande cela pour le moment. Élargissez la recherche, ou revenez bientôt : les besoins changent chaque semaine.'**
+  String get exploreEmptyBody;
+
+  /// No description provided for @exploreWiden.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout le Bénin, sans filtre'**
+  String get exploreWiden;
+
+  /// No description provided for @exploreErrorTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'La connexion ne passe pas'**
+  String get exploreErrorTitle;
+
+  /// No description provided for @exploreErrorBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les associations n\'ont pas pu s\'afficher. Vos filtres sont gardés, on réessaie quand vous voulez.'**
+  String get exploreErrorBody;
+
+  /// No description provided for @orgTabNeeds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Besoins'**
+  String get orgTabNeeds;
+
+  /// No description provided for @orgTabAbout.
+  ///
+  /// In fr, this message translates to:
+  /// **'Présentation'**
+  String get orgTabAbout;
+
+  /// No description provided for @orgHosts.
+  ///
+  /// In fr, this message translates to:
+  /// **'accueille {who}'**
+  String orgHosts(String who);
+
+  /// No description provided for @orgVerifiedOn.
+  ///
+  /// In fr, this message translates to:
+  /// **'Visitée et vérifiée le {date}'**
+  String orgVerifiedOn(String date);
+
+  /// No description provided for @orgVerifiedHow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Notre équipe est allée sur place. Comment on vérifie'**
+  String get orgVerifiedHow;
+
+  /// No description provided for @orgPending.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérification en cours : notre équipe passe bientôt. En attendant, les dons ne sont pas encore possibles.'**
+  String get orgPending;
+
+  /// No description provided for @orgHelp.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aider {short}'**
+  String orgHelp(String short);
+
+  /// No description provided for @orgNeedsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 besoin} other{{count} besoins}}'**
+  String orgNeedsCount(int count);
+
+  /// No description provided for @orgUrgent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Urgent'**
+  String get orgUrgent;
+
+  /// No description provided for @orgReceived.
+  ///
+  /// In fr, this message translates to:
+  /// **'{have} sur {want} reçus'**
+  String orgReceived(int have, int want);
+
+  /// No description provided for @orgHostsLabel.
+  ///
+  /// In fr, this message translates to:
+  /// **'Accueille'**
+  String get orgHostsLabel;
+
+  /// No description provided for @orgSince.
+  ///
+  /// In fr, this message translates to:
+  /// **'Depuis'**
+  String get orgSince;
+
+  /// No description provided for @orgTeam.
+  ///
+  /// In fr, this message translates to:
+  /// **'Équipe'**
+  String get orgTeam;
+
+  /// No description provided for @orgLead.
+  ///
+  /// In fr, this message translates to:
+  /// **'Responsable'**
+  String get orgLead;
+
+  /// No description provided for @orgDoes.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ce qu\'ils font'**
+  String get orgDoes;
+
+  /// No description provided for @orgNoNeeds.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de besoin publié pour le moment. Revenez bientôt.'**
+  String get orgNoNeeds;
+
+  /// No description provided for @orgNotFound.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cette association n\'existe pas ou n\'est plus visible.'**
+  String get orgNotFound;
+
+  /// No description provided for @orgBack.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retour à l\'exploration'**
+  String get orgBack;
+
+  /// No description provided for @trustTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment on vérifie les associations'**
+  String get trustTitle;
+
+  /// No description provided for @trustSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucune association n\'apparaît sur Lia sans être passée par ces quatre étapes.'**
+  String get trustSub;
+
+  /// No description provided for @trustStep1Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le dossier'**
+  String get trustStep1Title;
+
+  /// No description provided for @trustStep1Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Agrément du ministère des Affaires sociales ou récépissé de déclaration, pièce d\'identité du responsable.'**
+  String get trustStep1Body;
+
+  /// No description provided for @trustStep2Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'appel'**
+  String get trustStep2Title;
+
+  /// No description provided for @trustStep2Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un membre de notre équipe appelle la responsable et une personne du quartier qui la connaît.'**
+  String get trustStep2Body;
+
+  /// No description provided for @trustStep3Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'La visite sur place'**
+  String get trustStep3Title;
+
+  /// No description provided for @trustStep3Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous visitons les lieux, rencontrons l\'équipe et vérifions chaque besoin publié.'**
+  String get trustStep3Body;
+
+  /// No description provided for @trustStep4Title.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le suivi'**
+  String get trustStep4Title;
+
+  /// No description provided for @trustStep4Body.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les besoins sont revus chaque mois. Chaque don d\'argent doit être justifié par une facture sous 7 jours.'**
+  String get trustStep4Body;
+
+  /// No description provided for @trustTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Si une association ne respecte pas ces règles, elle est suspendue et les donateurs concernés sont prévenus.'**
+  String get trustTip;
+
   /// No description provided for @guideStep.
   ///
   /// In fr, this message translates to:

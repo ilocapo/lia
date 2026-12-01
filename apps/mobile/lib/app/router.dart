@@ -13,6 +13,9 @@ import '../features/entry/ui/guide_screen.dart';
 import '../features/entry/ui/language_screen.dart';
 import '../features/entry/ui/splash_screen.dart';
 import '../features/entry/ui/welcome_screen.dart';
+import '../features/discover/ui/association_screen.dart';
+import '../features/discover/ui/explorer_screen.dart';
+import '../features/discover/ui/trust_screen.dart';
 import '../features/home/ui/home_screen.dart';
 import '../features/install/data/install_environment.dart';
 import '../features/install/ui/install_screen.dart';
@@ -100,7 +103,16 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(path: Routes.home, builder: (_, _) => const HomeScreen()),
             ],
           ),
-          StatefulShellBranch(routes: [soon(Routes.explore)]),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: Routes.explore,
+                builder: (_, s) => ExplorerScreen(
+                  initialCategory: s.uri.queryParameters['category'],
+                ),
+              ),
+            ],
+          ),
           StatefulShellBranch(routes: [soon(Routes.news)]),
           StatefulShellBranch(routes: [soon(Routes.me)]),
         ],
@@ -108,7 +120,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       soon(Routes.helpNow),
       soon(Routes.messages),
       soon(Routes.notifications),
-      soon('/a/:slug'),
+      GoRoute(
+        path: '/a/:slug',
+        builder: (_, s) => AssociationScreen(slug: s.pathParameters['slug']!),
+        routes: [
+          GoRoute(
+            path: 'help',
+            builder: (_, s) => ComingSoonScreen(path: s.uri.path),
+          ),
+        ],
+      ),
+      GoRoute(path: Routes.trust, builder: (_, _) => const TrustScreen()),
       soon(Routes.legalTerms),
       soon(Routes.legalPrivacy),
     ],

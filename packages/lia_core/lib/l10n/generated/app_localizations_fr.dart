@@ -169,6 +169,177 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get demoNote =>
+      'Version de démonstration : les associations et les besoins affichés sont des exemples.';
+
+  @override
+  String get exploreTitle => 'Explorer';
+
+  @override
+  String get exploreSearchHint => 'Un besoin, une ville, une association';
+
+  @override
+  String get exploreSearchClear => 'Effacer la recherche';
+
+  @override
+  String get exploreAllCities => 'Tout le Bénin';
+
+  @override
+  String get exploreVerifiedOnly => 'Vérifiées sur place uniquement';
+
+  @override
+  String exploreCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count associations',
+      one: '1 association',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get verifiedBadge => 'Vérifiée';
+
+  @override
+  String get visitPlanned => 'Visite prévue';
+
+  @override
+  String exploreEmptyTitle(String query) {
+    return 'Rien pour « $query »';
+  }
+
+  @override
+  String get exploreEmptyFilters => 'ces filtres';
+
+  @override
+  String get exploreEmptyBody =>
+      'Aucune association vérifiée ne demande cela pour le moment. Élargissez la recherche, ou revenez bientôt : les besoins changent chaque semaine.';
+
+  @override
+  String get exploreWiden => 'Tout le Bénin, sans filtre';
+
+  @override
+  String get exploreErrorTitle => 'La connexion ne passe pas';
+
+  @override
+  String get exploreErrorBody =>
+      'Les associations n\'ont pas pu s\'afficher. Vos filtres sont gardés, on réessaie quand vous voulez.';
+
+  @override
+  String get orgTabNeeds => 'Besoins';
+
+  @override
+  String get orgTabAbout => 'Présentation';
+
+  @override
+  String orgHosts(String who) {
+    return 'accueille $who';
+  }
+
+  @override
+  String orgVerifiedOn(String date) {
+    return 'Visitée et vérifiée le $date';
+  }
+
+  @override
+  String get orgVerifiedHow =>
+      'Notre équipe est allée sur place. Comment on vérifie';
+
+  @override
+  String get orgPending =>
+      'Vérification en cours : notre équipe passe bientôt. En attendant, les dons ne sont pas encore possibles.';
+
+  @override
+  String orgHelp(String short) {
+    return 'Aider $short';
+  }
+
+  @override
+  String orgNeedsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count besoins',
+      one: '1 besoin',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get orgUrgent => 'Urgent';
+
+  @override
+  String orgReceived(int have, int want) {
+    return '$have sur $want reçus';
+  }
+
+  @override
+  String get orgHostsLabel => 'Accueille';
+
+  @override
+  String get orgSince => 'Depuis';
+
+  @override
+  String get orgTeam => 'Équipe';
+
+  @override
+  String get orgLead => 'Responsable';
+
+  @override
+  String get orgDoes => 'Ce qu\'ils font';
+
+  @override
+  String get orgNoNeeds =>
+      'Pas de besoin publié pour le moment. Revenez bientôt.';
+
+  @override
+  String get orgNotFound =>
+      'Cette association n\'existe pas ou n\'est plus visible.';
+
+  @override
+  String get orgBack => 'Retour à l\'exploration';
+
+  @override
+  String get trustTitle => 'Comment on vérifie les associations';
+
+  @override
+  String get trustSub =>
+      'Aucune association n\'apparaît sur Lia sans être passée par ces quatre étapes.';
+
+  @override
+  String get trustStep1Title => 'Le dossier';
+
+  @override
+  String get trustStep1Body =>
+      'Agrément du ministère des Affaires sociales ou récépissé de déclaration, pièce d\'identité du responsable.';
+
+  @override
+  String get trustStep2Title => 'L\'appel';
+
+  @override
+  String get trustStep2Body =>
+      'Un membre de notre équipe appelle la responsable et une personne du quartier qui la connaît.';
+
+  @override
+  String get trustStep3Title => 'La visite sur place';
+
+  @override
+  String get trustStep3Body =>
+      'Nous visitons les lieux, rencontrons l\'équipe et vérifions chaque besoin publié.';
+
+  @override
+  String get trustStep4Title => 'Le suivi';
+
+  @override
+  String get trustStep4Body =>
+      'Les besoins sont revus chaque mois. Chaque don d\'argent doit être justifié par une facture sous 7 jours.';
+
+  @override
+  String get trustTip =>
+      'Si une association ne respecte pas ces règles, elle est suspendue et les donateurs concernés sont prévenus.';
+
+  @override
   String guideStep(int current, int total) {
     return 'Étape $current sur $total';
   }

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lia/features/shell/ui/coming_soon_screen.dart';
 
 import 'helpers/fakes.dart';
 
@@ -168,10 +167,8 @@ void main() {
       await settle(tester);
 
       // Back exactly where they wanted to help, without the tour.
-      final soon = tester.widget<ComingSoonScreen>(
-        find.byType(ComingSoonScreen),
-      );
-      expect(soon.path, '/a/les-colombes');
+      expect(find.text('Orphelinat Les Colombes'), findsOneWidget);
+      expect(find.text('Aider Les Colombes'), findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
     },
   );
