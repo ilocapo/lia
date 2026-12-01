@@ -26,3 +26,12 @@ Les apps natives iOS et Android viennent plus tard, quand il y aura du budget. A
 - Push iOS : fonctionne seulement si l'app est ajoutée à l'écran d'accueil ; à tester sur un vrai iPhone en France.
 - Pas de présence dans les stores.
 - Flutter Web est lourd au premier chargement (public au Bénin et au Togo, connexions lentes) : mesure et optimisation prévues en phase 12.
+
+## 2026-12-01 — Le brand book fixe le style, pas la structure
+
+### Décision
+Le brand book (v2) et son kit sont appliqués pour le **style** : couleurs, polices, logo, motif, icônes, illustrations, voix, accessibilité. La **structure des écrans** (onglets, accueil, parcours) continue de suivre le prototype du projet (`docs/lia-prototype.html`) et `docs/ECRANS.md`. Les maquettes du brand book (quatre onglets, accueil « Que souhaitez-vous faire ? ») sont des illustrations de style, pas des écrans à reproduire.
+
+### Conséquence
+Les onglets restent Accueil, Explorer, « + », Actus, Moi. Voir `docs/MARQUE.md`.
+

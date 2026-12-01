@@ -44,7 +44,7 @@ Future<void> showAskAccountSheet(
                 ),
                 child: ExcludeSemantics(
                   child: Image.asset(
-                    LiaIllustration.mains.asset,
+                    LiaIllustration.lienColis.asset,
                     package: 'lia_core',
                   ),
                 ),

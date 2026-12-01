@@ -78,11 +78,11 @@ void main() {
         findsOneWidget,
       );
       expect(
-        find.text('Faites défiler, puis touchez « Sur l\'écran d\'accueil ».'),
+        find.text('Faites défiler, puis touchez « Sur l\'écran d\'accueil ».'),
         findsOneWidget,
       );
       expect(
-        find.text('Touchez « Ajouter », en haut à droite.'),
+        find.text('Touchez « Ajouter », en haut à droite.'),
         findsOneWidget,
       );
       expect(find.text('Installer Lia'), findsNothing);
@@ -130,7 +130,7 @@ void main() {
       await tester.tap(find.text('Installer Lia'));
       await tester.pumpAndSettle();
       expect(env.prompts, 1);
-      expect(find.text('C\'est fait !'), findsOneWidget);
+      expect(find.text('C\'est fait !'), findsOneWidget);
       await tester.tap(find.text('Continuer'));
       await tester.pumpAndSettle();
       expect(find.text('Créer mon compte'), findsOneWidget);

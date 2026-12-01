@@ -24,6 +24,7 @@ final demoAssociations = <Association>[
     needs: const [
       NeedLine(
         id: 'cahiers',
+        weightKg: 0.25,
         label: 'Cahiers grand format',
         categoryId: 'scolaire',
         illustration: 'cahier',
@@ -35,6 +36,7 @@ final demoAssociations = <Association>[
       ),
       NeedLine(
         id: 'sandales',
+        weightKg: 0.4,
         label: 'Sandales enfants',
         categoryId: 'vetements',
         illustration: 'sandales',
@@ -45,6 +47,7 @@ final demoAssociations = <Association>[
       ),
       NeedLine(
         id: 'ordis',
+        weightKg: 2.2,
         label: 'Ordinateurs portables',
         categoryId: 'numerique',
         illustration: 'numerique',
@@ -76,6 +79,7 @@ final demoAssociations = <Association>[
     needs: const [
       NeedLine(
         id: 'cartables',
+        weightKg: 0.6,
         label: 'Cartables',
         categoryId: 'scolaire',
         illustration: 'cartable',
@@ -86,6 +90,7 @@ final demoAssociations = <Association>[
       ),
       NeedLine(
         id: 'savon',
+        weightKg: 0.3,
         label: 'Savon et serviettes',
         categoryId: 'hygiene',
         illustration: 'hygiene',
@@ -112,6 +117,7 @@ final demoAssociations = <Association>[
     needs: const [
       NeedLine(
         id: 'vetements',
+        weightKg: 0.25,
         label: 'Vêtements 2 à 10 ans',
         categoryId: 'vetements',
         illustration: 'sandales',
@@ -137,6 +143,7 @@ final demoAssociations = <Association>[
     needs: [
       NeedLine(
         id: 'hygiene',
+        weightKg: 0.3,
         label: "Kits d'hygiène",
         categoryId: 'hygiene',
         illustration: 'hygiene',

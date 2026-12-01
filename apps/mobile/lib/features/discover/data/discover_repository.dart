@@ -23,7 +23,7 @@ class SupabaseDiscoverRepository implements DiscoverRepository {
           'slug, name, short_name, city, area, beneficiaries_label, '
           'verified_at, founded_year, story, mission, lead_name, staff_label, '
           'needs(id, title, category_id, illustration, urgent, note, status, '
-          'need_items(unit_plural, unit_singular, quantity_wanted, quantity_received, sort))',
+          'need_items(id, unit_plural, unit_singular, quantity_wanted, quantity_received, weight_kg, sort))',
         )
         .not('published_at', 'is', null)
         .order('name');
@@ -61,6 +61,8 @@ class SupabaseDiscoverRepository implements DiscoverRepository {
           unitSingular: items.first['unit_singular'] as String,
           urgent: n['urgent'] == true,
           note: n['note'] as String?,
+          itemId: items.first['id'] as String?,
+          weightKg: (items.first['weight_kg'] as num?)?.toDouble() ?? 0,
         ),
       );
     }

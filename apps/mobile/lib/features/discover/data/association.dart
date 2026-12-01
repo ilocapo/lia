@@ -15,6 +15,8 @@ class NeedLine {
     required this.unitSingular,
     this.urgent = false,
     this.note,
+    this.itemId,
+    this.weightKg = 0,
   });
 
   final String id;
@@ -28,11 +30,15 @@ class NeedLine {
   final bool urgent;
   final String? note;
 
+  /// The need item an offer is attached to (null in the demo).
+  final String? itemId;
+
+  /// Weight of one unit, to estimate the parcel (0: carries no weight).
+  final double weightKg;
+
   int get missing => (wanted - received).clamp(0, wanted);
 
-  LiaIllustration get picture =>
-      LiaIllustration.values.asNameMap()[illustration] ??
-      LiaIllustration.cahier;
+  LiaIllustration get picture => LiaIllustration.fromName(illustration);
 
   /// "11 cahiers", "1 paire": what is still missing, with the right unit.
   String get missingLabel =>
@@ -87,7 +93,7 @@ class Association {
       if (!seen.contains(n.picture)) seen.add(n.picture);
       if (seen.length == 3) break;
     }
-    return seen.isEmpty ? [LiaIllustration.mains] : seen;
+    return seen.isEmpty ? [LiaIllustration.colis] : seen;
   }
 
   bool matches(String query) {

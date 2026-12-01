@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lia_core/lia_core.dart';
 
+import 'package:lia/features/discover/ui/association_screen.dart';
+
 import 'helpers/fakes.dart';
 
 /// Explore, an association's page and "Comment on vérifie", on the examples of
@@ -92,7 +94,7 @@ void main() {
     await openExplore(tester);
     await tester.enterText(find.byType(TextField), 'piano');
     await settle(tester);
-    expect(find.text('Rien pour « piano »'), findsOneWidget);
+    expect(find.text('Rien pour « piano »'), findsOneWidget);
     await tapOn(tester, find.text('Tout le Bénin, sans filtre'));
     expect(find.text('5 associations'), findsOneWidget);
   });
@@ -119,13 +121,28 @@ void main() {
     expect(find.text('Ce qu\'ils font'), findsOneWidget);
   });
 
-  testWidgets('a guest who wants to help is asked for an account', (
-    tester,
-  ) async {
+  testWidgets(
+    'with a real database, a guest who wants to help is asked for an account',
+    (tester) async {
+      await tester.pumpWidget(
+        await testApp(backend, guestPrefs, null, [
+          guestHelpAllowedProvider.overrideWithValue(false),
+        ]),
+      );
+      await settle(tester);
+      await tester.tap(find.text('Explorer').last);
+      await settle(tester);
+      await tapOn(tester, find.text('Orphelinat Les Colombes'));
+      await tapOn(tester, find.text('Aider Les Colombes'));
+      expect(find.text('Pour aider, créez votre compte'), findsOneWidget);
+    },
+  );
+
+  testWidgets('in the preview, a guest may try the journey', (tester) async {
     await openExplore(tester);
     await tapOn(tester, find.text('Orphelinat Les Colombes'));
     await tapOn(tester, find.text('Aider Les Colombes'));
-    expect(find.text('Pour aider, créez votre compte'), findsOneWidget);
+    expect(find.text('Comment voulez-vous aider ?'), findsOneWidget);
   });
 
   testWidgets('an association not visited yet cannot receive help', (

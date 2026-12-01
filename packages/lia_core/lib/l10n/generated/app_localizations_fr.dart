@@ -57,7 +57,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get languageEnglishHint => 'Continue in English';
 
   @override
-  String get languageFonHint => 'Bientôt : Lia vous guide à voix haute en fon';
+  String get languageFonHint => 'Bientôt : Lia vous guide à voix haute en fon';
 
   @override
   String get soonBadge => 'Bientôt';
@@ -77,10 +77,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get fonChosen =>
-      'Guide audio en fon demandé. Nous vous préviendrons dès qu\'il sera prêt ; en attendant, l\'app est en français.';
+      'Guide audio en fon demandé. Nous vous préviendrons dès qu\'il sera prêt ; en attendant, l\'app est en français.';
 
   @override
-  String get countryQuestion => 'Où vivez-vous ?';
+  String get countryQuestion => 'Où vivez-vous ?';
 
   @override
   String get countryOther => 'Autre pays';
@@ -117,14 +117,14 @@ class AppLocalizationsFr extends AppLocalizations {
   String get welcomeGuest => 'Découvrir sans compte';
 
   @override
-  String get welcomeAssociation => 'Vous êtes une association ?';
+  String get welcomeAssociation => 'Vous êtes une association ?';
 
   @override
   String get installTitle => 'Gardez Lia sur votre téléphone';
 
   @override
   String get installBody =>
-      'Ajoutez Lia à votre écran d\'accueil : vous la retrouvez en un geste, comme une application. Rien à télécharger dans un magasin.';
+      'Ajoutez Lia à votre écran d\'accueil : vous la retrouvez en un geste, comme une application. Rien à télécharger dans un magasin.';
 
   @override
   String get installButton => 'Installer Lia';
@@ -142,10 +142,10 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get installIosStep2 =>
-      'Faites défiler, puis touchez « Sur l\'écran d\'accueil ».';
+      'Faites défiler, puis touchez « Sur l\'écran d\'accueil ».';
 
   @override
-  String get installIosStep3 => 'Touchez « Ajouter », en haut à droite.';
+  String get installIosStep3 => 'Touchez « Ajouter », en haut à droite.';
 
   @override
   String get installAndroidStep1 =>
@@ -153,14 +153,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get installAndroidStep2 =>
-      'Touchez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».';
+      'Touchez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».';
 
   @override
   String get installOtherBody =>
-      'Dans le menu de votre navigateur, choisissez « Installer Lia » ou « Ajouter à l\'écran d\'accueil ».';
+      'Dans le menu de votre navigateur, choisissez « Installer Lia » ou « Ajouter à l\'écran d\'accueil ».';
 
   @override
-  String get installDoneTitle => 'C\'est fait !';
+  String get installDoneTitle => 'C\'est fait !';
 
   @override
   String get installDoneBody =>
@@ -173,7 +173,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get demoNote =>
-      'Version de démonstration : les associations et les besoins affichés sont des exemples.';
+      'Version de démonstration : les associations et les besoins affichés sont des exemples.';
 
   @override
   String get exploreTitle => 'Explorer';
@@ -209,7 +209,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String exploreEmptyTitle(String query) {
-    return 'Rien pour « $query »';
+    return 'Rien pour « $query »';
   }
 
   @override
@@ -217,7 +217,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get exploreEmptyBody =>
-      'Aucune association vérifiée ne demande cela pour le moment. Élargissez la recherche, ou revenez bientôt : les besoins changent chaque semaine.';
+      'Aucune association vérifiée ne demande cela pour le moment. Élargissez la recherche, ou revenez bientôt : les besoins changent chaque semaine.';
 
   @override
   String get exploreWiden => 'Tout le Bénin, sans filtre';
@@ -251,7 +251,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get orgPending =>
-      'Vérification en cours : notre équipe passe bientôt. En attendant, les dons ne sont pas encore possibles.';
+      'Vérification en cours : notre équipe passe bientôt. En attendant, les dons ne sont pas encore possibles.';
 
   @override
   String orgHelp(String short) {
@@ -312,6 +312,11 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String linkDoneBodyAnon(String detail) {
+    return 'Merci. $detail';
+  }
+
+  @override
   String get linkFollow => 'Suivre mon colis';
 
   @override
@@ -325,6 +330,400 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get linkStepDelivered => 'Remis à l\'association';
+
+  @override
+  String helpContext(String org) {
+    return 'Pour $org';
+  }
+
+  @override
+  String get helpTitle => 'Comment voulez-vous aider ?';
+
+  @override
+  String get helpSub => 'Chaque geste compte autant.';
+
+  @override
+  String get helpObjectTitle => 'Offrir un objet';
+
+  @override
+  String get helpObjectBody =>
+      'Cahiers, vêtements, matériel : ce qui manque vraiment, neuf ou en très bon état.';
+
+  @override
+  String get helpMoneyTitle => 'Donner de l\'argent';
+
+  @override
+  String get helpMoneyBody =>
+      'L\'association achète exactement ce qu\'il faut, et vous envoie la facture et une photo.';
+
+  @override
+  String get helpMonthlyTitle => 'Aider chaque mois';
+
+  @override
+  String get helpMonthlyBody => 'Scolarité, colis mensuel, soutien';
+
+  @override
+  String get helpTimeTitle => 'Donner du temps';
+
+  @override
+  String get helpTimeBody => 'À distance ou sur place';
+
+  @override
+  String get helpGroupTitle => 'Aider à plusieurs';
+
+  @override
+  String get helpGroupBody =>
+      'Lancez une collecte avec votre famille, vos amis ou vos collègues';
+
+  @override
+  String get giveStepWhat => 'Quoi';
+
+  @override
+  String get giveStepHow => 'Comment';
+
+  @override
+  String get giveStepWhen => 'Quand';
+
+  @override
+  String get giveStepDeparture => 'Départ';
+
+  @override
+  String get giveStepReview => 'Vérifier';
+
+  @override
+  String giveStepOf(int n, int total) {
+    return 'Étape $n sur $total';
+  }
+
+  @override
+  String get giveWhatTitle => 'Que pouvez-vous offrir ?';
+
+  @override
+  String giveMissing(int count) {
+    return 'Il en manque $count';
+  }
+
+  @override
+  String get giveLess => 'Un de moins';
+
+  @override
+  String get giveMore => 'Un de plus';
+
+  @override
+  String get giveOther => '+ Proposer autre chose';
+
+  @override
+  String get giveOtherTitle => 'Que souhaitez-vous offrir d\'autre ?';
+
+  @override
+  String get giveOtherHint => 'Ex. : une trousse';
+
+  @override
+  String get giveAdd => 'Ajouter';
+
+  @override
+  String get giveRemove => 'Retirer';
+
+  @override
+  String get giveCondition => 'État des articles';
+
+  @override
+  String get giveNew => 'Neufs';
+
+  @override
+  String get giveGood => 'Très bon état';
+
+  @override
+  String giveItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count articles',
+      one: '1 article',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giveKgApprox(int kg) {
+    return '≈ $kg kg';
+  }
+
+  @override
+  String get giveHowTitle => 'Comment vos articles vont-ils voyager ?';
+
+  @override
+  String get modeRelayTitle => 'Au point relais Lia de Fidjrossè';
+
+  @override
+  String get modeRelayBody =>
+      'Ouvert du lundi au samedi, de 9 h à 18 h. Notre équipe livre l\'association chaque jeudi.';
+
+  @override
+  String get modeInPersonTitle => 'Je le remets moi-même';
+
+  @override
+  String get modeInPersonBody =>
+      'À l\'association, sur un rendez-vous fixé avec la responsable.';
+
+  @override
+  String get modeGroupedTitle => 'Colis groupé depuis la France';
+
+  @override
+  String get modeGroupedBody =>
+      'Vous déposez votre colis dans un point partenaire (Paris, Lyon, Marseille, Bruxelles). Il part en avion avec les autres, une fois par mois.';
+
+  @override
+  String get modeSuitcaseTitle => 'Valise solidaire';
+
+  @override
+  String get modeSuitcaseBody =>
+      'Un voyageur qui part au Bénin emporte vos articles dans ses kilos libres. Gratuit.';
+
+  @override
+  String get modeCoachTitle => 'Colis par car depuis Lomé';
+
+  @override
+  String get modeCoachBody =>
+      'Vous déposez à la gare routière d\'Agbalépédogan. Arrivée le lendemain au relais de Cotonou.';
+
+  @override
+  String get modeTripTitle => 'Je viens au Bénin';
+
+  @override
+  String get modeTripBody =>
+      'Vous remettez vous-même vos articles pendant votre séjour, sur rendez-vous.';
+
+  @override
+  String get giveHowTip =>
+      'Les frais de transport sont indiqués avant de valider. La valise solidaire est gratuite.';
+
+  @override
+  String get giveDepartureTitle => 'Choisissez un départ';
+
+  @override
+  String get giveDepSubGrouped =>
+      'Un départ par mois en avion, et un conteneur par trimestre pour les gros volumes.';
+
+  @override
+  String get giveDepSubSuitcase =>
+      'Des voyageurs qui partent au Bénin et offrent leurs kilos libres.';
+
+  @override
+  String get giveDepSubCoach => 'Le car part deux fois par semaine de Lomé.';
+
+  @override
+  String get giveDeposit => 'Dépôt';
+
+  @override
+  String get giveDeparture => 'Départ';
+
+  @override
+  String get giveArrival => 'Arrivée';
+
+  @override
+  String giveDepositBefore(String date) {
+    return 'Dépôt avant le $date';
+  }
+
+  @override
+  String get giveFree => 'Gratuit';
+
+  @override
+  String givePerKg(String price) {
+    return '$price le kilo';
+  }
+
+  @override
+  String givePerParcel(String price) {
+    return '$price le colis';
+  }
+
+  @override
+  String get giveDropTitle => 'Où déposer votre colis ?';
+
+  @override
+  String giveDropSub(String date) {
+    return 'À déposer avant le $date.';
+  }
+
+  @override
+  String giveMeetTitle(String who) {
+    return 'Rencontrer $who';
+  }
+
+  @override
+  String giveMeetSub(String route, String date, String who, String deadline) {
+    return '$route · $date. $who vous écrira pour fixer un rendez-vous avant le $deadline.';
+  }
+
+  @override
+  String get giveMeetNote => 'Lieu exact convenu par message';
+
+  @override
+  String get giveWeight => 'Poids estimé';
+
+  @override
+  String get giveWeightSub => 'Calculé d\'après vos articles, modifiable';
+
+  @override
+  String get giveLessKg => 'Moins';
+
+  @override
+  String get giveMoreKg => 'Plus';
+
+  @override
+  String get giveTransport => 'Participation au transport';
+
+  @override
+  String get giveTransportFree => 'Le voyageur ne demande rien';
+
+  @override
+  String get giveTransportFlat => 'Un prix par colis, payé au guichet';
+
+  @override
+  String giveTransportKg(int kg, String price) {
+    return '$kg kg × $price, payée au dépôt par carte ou en espèces';
+  }
+
+  @override
+  String get giveToPrepare => 'À préparer';
+
+  @override
+  String get giveTodo1 => 'Un carton ou un sac bien fermé, 20 kg au maximum';
+
+  @override
+  String get giveTodo2 =>
+      'Le code écrit sur le carton : nous vous le donnons à la fin';
+
+  @override
+  String get giveTodo3 =>
+      'Pas de liquides, de médicaments, de piles ni de nourriture';
+
+  @override
+  String get giveTripTitle => 'Quand venez-vous au Bénin ?';
+
+  @override
+  String get giveTripSub =>
+      'L\'association vous proposera un rendez-vous pendant votre séjour.';
+
+  @override
+  String get giveArrivalDate => 'Arrivée';
+
+  @override
+  String get giveDepartureDate => 'Départ';
+
+  @override
+  String get giveTripTip =>
+      'Pendant les fêtes, pensez à prévenir tôt : beaucoup de familles viennent en décembre.';
+
+  @override
+  String get giveWhenDropTitle => 'Quand pouvez-vous déposer ?';
+
+  @override
+  String get giveWhenVisitTitle => 'Quand pouvez-vous passer ?';
+
+  @override
+  String get giveWhenRelaySub => 'Point relais de Fidjrossè';
+
+  @override
+  String get giveWhenVisitSub =>
+      'À l\'association. La responsable confirme sous 24 h.';
+
+  @override
+  String get giveDay => 'Jour';
+
+  @override
+  String get giveMoment => 'Moment';
+
+  @override
+  String get giveMorning => 'Le matin, de 9 h à 12 h';
+
+  @override
+  String get giveMorningSub => 'L\'équipe est là tout le temps';
+
+  @override
+  String get giveAfternoon => 'L\'après-midi, de 14 h à 18 h';
+
+  @override
+  String get giveAfternoonSub => 'Un peu plus de monde en fin de journée';
+
+  @override
+  String get giveReminderTip => 'Nous vous envoyons un rappel la veille.';
+
+  @override
+  String get giveToday => 'Auj.';
+
+  @override
+  String get giveReviewTitle => 'Tout est bon ?';
+
+  @override
+  String get giveRowWhat => 'Quoi';
+
+  @override
+  String get giveRowHow => 'Comment';
+
+  @override
+  String get giveRowWhen => 'Quand';
+
+  @override
+  String get giveRowDrop => 'Dépôt';
+
+  @override
+  String get giveEdit => 'Modifier';
+
+  @override
+  String get giveDuringStay => 'Pendant votre séjour';
+
+  @override
+  String giveStayDates(String from, String to) {
+    return 'Du $from au $to';
+  }
+
+  @override
+  String get giveDeliveredThursday => 'Livré à l\'association chaque jeudi';
+
+  @override
+  String giveTransportSummary(String cost) {
+    return 'transport $cost';
+  }
+
+  @override
+  String get giveCommitDrop =>
+      'Je m\'engage à déposer ces articles à temps pour le départ choisi. Si j\'ai un empêchement, je préviens l\'association.';
+
+  @override
+  String get giveCommitCome =>
+      'Je m\'engage à apporter ces articles au lieu et au moment choisis. Si j\'ai un empêchement, je préviens l\'association.';
+
+  @override
+  String get giveSend => 'Envoyer ma proposition';
+
+  @override
+  String get giveSendError =>
+      'Votre proposition n\'a pas pu partir et rien n\'a été enregistré. Voulez-vous réessayer ?';
+
+  @override
+  String giveDoneDetail(String org, String what) {
+    return '$org a bien reçu votre proposition : $what. La responsable vous répond sous 24 h.';
+  }
+
+  @override
+  String get giveDoneStepConfirm => 'L\'association confirme votre proposition';
+
+  @override
+  String get giveDoneStepDropLocal => 'Vous déposez, on vous remet un code';
+
+  @override
+  String giveDoneStepDropAbroad(String date) {
+    return 'Vous déposez votre colis avant le $date';
+  }
+
+  @override
+  String get giveDoneStepPhoto => 'Vous recevez la photo à l\'arrivée';
+
+  @override
+  String get giveNoItems => 'Aucun article';
 
   @override
   String get trustTitle => 'Comment on vérifie les associations';
@@ -386,7 +785,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get guideStopListening => 'Arrêter la lecture';
 
   @override
-  String get guide1Title => 'Lia, c\'est quoi ?';
+  String get guide1Title => 'Lia, c\'est quoi ?';
 
   @override
   String get guide1Body =>
@@ -397,7 +796,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get guide2Body =>
-      'Chaque association dit exactement ce qui lui manque, et combien. Le fil montre ce qui est déjà arrivé. Touchez « J\'aide » pour proposer.';
+      'Chaque association dit exactement ce qui lui manque, et combien. Le fil montre ce qui est déjà arrivé. Touchez « J\'aide » pour proposer.';
 
   @override
   String get guide3Title => 'Donnez un objet ou de l\'argent';
@@ -521,7 +920,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get emailInvalid =>
-      'Vérifiez l\'adresse. Par exemple : prenom@exemple.com';
+      'Vérifiez l\'adresse. Par exemple : prenom@exemple.com';
 
   @override
   String get sendCode => 'Recevoir le code';
@@ -543,13 +942,13 @@ class AppLocalizationsFr extends AppLocalizations {
       '. Lia est réservé aux personnes de 18 ans et plus.';
 
   @override
-  String get alreadyAccount => 'Déjà un compte ?';
+  String get alreadyAccount => 'Déjà un compte ?';
 
   @override
   String get signInLink => 'Se connecter';
 
   @override
-  String get noAccountYet => 'Pas encore de compte ?';
+  String get noAccountYet => 'Pas encore de compte ?';
 
   @override
   String get createAccountLink => 'Créer un compte';
@@ -577,7 +976,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String codeResendIn(String time) {
-    return 'Vous n\'avez rien reçu ? Nouveau code possible dans $time';
+    return 'Vous n\'avez rien reçu ? Nouveau code possible dans $time';
   }
 
   @override
@@ -592,7 +991,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get codeLocalHint =>
-      'Version de test : les e-mails arrivent dans Mailpit (http://localhost:54324 sur le Mac).';
+      'Version de test : les e-mails arrivent dans Mailpit (http://localhost:54324 sur le Mac).';
 
   @override
   String get profileTitle => 'Faisons connaissance';
@@ -604,7 +1003,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get firstNameLabel => 'Votre prénom';
 
   @override
-  String get firstNamePlaceholder => 'Par exemple : Ayaba';
+  String get firstNamePlaceholder => 'Par exemple : Ayaba';
 
   @override
   String get firstNameHelp =>
@@ -612,13 +1011,13 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get firstNameMissing =>
-      'Dites-nous votre prénom : c\'est ainsi que les associations vous remercieront.';
+      'Dites-nous votre prénom : c\'est ainsi que les associations vous remercieront.';
 
   @override
   String get cityLabel => 'Votre ville';
 
   @override
-  String get cityPlaceholder => 'Par exemple : Paris';
+  String get cityPlaceholder => 'Par exemple : Paris';
 
   @override
   String get adultLabel => 'J\'ai 18 ans ou plus';
@@ -628,7 +1027,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Lia est réservé aux personnes de 18 ans et plus. Cochez la case si c\'est votre cas.';
 
   @override
-  String get notifTitle => 'On vous prévient à chaque étape ?';
+  String get notifTitle => 'On vous prévient à chaque étape ?';
 
   @override
   String get notifBody =>
@@ -717,19 +1116,19 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get tour1 =>
-      'Voici un besoin réel, vérifié par notre équipe. Touchez « J\'aide » pour proposer ce qui manque.';
+      'Voici un besoin réel, vérifié par notre équipe. Touchez « J\'aide » pour proposer ce qui manque.';
 
   @override
   String get tour2 =>
-      'Cherchez par catégorie : fournitures, vêtements, hygiène, matériel numérique, savoir-faire.';
+      'Cherchez par catégorie : fournitures, vêtements, hygiène, matériel numérique, savoir-faire.';
 
   @override
   String get tour3 =>
-      'Le bouton jaune + : pour faire un geste à tout moment, depuis n\'importe quel écran.';
+      'Le bouton jaune + : pour faire un geste à tout moment, depuis n\'importe quel écran.';
 
   @override
   String get tour4 =>
-      'Dans « Moi » : vos dons, leur suivi étape par étape, vos reçus et les réglages.';
+      'Dans « Moi » : vos dons, leur suivi étape par étape, vos reçus et les réglages.';
 
   @override
   String tourCounter(int n, int total) {
@@ -775,7 +1174,7 @@ class AppLocalizationsFr extends AppLocalizations {
       'Présentez-vous en quelques lignes. Nous vous rappelons pour organiser une visite.';
 
   @override
-  String get assoAlreadyActive => 'Espace déjà activé ?';
+  String get assoAlreadyActive => 'Espace déjà activé ?';
 
   @override
   String get assoContactContext => 'Rejoindre Lia';
@@ -791,7 +1190,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get assoNameLabel => 'Nom de l\'association';
 
   @override
-  String get assoNamePlaceholder => 'Par exemple : Foyer Saint-Joseph';
+  String get assoNamePlaceholder => 'Par exemple : Foyer Saint-Joseph';
 
   @override
   String get assoKindLabel => 'C\'est plutôt';
@@ -812,13 +1211,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get assoCityLabel => 'Ville et quartier';
 
   @override
-  String get assoCityPlaceholder => 'Par exemple : Porto-Novo, Ouando';
+  String get assoCityPlaceholder => 'Par exemple : Porto-Novo, Ouando';
 
   @override
   String get assoLeadLabel => 'Votre nom et votre rôle';
 
   @override
-  String get assoLeadPlaceholder => 'Par exemple : Père Anselme, responsable';
+  String get assoLeadPlaceholder => 'Par exemple : Père Anselme, responsable';
 
   @override
   String get assoPhoneLabel => 'Votre téléphone';
@@ -828,11 +1227,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get assoPhoneInvalid =>
-      'Il manque des chiffres. Au Bénin, par exemple : 01 97 12 34 56';
+      'Il manque des chiffres. Au Bénin, par exemple : 01 97 12 34 56';
 
   @override
   String get assoMessageLabel =>
-      'Qui accueillez-vous, et de quoi avez-vous besoin ?';
+      'Qui accueillez-vous, et de quoi avez-vous besoin ?';
 
   @override
   String get assoMessagePlaceholder => 'En quelques mots';

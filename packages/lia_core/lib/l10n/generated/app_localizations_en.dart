@@ -309,6 +309,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String linkDoneBodyAnon(String detail) {
+    return 'Thank you. $detail';
+  }
+
+  @override
   String get linkFollow => 'Track my parcel';
 
   @override
@@ -322,6 +327,400 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get linkStepDelivered => 'Handed to the association';
+
+  @override
+  String helpContext(String org) {
+    return 'For $org';
+  }
+
+  @override
+  String get helpTitle => 'How would you like to help?';
+
+  @override
+  String get helpSub => 'Every gesture counts just as much.';
+
+  @override
+  String get helpObjectTitle => 'Give an object';
+
+  @override
+  String get helpObjectBody =>
+      'Notebooks, clothes, equipment: what is really missing, new or in very good condition.';
+
+  @override
+  String get helpMoneyTitle => 'Give money';
+
+  @override
+  String get helpMoneyBody =>
+      'The association buys exactly what is needed, and sends you the invoice and a photo.';
+
+  @override
+  String get helpMonthlyTitle => 'Help every month';
+
+  @override
+  String get helpMonthlyBody => 'Schooling, monthly parcel, support';
+
+  @override
+  String get helpTimeTitle => 'Give your time';
+
+  @override
+  String get helpTimeBody => 'Remotely or on site';
+
+  @override
+  String get helpGroupTitle => 'Help together';
+
+  @override
+  String get helpGroupBody =>
+      'Start a collection with your family, friends or colleagues';
+
+  @override
+  String get giveStepWhat => 'What';
+
+  @override
+  String get giveStepHow => 'How';
+
+  @override
+  String get giveStepWhen => 'When';
+
+  @override
+  String get giveStepDeparture => 'Departure';
+
+  @override
+  String get giveStepReview => 'Review';
+
+  @override
+  String giveStepOf(int n, int total) {
+    return 'Step $n of $total';
+  }
+
+  @override
+  String get giveWhatTitle => 'What can you give?';
+
+  @override
+  String giveMissing(int count) {
+    return '$count still missing';
+  }
+
+  @override
+  String get giveLess => 'One less';
+
+  @override
+  String get giveMore => 'One more';
+
+  @override
+  String get giveOther => '+ Offer something else';
+
+  @override
+  String get giveOtherTitle => 'What else would you like to give?';
+
+  @override
+  String get giveOtherHint => 'E.g. a pencil case';
+
+  @override
+  String get giveAdd => 'Add';
+
+  @override
+  String get giveRemove => 'Remove';
+
+  @override
+  String get giveCondition => 'Condition of the items';
+
+  @override
+  String get giveNew => 'New';
+
+  @override
+  String get giveGood => 'Very good condition';
+
+  @override
+  String giveItemsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count items',
+      one: '1 item',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String giveKgApprox(int kg) {
+    return '≈ $kg kg';
+  }
+
+  @override
+  String get giveHowTitle => 'How will your items travel?';
+
+  @override
+  String get modeRelayTitle => 'At the Lia relay point in Fidjrossè';
+
+  @override
+  String get modeRelayBody =>
+      'Open Monday to Saturday, 9 am to 6 pm. Our team delivers to the association every Thursday.';
+
+  @override
+  String get modeInPersonTitle => 'I hand it over myself';
+
+  @override
+  String get modeInPersonBody =>
+      'At the association, at a time agreed with the manager.';
+
+  @override
+  String get modeGroupedTitle => 'Grouped parcel from France';
+
+  @override
+  String get modeGroupedBody =>
+      'You drop your parcel at a partner point (Paris, Lyon, Marseille, Brussels). It flies with the others, once a month.';
+
+  @override
+  String get modeSuitcaseTitle => 'Solidarity suitcase';
+
+  @override
+  String get modeSuitcaseBody =>
+      'A traveller going to Benin carries your items in their spare kilos. Free.';
+
+  @override
+  String get modeCoachTitle => 'Parcel by coach from Lomé';
+
+  @override
+  String get modeCoachBody =>
+      'You drop it at the Agbalépédogan coach station. It arrives the next day at the Cotonou relay.';
+
+  @override
+  String get modeTripTitle => 'I am coming to Benin';
+
+  @override
+  String get modeTripBody =>
+      'You hand over your items yourself during your stay, by appointment.';
+
+  @override
+  String get giveHowTip =>
+      'Transport costs are shown before you confirm. The solidarity suitcase is free.';
+
+  @override
+  String get giveDepartureTitle => 'Choose a departure';
+
+  @override
+  String get giveDepSubGrouped =>
+      'One flight a month, and a container every quarter for large volumes.';
+
+  @override
+  String get giveDepSubSuitcase =>
+      'Travellers going to Benin who offer their spare kilos.';
+
+  @override
+  String get giveDepSubCoach => 'The coach leaves Lomé twice a week.';
+
+  @override
+  String get giveDeposit => 'Drop-off';
+
+  @override
+  String get giveDeparture => 'Departure';
+
+  @override
+  String get giveArrival => 'Arrival';
+
+  @override
+  String giveDepositBefore(String date) {
+    return 'Drop off before $date';
+  }
+
+  @override
+  String get giveFree => 'Free';
+
+  @override
+  String givePerKg(String price) {
+    return '$price per kilo';
+  }
+
+  @override
+  String givePerParcel(String price) {
+    return '$price per parcel';
+  }
+
+  @override
+  String get giveDropTitle => 'Where to drop your parcel?';
+
+  @override
+  String giveDropSub(String date) {
+    return 'Drop it off before $date.';
+  }
+
+  @override
+  String giveMeetTitle(String who) {
+    return 'Meet $who';
+  }
+
+  @override
+  String giveMeetSub(String route, String date, String who, String deadline) {
+    return '$route · $date. $who will write to you to set a meeting before $deadline.';
+  }
+
+  @override
+  String get giveMeetNote => 'Exact place agreed by message';
+
+  @override
+  String get giveWeight => 'Estimated weight';
+
+  @override
+  String get giveWeightSub => 'Calculated from your items, you can change it';
+
+  @override
+  String get giveLessKg => 'Less';
+
+  @override
+  String get giveMoreKg => 'More';
+
+  @override
+  String get giveTransport => 'Transport contribution';
+
+  @override
+  String get giveTransportFree => 'The traveller asks for nothing';
+
+  @override
+  String get giveTransportFlat => 'One price per parcel, paid at the counter';
+
+  @override
+  String giveTransportKg(int kg, String price) {
+    return '$kg kg × $price, paid at drop-off by card or cash';
+  }
+
+  @override
+  String get giveToPrepare => 'To prepare';
+
+  @override
+  String get giveTodo1 => 'A closed box or bag, 20 kg at most';
+
+  @override
+  String get giveTodo2 =>
+      'The code written on the box: we give it to you at the end';
+
+  @override
+  String get giveTodo3 => 'No liquids, medicines, batteries or food';
+
+  @override
+  String get giveTripTitle => 'When are you coming to Benin?';
+
+  @override
+  String get giveTripSub =>
+      'The association will suggest a meeting during your stay.';
+
+  @override
+  String get giveArrivalDate => 'Arrival';
+
+  @override
+  String get giveDepartureDate => 'Departure';
+
+  @override
+  String get giveTripTip =>
+      'During the holidays, tell us early: many families come in December.';
+
+  @override
+  String get giveWhenDropTitle => 'When can you drop it off?';
+
+  @override
+  String get giveWhenVisitTitle => 'When can you come by?';
+
+  @override
+  String get giveWhenRelaySub => 'Fidjrossè relay point';
+
+  @override
+  String get giveWhenVisitSub =>
+      'At the association. The manager confirms within 24 hours.';
+
+  @override
+  String get giveDay => 'Day';
+
+  @override
+  String get giveMoment => 'Time';
+
+  @override
+  String get giveMorning => 'In the morning, 9 am to 12 pm';
+
+  @override
+  String get giveMorningSub => 'The team is there all the time';
+
+  @override
+  String get giveAfternoon => 'In the afternoon, 2 pm to 6 pm';
+
+  @override
+  String get giveAfternoonSub => 'A bit busier at the end of the day';
+
+  @override
+  String get giveReminderTip => 'We send you a reminder the day before.';
+
+  @override
+  String get giveToday => 'Today';
+
+  @override
+  String get giveReviewTitle => 'All good?';
+
+  @override
+  String get giveRowWhat => 'What';
+
+  @override
+  String get giveRowHow => 'How';
+
+  @override
+  String get giveRowWhen => 'When';
+
+  @override
+  String get giveRowDrop => 'Drop-off';
+
+  @override
+  String get giveEdit => 'Edit';
+
+  @override
+  String get giveDuringStay => 'During your stay';
+
+  @override
+  String giveStayDates(String from, String to) {
+    return 'From $from to $to';
+  }
+
+  @override
+  String get giveDeliveredThursday =>
+      'Delivered to the association every Thursday';
+
+  @override
+  String giveTransportSummary(String cost) {
+    return 'transport $cost';
+  }
+
+  @override
+  String get giveCommitDrop =>
+      'I commit to dropping these items off in time for the chosen departure. If something comes up, I will tell the association.';
+
+  @override
+  String get giveCommitCome =>
+      'I commit to bringing these items to the chosen place and time. If something comes up, I will tell the association.';
+
+  @override
+  String get giveSend => 'Send my offer';
+
+  @override
+  String get giveSendError =>
+      'Your offer could not be sent and nothing was saved. Would you like to try again?';
+
+  @override
+  String giveDoneDetail(String org, String what) {
+    return '$org has received your offer: $what. The manager replies within 24 hours.';
+  }
+
+  @override
+  String get giveDoneStepConfirm => 'The association confirms your offer';
+
+  @override
+  String get giveDoneStepDropLocal => 'You drop it off, we give you a code';
+
+  @override
+  String giveDoneStepDropAbroad(String date) {
+    return 'You drop your parcel before $date';
+  }
+
+  @override
+  String get giveDoneStepPhoto => 'You get the photo on arrival';
+
+  @override
+  String get giveNoItems => 'No items';
 
   @override
   String get trustTitle => 'How we verify associations';

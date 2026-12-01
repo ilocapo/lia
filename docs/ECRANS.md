@@ -35,16 +35,18 @@ On coche « Implémenté » quand l'écran est construit avec les vrais textes, 
 
 ### Offrir un objet
 
+Le parcours « Offrir un objet » est un seul écran (`/a/:slug/give`) qui enchaîne les étapes Quoi, Comment, Départ ou Quand, Vérifier : « Modifier » et le bouton retour ne perdent rien. Les routes de la colonne ci-dessous sont celles du prototype ; ici, elles correspondent aux étapes.
+
 | Écran (prototype) | Nom | Route Flutter | Implémenté | Testé |
 |---|---|---|---|---|
-| `typegeste` | Comment aider ? | `/a/:slug/help` | [ ] | [ ] |
-| `quoi` | Objet · Quoi ? | `/a/:slug/give/what` | [ ] | [ ] |
-| `comment` | Objet · Comment ? | `/a/:slug/give/how` | [ ] | [ ] |
-| `envois` | Objet · Départ | `/a/:slug/give/departures` | [ ] | [ ] |
-| `envoi` | Objet · Dépôt | `/a/:slug/give/drop-off` | [ ] | [ ] |
-| `voyage` | Objet · Votre séjour | `/a/:slug/give/trip` | [ ] | [ ] |
-| `quand` | Objet · Quand ? | `/a/:slug/give/when` | [ ] | [ ] |
-| `verifier` | Objet · Vérifier | `/a/:slug/give/review` | [ ] | [ ] |
+| `typegeste` | Comment aider ? | `/a/:slug/help` | [x] | [x] |
+| `quoi` | Objet · Quoi ? | `/a/:slug/give/what` | [x] | [x] |
+| `comment` | Objet · Comment ? | `/a/:slug/give/how` | [x] | [x] |
+| `envois` | Objet · Départ | `/a/:slug/give/departures` | [x] | [x] |
+| `envoi` | Objet · Dépôt | `/a/:slug/give/drop-off` | [x] | [x] |
+| `voyage` | Objet · Votre séjour | `/a/:slug/give/trip` | [x] | [x] |
+| `quand` | Objet · Quand ? | `/a/:slug/give/when` | [x] | [x] |
+| `verifier` | Objet · Vérifier | `/a/:slug/give/review` | [x] | [x] |
 | `lien` | Le lien est fait (écran prêt avec un exemple ; branché au vrai parcours en 4b) | `/a/:slug/give/done` | [ ] | [x] |
 | `suivi` | Suivi | `/tracking/:id` | [ ] | [ ] |
 | `calendrier` | Calendrier des envois | `/departures` | [ ] | [ ] |

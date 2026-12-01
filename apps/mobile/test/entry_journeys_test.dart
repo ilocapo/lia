@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:lia/features/discover/ui/association_screen.dart';
+
 import 'helpers/fakes.dart';
 
 /// The four doors of the value screen, end to end, on a fake backend.
@@ -50,7 +52,7 @@ void main() {
     await tapOn(tester, find.text('Créer mon compte'));
     await settle(tester);
     expect(find.text('Étape 1 sur 5'), findsOneWidget);
-    expect(find.text('Lia, c\'est quoi ?'), findsOneWidget);
+    expect(find.text('Lia, c\'est quoi ?'), findsOneWidget);
 
     await tapOn(tester, find.text('Suivant'));
     await settle(tester);
@@ -88,7 +90,7 @@ void main() {
     await tapOn(tester, find.text("J'ai 18 ans ou plus"));
     await tapOn(tester, find.text('Continuer'));
     await settle(tester);
-    expect(find.text('On vous prévient à chaque étape ?'), findsOneWidget);
+    expect(find.text('On vous prévient à chaque étape ?'), findsOneWidget);
     // Optional boxes are off by default (GDPR).
     expect(
       tester.widgetList<Switch>(find.byType(Switch)).every((s) => !s.value),
@@ -106,7 +108,7 @@ void main() {
       await tapOn(tester, find.text('Suivant'));
       await settle(tester);
     }
-    expect(find.textContaining('Dans « Moi »'), findsOneWidget);
+    expect(find.textContaining('Dans « Moi »'), findsOneWidget);
     await tapOn(tester, find.text("C'est compris"));
     await settle(tester);
     expect(find.textContaining('Voici un besoin réel'), findsNothing);
@@ -131,13 +133,17 @@ void main() {
 
     expect(find.text('Bonjour Ayaba'), findsOneWidget);
     expect(find.textContaining('Voici un besoin réel'), findsNothing);
-    expect(find.text('On vous prévient à chaque étape ?'), findsNothing);
+    expect(find.text('On vous prévient à chaque étape ?'), findsNothing);
   });
 
   testWidgets(
     'Découvrir sans compte: the account is asked only to help, then back there',
     (tester) async {
-      await tester.pumpWidget(await testApp(backend, readyPrefs));
+      await tester.pumpWidget(
+        await testApp(backend, readyPrefs, null, [
+          guestHelpAllowedProvider.overrideWithValue(false),
+        ]),
+      );
       await settle(tester);
 
       await tapOn(tester, find.text('Découvrir sans compte'));
@@ -179,7 +185,7 @@ void main() {
       await tester.pumpWidget(await testApp(backend, readyPrefs));
       await settle(tester);
 
-      await tapOn(tester, find.text('Vous êtes une association ?'));
+      await tapOn(tester, find.text('Vous êtes une association ?'));
       await settle(tester);
       expect(find.text('Votre association et Lia'), findsOneWidget);
 
@@ -200,10 +206,10 @@ void main() {
         await tester.pump();
       }
 
-      await fill('Par exemple : Foyer Saint-Joseph', 'Foyer Test');
-      await fill('Par exemple : Porto-Novo, Ouando', 'Bohicon');
+      await fill('Par exemple : Foyer Saint-Joseph', 'Foyer Test');
+      await fill('Par exemple : Porto-Novo, Ouando', 'Bohicon');
       await fill(
-        'Par exemple : Père Anselme, responsable',
+        'Par exemple : Père Anselme, responsable',
         'Mme Test, responsable',
       );
       await fill('01 97 12 34 56', '97 12 34');

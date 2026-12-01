@@ -9,6 +9,9 @@ import '../../shell/ui/ask_account_sheet.dart';
 import '../data/association.dart';
 import '../data/discover_repository.dart';
 
+/// In the preview (no database) a guest may try the journey: nothing is saved.
+final guestHelpAllowedProvider = Provider<bool>((ref) => !LiaEnv.hasSupabase);
+
 final associationProvider = FutureProvider.family<Association?, String>((
   ref,
   slug,
@@ -48,7 +51,9 @@ class _AssociationScreenState extends ConsumerState<AssociationScreen> {
     final c = context.colors;
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).languageCode;
-    final guest = ref.watch(profileProvider).value == null;
+    final guest =
+        ref.watch(profileProvider).value == null &&
+        !ref.watch(guestHelpAllowedProvider);
     final help = Routes.help(a.slug);
     return Scaffold(
       bottomNavigationBar: LiaBottomBar(

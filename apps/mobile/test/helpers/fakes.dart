@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:lia/app/lia_app.dart';
 import 'package:lia/features/association/data/join_request_repository.dart';
 import 'package:lia/features/auth/data/auth_repository.dart';
@@ -159,6 +160,7 @@ Future<Widget> testApp(
   FakeBackend backend, [
   Map<String, Object> prefs = const {},
   InstallEnvironment? install,
+  List<Override> overrides = const [],
 ]) async {
   SharedPreferences.setMockInitialValues(prefs);
   final sp = await SharedPreferences.getInstance();
@@ -176,6 +178,7 @@ Future<Widget> testApp(
       ),
       if (install != null)
         installEnvironmentProvider.overrideWithValue(install),
+      ...overrides,
     ],
     child: const LiaApp(),
   );

@@ -313,11 +313,7 @@ class _Stage extends ConsumerWidget {
     Widget body;
     switch (step) {
       case 0:
-        body = Image.asset(
-          LiaIllustration.mains.asset,
-          package: 'lia_core',
-          height: 200,
-        );
+        body = const GuidePanel(1);
       case 1:
         body = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -437,9 +433,12 @@ class _Stage extends ConsumerWidget {
                   color: c.sun,
                   borderRadius: BorderRadius.circular(14),
                 ),
-                child: Image.asset(
-                  LiaIllustration.mains.asset,
-                  package: 'lia_core',
+                child: Center(
+                  child: LiaBrandIcon(
+                    LiaBrandIcons.donner,
+                    size: 24,
+                    color: c.onSun,
+                  ),
                 ),
               ),
               title: l.guideMoney,

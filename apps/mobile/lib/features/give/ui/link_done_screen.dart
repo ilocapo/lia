@@ -3,14 +3,10 @@ import 'package:lia_core/lia_core.dart';
 
 /// One line of the tracking list under "Le lien est fait".
 class LinkStep {
-  const LinkStep({
-    required this.title,
-    required this.detail,
-    this.done = false,
-  });
+  const LinkStep({required this.title, this.detail, this.done = false});
 
   final String title;
-  final String detail;
+  final String? detail;
   final bool done;
 }
 
@@ -20,14 +16,14 @@ class LinkStep {
 class LinkDoneScreen extends StatefulWidget {
   const LinkDoneScreen({
     super.key,
-    required this.name,
+    this.name,
     required this.detail,
     required this.steps,
     required this.onFollow,
   });
 
-  /// The donor's first name.
-  final String name;
+  /// The donor's first name (null for someone without a profile).
+  final String? name;
 
   /// "Votre colis part de Paris le 12 janvier."
   final String detail;
@@ -102,7 +98,9 @@ class _LinkDoneScreenState extends State<LinkDoneScreen>
               ),
               const SizedBox(height: 8),
               Text(
-                l.linkDoneBody(widget.name, widget.detail),
+                (widget.name ?? '').isEmpty
+                    ? l.linkDoneBodyAnon(widget.detail)
+                    : l.linkDoneBody(widget.name!, widget.detail),
                 textAlign: TextAlign.center,
                 style: LiaText.body(size: 16, height: 1.4, color: c.ink),
               ),
@@ -167,11 +165,13 @@ class _StepRow extends StatelessWidget {
                     step.title,
                     style: LiaText.body(size: 15, weight: 700, color: c.ink),
                   ),
-                  const SizedBox(height: 2),
-                  Text(
-                    step.detail,
-                    style: LiaText.body(size: 13, color: c.muted),
-                  ),
+                  if (step.detail != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      step.detail!,
+                      style: LiaText.body(size: 13, color: c.muted),
+                    ),
+                  ],
                 ],
               ),
             ),

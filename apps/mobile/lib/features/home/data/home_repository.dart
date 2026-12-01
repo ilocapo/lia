@@ -44,9 +44,7 @@ class Category {
 
   String label(String languageCode) => languageCode == 'en' ? labelEn : labelFr;
 
-  LiaIllustration get picture =>
-      LiaIllustration.values.asNameMap()[illustration] ??
-      LiaIllustration.cahier;
+  LiaIllustration get picture => LiaIllustration.fromName(illustration);
 }
 
 abstract class HomeRepository {

@@ -19,6 +19,12 @@ abstract final class Routes {
   static const notifications = '/notifications';
   static String association(String slug) => '/a/$slug';
   static String help(String slug) => '/a/$slug/help';
+  static String give(String slug) => '/a/$slug/give';
+  static String giveDone(String slug) => '/a/$slug/give/done';
+  static String tracking(String code) => '/tracking/$code';
+  static const monthly = '/monthly';
+  static const volunteer = '/volunteer';
+  static const newCollection = '/c/new';
   static const trust = '/trust';
 
   static const associationEntry = '/association';

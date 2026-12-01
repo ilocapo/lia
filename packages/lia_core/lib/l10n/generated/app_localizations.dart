@@ -191,7 +191,7 @@ abstract class AppLocalizations {
   /// No description provided for @languageFonHint.
   ///
   /// In fr, this message translates to:
-  /// **'Bientôt : Lia vous guide à voix haute en fon'**
+  /// **'Bientôt : Lia vous guide à voix haute en fon'**
   String get languageFonHint;
 
   /// No description provided for @soonBadge.
@@ -227,13 +227,13 @@ abstract class AppLocalizations {
   /// No description provided for @fonChosen.
   ///
   /// In fr, this message translates to:
-  /// **'Guide audio en fon demandé. Nous vous préviendrons dès qu\'il sera prêt ; en attendant, l\'app est en français.'**
+  /// **'Guide audio en fon demandé. Nous vous préviendrons dès qu\'il sera prêt ; en attendant, l\'app est en français.'**
   String get fonChosen;
 
   /// No description provided for @countryQuestion.
   ///
   /// In fr, this message translates to:
-  /// **'Où vivez-vous ?'**
+  /// **'Où vivez-vous ?'**
   String get countryQuestion;
 
   /// No description provided for @countryOther.
@@ -305,7 +305,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeAssociation.
   ///
   /// In fr, this message translates to:
-  /// **'Vous êtes une association ?'**
+  /// **'Vous êtes une association ?'**
   String get welcomeAssociation;
 
   /// No description provided for @installTitle.
@@ -317,7 +317,7 @@ abstract class AppLocalizations {
   /// No description provided for @installBody.
   ///
   /// In fr, this message translates to:
-  /// **'Ajoutez Lia à votre écran d\'accueil : vous la retrouvez en un geste, comme une application. Rien à télécharger dans un magasin.'**
+  /// **'Ajoutez Lia à votre écran d\'accueil : vous la retrouvez en un geste, comme une application. Rien à télécharger dans un magasin.'**
   String get installBody;
 
   /// No description provided for @installButton.
@@ -347,13 +347,13 @@ abstract class AppLocalizations {
   /// No description provided for @installIosStep2.
   ///
   /// In fr, this message translates to:
-  /// **'Faites défiler, puis touchez « Sur l\'écran d\'accueil ».'**
+  /// **'Faites défiler, puis touchez « Sur l\'écran d\'accueil ».'**
   String get installIosStep2;
 
   /// No description provided for @installIosStep3.
   ///
   /// In fr, this message translates to:
-  /// **'Touchez « Ajouter », en haut à droite.'**
+  /// **'Touchez « Ajouter », en haut à droite.'**
   String get installIosStep3;
 
   /// No description provided for @installAndroidStep1.
@@ -365,19 +365,19 @@ abstract class AppLocalizations {
   /// No description provided for @installAndroidStep2.
   ///
   /// In fr, this message translates to:
-  /// **'Touchez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».'**
+  /// **'Touchez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».'**
   String get installAndroidStep2;
 
   /// No description provided for @installOtherBody.
   ///
   /// In fr, this message translates to:
-  /// **'Dans le menu de votre navigateur, choisissez « Installer Lia » ou « Ajouter à l\'écran d\'accueil ».'**
+  /// **'Dans le menu de votre navigateur, choisissez « Installer Lia » ou « Ajouter à l\'écran d\'accueil ».'**
   String get installOtherBody;
 
   /// No description provided for @installDoneTitle.
   ///
   /// In fr, this message translates to:
-  /// **'C\'est fait !'**
+  /// **'C\'est fait !'**
   String get installDoneTitle;
 
   /// No description provided for @installDoneBody.
@@ -395,7 +395,7 @@ abstract class AppLocalizations {
   /// No description provided for @demoNote.
   ///
   /// In fr, this message translates to:
-  /// **'Version de démonstration : les associations et les besoins affichés sont des exemples.'**
+  /// **'Version de démonstration : les associations et les besoins affichés sont des exemples.'**
   String get demoNote;
 
   /// No description provided for @exploreTitle.
@@ -449,7 +449,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreEmptyTitle.
   ///
   /// In fr, this message translates to:
-  /// **'Rien pour « {query} »'**
+  /// **'Rien pour « {query} »'**
   String exploreEmptyTitle(String query);
 
   /// No description provided for @exploreEmptyFilters.
@@ -461,7 +461,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreEmptyBody.
   ///
   /// In fr, this message translates to:
-  /// **'Aucune association vérifiée ne demande cela pour le moment. Élargissez la recherche, ou revenez bientôt : les besoins changent chaque semaine.'**
+  /// **'Aucune association vérifiée ne demande cela pour le moment. Élargissez la recherche, ou revenez bientôt : les besoins changent chaque semaine.'**
   String get exploreEmptyBody;
 
   /// No description provided for @exploreWiden.
@@ -515,7 +515,7 @@ abstract class AppLocalizations {
   /// No description provided for @orgPending.
   ///
   /// In fr, this message translates to:
-  /// **'Vérification en cours : notre équipe passe bientôt. En attendant, les dons ne sont pas encore possibles.'**
+  /// **'Vérification en cours : notre équipe passe bientôt. En attendant, les dons ne sont pas encore possibles.'**
   String get orgPending;
 
   /// No description provided for @orgHelp.
@@ -602,6 +602,12 @@ abstract class AppLocalizations {
   /// **'Merci, {name}. {detail}'**
   String linkDoneBody(String name, String detail);
 
+  /// No description provided for @linkDoneBodyAnon.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci. {detail}'**
+  String linkDoneBodyAnon(String detail);
+
   /// No description provided for @linkFollow.
   ///
   /// In fr, this message translates to:
@@ -631,6 +637,678 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'Remis à l\'association'**
   String get linkStepDelivered;
+
+  /// No description provided for @helpContext.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pour {org}'**
+  String helpContext(String org);
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment voulez-vous aider ?'**
+  String get helpTitle;
+
+  /// No description provided for @helpSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque geste compte autant.'**
+  String get helpSub;
+
+  /// No description provided for @helpObjectTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Offrir un objet'**
+  String get helpObjectTitle;
+
+  /// No description provided for @helpObjectBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Cahiers, vêtements, matériel : ce qui manque vraiment, neuf ou en très bon état.'**
+  String get helpObjectBody;
+
+  /// No description provided for @helpMoneyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donner de l\'argent'**
+  String get helpMoneyTitle;
+
+  /// No description provided for @helpMoneyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'association achète exactement ce qu\'il faut, et vous envoie la facture et une photo.'**
+  String get helpMoneyBody;
+
+  /// No description provided for @helpMonthlyTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aider chaque mois'**
+  String get helpMonthlyTitle;
+
+  /// No description provided for @helpMonthlyBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Scolarité, colis mensuel, soutien'**
+  String get helpMonthlyBody;
+
+  /// No description provided for @helpTimeTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Donner du temps'**
+  String get helpTimeTitle;
+
+  /// No description provided for @helpTimeBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'À distance ou sur place'**
+  String get helpTimeBody;
+
+  /// No description provided for @helpGroupTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aider à plusieurs'**
+  String get helpGroupTitle;
+
+  /// No description provided for @helpGroupBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lancez une collecte avec votre famille, vos amis ou vos collègues'**
+  String get helpGroupBody;
+
+  /// No description provided for @giveStepWhat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quoi'**
+  String get giveStepWhat;
+
+  /// No description provided for @giveStepHow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment'**
+  String get giveStepHow;
+
+  /// No description provided for @giveStepWhen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand'**
+  String get giveStepWhen;
+
+  /// No description provided for @giveStepDeparture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ'**
+  String get giveStepDeparture;
+
+  /// No description provided for @giveStepReview.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vérifier'**
+  String get giveStepReview;
+
+  /// No description provided for @giveStepOf.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {n} sur {total}'**
+  String giveStepOf(int n, int total);
+
+  /// No description provided for @giveWhatTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que pouvez-vous offrir ?'**
+  String get giveWhatTitle;
+
+  /// No description provided for @giveMissing.
+  ///
+  /// In fr, this message translates to:
+  /// **'Il en manque {count}'**
+  String giveMissing(int count);
+
+  /// No description provided for @giveLess.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un de moins'**
+  String get giveLess;
+
+  /// No description provided for @giveMore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un de plus'**
+  String get giveMore;
+
+  /// No description provided for @giveOther.
+  ///
+  /// In fr, this message translates to:
+  /// **'+ Proposer autre chose'**
+  String get giveOther;
+
+  /// No description provided for @giveOtherTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Que souhaitez-vous offrir d\'autre ?'**
+  String get giveOtherTitle;
+
+  /// No description provided for @giveOtherHint.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ex. : une trousse'**
+  String get giveOtherHint;
+
+  /// No description provided for @giveAdd.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajouter'**
+  String get giveAdd;
+
+  /// No description provided for @giveRemove.
+  ///
+  /// In fr, this message translates to:
+  /// **'Retirer'**
+  String get giveRemove;
+
+  /// No description provided for @giveCondition.
+  ///
+  /// In fr, this message translates to:
+  /// **'État des articles'**
+  String get giveCondition;
+
+  /// No description provided for @giveNew.
+  ///
+  /// In fr, this message translates to:
+  /// **'Neufs'**
+  String get giveNew;
+
+  /// No description provided for @giveGood.
+  ///
+  /// In fr, this message translates to:
+  /// **'Très bon état'**
+  String get giveGood;
+
+  /// No description provided for @giveItemsCount.
+  ///
+  /// In fr, this message translates to:
+  /// **'{count, plural, =1{1 article} other{{count} articles}}'**
+  String giveItemsCount(int count);
+
+  /// No description provided for @giveKgApprox.
+  ///
+  /// In fr, this message translates to:
+  /// **'≈ {kg} kg'**
+  String giveKgApprox(int kg);
+
+  /// No description provided for @giveHowTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment vos articles vont-ils voyager ?'**
+  String get giveHowTitle;
+
+  /// No description provided for @modeRelayTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Au point relais Lia de Fidjrossè'**
+  String get modeRelayTitle;
+
+  /// No description provided for @modeRelayBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvert du lundi au samedi, de 9 h à 18 h. Notre équipe livre l\'association chaque jeudi.'**
+  String get modeRelayBody;
+
+  /// No description provided for @modeInPersonTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je le remets moi-même'**
+  String get modeInPersonTitle;
+
+  /// No description provided for @modeInPersonBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'À l\'association, sur un rendez-vous fixé avec la responsable.'**
+  String get modeInPersonBody;
+
+  /// No description provided for @modeGroupedTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis groupé depuis la France'**
+  String get modeGroupedTitle;
+
+  /// No description provided for @modeGroupedBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous déposez votre colis dans un point partenaire (Paris, Lyon, Marseille, Bruxelles). Il part en avion avec les autres, une fois par mois.'**
+  String get modeGroupedBody;
+
+  /// No description provided for @modeSuitcaseTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Valise solidaire'**
+  String get modeSuitcaseTitle;
+
+  /// No description provided for @modeSuitcaseBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un voyageur qui part au Bénin emporte vos articles dans ses kilos libres. Gratuit.'**
+  String get modeSuitcaseBody;
+
+  /// No description provided for @modeCoachTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Colis par car depuis Lomé'**
+  String get modeCoachTitle;
+
+  /// No description provided for @modeCoachBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous déposez à la gare routière d\'Agbalépédogan. Arrivée le lendemain au relais de Cotonou.'**
+  String get modeCoachBody;
+
+  /// No description provided for @modeTripTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je viens au Bénin'**
+  String get modeTripTitle;
+
+  /// No description provided for @modeTripBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous remettez vous-même vos articles pendant votre séjour, sur rendez-vous.'**
+  String get modeTripBody;
+
+  /// No description provided for @giveHowTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Les frais de transport sont indiqués avant de valider. La valise solidaire est gratuite.'**
+  String get giveHowTip;
+
+  /// No description provided for @giveDepartureTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Choisissez un départ'**
+  String get giveDepartureTitle;
+
+  /// No description provided for @giveDepSubGrouped.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un départ par mois en avion, et un conteneur par trimestre pour les gros volumes.'**
+  String get giveDepSubGrouped;
+
+  /// No description provided for @giveDepSubSuitcase.
+  ///
+  /// In fr, this message translates to:
+  /// **'Des voyageurs qui partent au Bénin et offrent leurs kilos libres.'**
+  String get giveDepSubSuitcase;
+
+  /// No description provided for @giveDepSubCoach.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le car part deux fois par semaine de Lomé.'**
+  String get giveDepSubCoach;
+
+  /// No description provided for @giveDeposit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôt'**
+  String get giveDeposit;
+
+  /// No description provided for @giveDeparture.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ'**
+  String get giveDeparture;
+
+  /// No description provided for @giveArrival.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée'**
+  String get giveArrival;
+
+  /// No description provided for @giveDepositBefore.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôt avant le {date}'**
+  String giveDepositBefore(String date);
+
+  /// No description provided for @giveFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gratuit'**
+  String get giveFree;
+
+  /// No description provided for @givePerKg.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} le kilo'**
+  String givePerKg(String price);
+
+  /// No description provided for @givePerParcel.
+  ///
+  /// In fr, this message translates to:
+  /// **'{price} le colis'**
+  String givePerParcel(String price);
+
+  /// No description provided for @giveDropTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Où déposer votre colis ?'**
+  String get giveDropTitle;
+
+  /// No description provided for @giveDropSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'À déposer avant le {date}.'**
+  String giveDropSub(String date);
+
+  /// No description provided for @giveMeetTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rencontrer {who}'**
+  String giveMeetTitle(String who);
+
+  /// No description provided for @giveMeetSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'{route} · {date}. {who} vous écrira pour fixer un rendez-vous avant le {deadline}.'**
+  String giveMeetSub(String route, String date, String who, String deadline);
+
+  /// No description provided for @giveMeetNote.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lieu exact convenu par message'**
+  String get giveMeetNote;
+
+  /// No description provided for @giveWeight.
+  ///
+  /// In fr, this message translates to:
+  /// **'Poids estimé'**
+  String get giveWeight;
+
+  /// No description provided for @giveWeightSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Calculé d\'après vos articles, modifiable'**
+  String get giveWeightSub;
+
+  /// No description provided for @giveLessKg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moins'**
+  String get giveLessKg;
+
+  /// No description provided for @giveMoreKg.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus'**
+  String get giveMoreKg;
+
+  /// No description provided for @giveTransport.
+  ///
+  /// In fr, this message translates to:
+  /// **'Participation au transport'**
+  String get giveTransport;
+
+  /// No description provided for @giveTransportFree.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le voyageur ne demande rien'**
+  String get giveTransportFree;
+
+  /// No description provided for @giveTransportFlat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un prix par colis, payé au guichet'**
+  String get giveTransportFlat;
+
+  /// No description provided for @giveTransportKg.
+  ///
+  /// In fr, this message translates to:
+  /// **'{kg} kg × {price}, payée au dépôt par carte ou en espèces'**
+  String giveTransportKg(int kg, String price);
+
+  /// No description provided for @giveToPrepare.
+  ///
+  /// In fr, this message translates to:
+  /// **'À préparer'**
+  String get giveToPrepare;
+
+  /// No description provided for @giveTodo1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un carton ou un sac bien fermé, 20 kg au maximum'**
+  String get giveTodo1;
+
+  /// No description provided for @giveTodo2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le code écrit sur le carton : nous vous le donnons à la fin'**
+  String get giveTodo2;
+
+  /// No description provided for @giveTodo3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pas de liquides, de médicaments, de piles ni de nourriture'**
+  String get giveTodo3;
+
+  /// No description provided for @giveTripTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand venez-vous au Bénin ?'**
+  String get giveTripTitle;
+
+  /// No description provided for @giveTripSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'association vous proposera un rendez-vous pendant votre séjour.'**
+  String get giveTripSub;
+
+  /// No description provided for @giveArrivalDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Arrivée'**
+  String get giveArrivalDate;
+
+  /// No description provided for @giveDepartureDate.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ'**
+  String get giveDepartureDate;
+
+  /// No description provided for @giveTripTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pendant les fêtes, pensez à prévenir tôt : beaucoup de familles viennent en décembre.'**
+  String get giveTripTip;
+
+  /// No description provided for @giveWhenDropTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand pouvez-vous déposer ?'**
+  String get giveWhenDropTitle;
+
+  /// No description provided for @giveWhenVisitTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand pouvez-vous passer ?'**
+  String get giveWhenVisitTitle;
+
+  /// No description provided for @giveWhenRelaySub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Point relais de Fidjrossè'**
+  String get giveWhenRelaySub;
+
+  /// No description provided for @giveWhenVisitSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'À l\'association. La responsable confirme sous 24 h.'**
+  String get giveWhenVisitSub;
+
+  /// No description provided for @giveDay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Jour'**
+  String get giveDay;
+
+  /// No description provided for @giveMoment.
+  ///
+  /// In fr, this message translates to:
+  /// **'Moment'**
+  String get giveMoment;
+
+  /// No description provided for @giveMorning.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le matin, de 9 h à 12 h'**
+  String get giveMorning;
+
+  /// No description provided for @giveMorningSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'équipe est là tout le temps'**
+  String get giveMorningSub;
+
+  /// No description provided for @giveAfternoon.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'après-midi, de 14 h à 18 h'**
+  String get giveAfternoon;
+
+  /// No description provided for @giveAfternoonSub.
+  ///
+  /// In fr, this message translates to:
+  /// **'Un peu plus de monde en fin de journée'**
+  String get giveAfternoonSub;
+
+  /// No description provided for @giveReminderTip.
+  ///
+  /// In fr, this message translates to:
+  /// **'Nous vous envoyons un rappel la veille.'**
+  String get giveReminderTip;
+
+  /// No description provided for @giveToday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Auj.'**
+  String get giveToday;
+
+  /// No description provided for @giveReviewTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Tout est bon ?'**
+  String get giveReviewTitle;
+
+  /// No description provided for @giveRowWhat.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quoi'**
+  String get giveRowWhat;
+
+  /// No description provided for @giveRowHow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Comment'**
+  String get giveRowHow;
+
+  /// No description provided for @giveRowWhen.
+  ///
+  /// In fr, this message translates to:
+  /// **'Quand'**
+  String get giveRowWhen;
+
+  /// No description provided for @giveRowDrop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôt'**
+  String get giveRowDrop;
+
+  /// No description provided for @giveEdit.
+  ///
+  /// In fr, this message translates to:
+  /// **'Modifier'**
+  String get giveEdit;
+
+  /// No description provided for @giveDuringStay.
+  ///
+  /// In fr, this message translates to:
+  /// **'Pendant votre séjour'**
+  String get giveDuringStay;
+
+  /// No description provided for @giveStayDates.
+  ///
+  /// In fr, this message translates to:
+  /// **'Du {from} au {to}'**
+  String giveStayDates(String from, String to);
+
+  /// No description provided for @giveDeliveredThursday.
+  ///
+  /// In fr, this message translates to:
+  /// **'Livré à l\'association chaque jeudi'**
+  String get giveDeliveredThursday;
+
+  /// No description provided for @giveTransportSummary.
+  ///
+  /// In fr, this message translates to:
+  /// **'transport {cost}'**
+  String giveTransportSummary(String cost);
+
+  /// No description provided for @giveCommitDrop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je m\'engage à déposer ces articles à temps pour le départ choisi. Si j\'ai un empêchement, je préviens l\'association.'**
+  String get giveCommitDrop;
+
+  /// No description provided for @giveCommitCome.
+  ///
+  /// In fr, this message translates to:
+  /// **'Je m\'engage à apporter ces articles au lieu et au moment choisis. Si j\'ai un empêchement, je préviens l\'association.'**
+  String get giveCommitCome;
+
+  /// No description provided for @giveSend.
+  ///
+  /// In fr, this message translates to:
+  /// **'Envoyer ma proposition'**
+  String get giveSend;
+
+  /// No description provided for @giveSendError.
+  ///
+  /// In fr, this message translates to:
+  /// **'Votre proposition n\'a pas pu partir et rien n\'a été enregistré. Voulez-vous réessayer ?'**
+  String get giveSendError;
+
+  /// No description provided for @giveDoneDetail.
+  ///
+  /// In fr, this message translates to:
+  /// **'{org} a bien reçu votre proposition : {what}. La responsable vous répond sous 24 h.'**
+  String giveDoneDetail(String org, String what);
+
+  /// No description provided for @giveDoneStepConfirm.
+  ///
+  /// In fr, this message translates to:
+  /// **'L\'association confirme votre proposition'**
+  String get giveDoneStepConfirm;
+
+  /// No description provided for @giveDoneStepDropLocal.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous déposez, on vous remet un code'**
+  String get giveDoneStepDropLocal;
+
+  /// No description provided for @giveDoneStepDropAbroad.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous déposez votre colis avant le {date}'**
+  String giveDoneStepDropAbroad(String date);
+
+  /// No description provided for @giveDoneStepPhoto.
+  ///
+  /// In fr, this message translates to:
+  /// **'Vous recevez la photo à l\'arrivée'**
+  String get giveDoneStepPhoto;
+
+  /// No description provided for @giveNoItems.
+  ///
+  /// In fr, this message translates to:
+  /// **'Aucun article'**
+  String get giveNoItems;
 
   /// No description provided for @trustTitle.
   ///
@@ -737,7 +1415,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide1Title.
   ///
   /// In fr, this message translates to:
-  /// **'Lia, c\'est quoi ?'**
+  /// **'Lia, c\'est quoi ?'**
   String get guide1Title;
 
   /// No description provided for @guide1Body.
@@ -755,7 +1433,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide2Body.
   ///
   /// In fr, this message translates to:
-  /// **'Chaque association dit exactement ce qui lui manque, et combien. Le fil montre ce qui est déjà arrivé. Touchez « J\'aide » pour proposer.'**
+  /// **'Chaque association dit exactement ce qui lui manque, et combien. Le fil montre ce qui est déjà arrivé. Touchez « J\'aide » pour proposer.'**
   String get guide2Body;
 
   /// No description provided for @guide3Title.
@@ -989,7 +1667,7 @@ abstract class AppLocalizations {
   /// No description provided for @emailInvalid.
   ///
   /// In fr, this message translates to:
-  /// **'Vérifiez l\'adresse. Par exemple : prenom@exemple.com'**
+  /// **'Vérifiez l\'adresse. Par exemple : prenom@exemple.com'**
   String get emailInvalid;
 
   /// No description provided for @sendCode.
@@ -1031,7 +1709,7 @@ abstract class AppLocalizations {
   /// No description provided for @alreadyAccount.
   ///
   /// In fr, this message translates to:
-  /// **'Déjà un compte ?'**
+  /// **'Déjà un compte ?'**
   String get alreadyAccount;
 
   /// No description provided for @signInLink.
@@ -1043,7 +1721,7 @@ abstract class AppLocalizations {
   /// No description provided for @noAccountYet.
   ///
   /// In fr, this message translates to:
-  /// **'Pas encore de compte ?'**
+  /// **'Pas encore de compte ?'**
   String get noAccountYet;
 
   /// No description provided for @createAccountLink.
@@ -1085,7 +1763,7 @@ abstract class AppLocalizations {
   /// No description provided for @codeResendIn.
   ///
   /// In fr, this message translates to:
-  /// **'Vous n\'avez rien reçu ? Nouveau code possible dans {time}'**
+  /// **'Vous n\'avez rien reçu ? Nouveau code possible dans {time}'**
   String codeResendIn(String time);
 
   /// No description provided for @codeResend.
@@ -1109,7 +1787,7 @@ abstract class AppLocalizations {
   /// No description provided for @codeLocalHint.
   ///
   /// In fr, this message translates to:
-  /// **'Version de test : les e-mails arrivent dans Mailpit (http://localhost:54324 sur le Mac).'**
+  /// **'Version de test : les e-mails arrivent dans Mailpit (http://localhost:54324 sur le Mac).'**
   String get codeLocalHint;
 
   /// No description provided for @profileTitle.
@@ -1133,7 +1811,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstNamePlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'Par exemple : Ayaba'**
+  /// **'Par exemple : Ayaba'**
   String get firstNamePlaceholder;
 
   /// No description provided for @firstNameHelp.
@@ -1145,7 +1823,7 @@ abstract class AppLocalizations {
   /// No description provided for @firstNameMissing.
   ///
   /// In fr, this message translates to:
-  /// **'Dites-nous votre prénom : c\'est ainsi que les associations vous remercieront.'**
+  /// **'Dites-nous votre prénom : c\'est ainsi que les associations vous remercieront.'**
   String get firstNameMissing;
 
   /// No description provided for @cityLabel.
@@ -1157,7 +1835,7 @@ abstract class AppLocalizations {
   /// No description provided for @cityPlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'Par exemple : Paris'**
+  /// **'Par exemple : Paris'**
   String get cityPlaceholder;
 
   /// No description provided for @adultLabel.
@@ -1175,7 +1853,7 @@ abstract class AppLocalizations {
   /// No description provided for @notifTitle.
   ///
   /// In fr, this message translates to:
-  /// **'On vous prévient à chaque étape ?'**
+  /// **'On vous prévient à chaque étape ?'**
   String get notifTitle;
 
   /// No description provided for @notifBody.
@@ -1331,25 +2009,25 @@ abstract class AppLocalizations {
   /// No description provided for @tour1.
   ///
   /// In fr, this message translates to:
-  /// **'Voici un besoin réel, vérifié par notre équipe. Touchez « J\'aide » pour proposer ce qui manque.'**
+  /// **'Voici un besoin réel, vérifié par notre équipe. Touchez « J\'aide » pour proposer ce qui manque.'**
   String get tour1;
 
   /// No description provided for @tour2.
   ///
   /// In fr, this message translates to:
-  /// **'Cherchez par catégorie : fournitures, vêtements, hygiène, matériel numérique, savoir-faire.'**
+  /// **'Cherchez par catégorie : fournitures, vêtements, hygiène, matériel numérique, savoir-faire.'**
   String get tour2;
 
   /// No description provided for @tour3.
   ///
   /// In fr, this message translates to:
-  /// **'Le bouton jaune + : pour faire un geste à tout moment, depuis n\'importe quel écran.'**
+  /// **'Le bouton jaune + : pour faire un geste à tout moment, depuis n\'importe quel écran.'**
   String get tour3;
 
   /// No description provided for @tour4.
   ///
   /// In fr, this message translates to:
-  /// **'Dans « Moi » : vos dons, leur suivi étape par étape, vos reçus et les réglages.'**
+  /// **'Dans « Moi » : vos dons, leur suivi étape par étape, vos reçus et les réglages.'**
   String get tour4;
 
   /// No description provided for @tourCounter.
@@ -1427,7 +2105,7 @@ abstract class AppLocalizations {
   /// No description provided for @assoAlreadyActive.
   ///
   /// In fr, this message translates to:
-  /// **'Espace déjà activé ?'**
+  /// **'Espace déjà activé ?'**
   String get assoAlreadyActive;
 
   /// No description provided for @assoContactContext.
@@ -1457,7 +2135,7 @@ abstract class AppLocalizations {
   /// No description provided for @assoNamePlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'Par exemple : Foyer Saint-Joseph'**
+  /// **'Par exemple : Foyer Saint-Joseph'**
   String get assoNamePlaceholder;
 
   /// No description provided for @assoKindLabel.
@@ -1499,7 +2177,7 @@ abstract class AppLocalizations {
   /// No description provided for @assoCityPlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'Par exemple : Porto-Novo, Ouando'**
+  /// **'Par exemple : Porto-Novo, Ouando'**
   String get assoCityPlaceholder;
 
   /// No description provided for @assoLeadLabel.
@@ -1511,7 +2189,7 @@ abstract class AppLocalizations {
   /// No description provided for @assoLeadPlaceholder.
   ///
   /// In fr, this message translates to:
-  /// **'Par exemple : Père Anselme, responsable'**
+  /// **'Par exemple : Père Anselme, responsable'**
   String get assoLeadPlaceholder;
 
   /// No description provided for @assoPhoneLabel.
@@ -1529,13 +2207,13 @@ abstract class AppLocalizations {
   /// No description provided for @assoPhoneInvalid.
   ///
   /// In fr, this message translates to:
-  /// **'Il manque des chiffres. Au Bénin, par exemple : 01 97 12 34 56'**
+  /// **'Il manque des chiffres. Au Bénin, par exemple : 01 97 12 34 56'**
   String get assoPhoneInvalid;
 
   /// No description provided for @assoMessageLabel.
   ///
   /// In fr, this message translates to:
-  /// **'Qui accueillez-vous, et de quoi avez-vous besoin ?'**
+  /// **'Qui accueillez-vous, et de quoi avez-vous besoin ?'**
   String get assoMessageLabel;
 
   /// No description provided for @assoMessagePlaceholder.

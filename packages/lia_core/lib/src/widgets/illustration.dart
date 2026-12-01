@@ -2,19 +2,73 @@ import 'package:flutter/material.dart';
 
 import '../theme/lia_colors.dart';
 
-/// Illustrations extracted from the prototype (`IMG`), in assets/illustrations.
+/// The object illustrations of the brand kit (`svg/objets`, `svg/illustrations`),
+/// drawn in mango, night brown and cream. Sources: assets/illustrations/src.
 enum LiaIllustration {
-  cahier,
-  sandales,
-  cartable,
-  mains,
-  etiquette,
-  valise,
-  hygiene,
-  numerique,
-  savoir;
+  ballon('ballon'),
+  cahier('cahier'),
+  cartable('cartable'),
+  colis('colis'),
+  couverture('couverture'),
+  etiquette('etiquette'),
+  jeu('jeu'),
+  lingeSavon('linge-savon'),
+  livre('livre'),
+  lunettes('lunettes'),
+  ordinateur('ordinateur'),
+  sandales('sandales'),
+  tShirt('t-shirt'),
+  trousse('trousse'),
+  valise('valise'),
 
-  String get asset => 'assets/illustrations/$name.webp';
+  /// The same objects with the thread tied in an infinity (the link).
+  lienCahier('lien-cahier'),
+  lienCartable('lien-cartable'),
+  lienColis('lien-colis');
+
+  const LiaIllustration(this.file);
+
+  final String file;
+
+  String get asset => 'assets/illustrations/$file.webp';
+
+  /// Names stored in the database ("cahier", "hygiene", "savoir"…). Names from
+  /// before the brand kit keep working and point to the closest new drawing.
+  static LiaIllustration fromName(String? name, {LiaIllustration? orElse}) {
+    const aliases = {
+      'hygiene': lingeSavon,
+      'numerique': ordinateur,
+      'savoir': livre,
+      'mains': lienColis,
+    };
+    if (name == null) return orElse ?? cahier;
+    final key = name.trim();
+    for (final v in values) {
+      if (v.name == key || v.file == key) return v;
+    }
+    return aliases[key] ?? orElse ?? cahier;
+  }
+}
+
+/// One of the five panels of the guide (`svg/etapes/guide-5-etapes.svg`): the
+/// thread runs from one panel to the next. [step] is 1 to 5.
+class GuidePanel extends StatelessWidget {
+  const GuidePanel(this.step, {super.key, this.height = 200});
+
+  final int step;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    return ExcludeSemantics(
+      child: Image.asset(
+        'assets/illustrations/guide-$step.webp',
+        package: 'lia_core',
+        height: height,
+        fit: BoxFit.contain,
+      ),
+    );
+  }
 }
 
 /// An illustration on its light "plate" background (prototype `plate()`).

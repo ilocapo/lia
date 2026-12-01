@@ -8,7 +8,6 @@
   "offlineMessage": "Pas de connexion pour l'instant. Vérifiez votre réseau, puis réessayez.",
   "genericError": "Ça n'a pas marché. Réessayez dans un instant.",
   "comingSoon": "Cet écran arrive bientôt.",
-
   "brandTagline": "Chaque geste compte, à votre rythme.",
   "splashGetStarted": "Commencer · Get started",
   "splashSkipHint": "Touchez l'écran pour passer",
@@ -16,75 +15,124 @@
   "languageSubtitle": "Choose your language · Vous pourrez tout changer plus tard.",
   "languageFrenchHint": "Continuer en français",
   "languageEnglishHint": "Continue in English",
-  "languageFonHint": "Bientôt : Lia vous guide à voix haute en fon",
+  "languageFonHint": "Bientôt : Lia vous guide à voix haute en fon",
   "soonBadge": "Bientôt",
   "fonSheetTitle": "Le fon arrive bientôt",
   "fonSheetBody": "Nous préparons un assistant qui lira chaque écran à voix haute en fon, pour celles et ceux qui préfèrent écouter plutôt que lire. En attendant, l'app s'affiche en français.",
   "fonSheetYes": "Continuer en français, et me prévenir",
   "fonSheetNo": "Fermer",
-  "fonChosen": "Guide audio en fon demandé. Nous vous préviendrons dès qu'il sera prêt ; en attendant, l'app est en français.",
-  "countryQuestion": "Où vivez-vous ?",
+  "fonChosen": "Guide audio en fon demandé. Nous vous préviendrons dès qu'il sera prêt ; en attendant, l'app est en français.",
+  "countryQuestion": "Où vivez-vous ?",
   "countryOther": "Autre pays",
   "textSizeLabel": "Taille du texte",
   "textSizeNormal": "Normale",
   "textSizeLarge": "Grande",
   "textSizeExtraLarge": "Très grande",
-
   "welcomeEyebrow": "Bonne arrivée sur Lia",
   "welcomeTitle": "Les besoins réels, les gestes qui comptent.",
   "welcomeBody": "Des orphelinats et des associations du Bénin, visités un par un. Vous voyez ce qui leur manque, vous aidez comme vous pouvez, d'ici ou de loin.",
   "welcomeCreateAccount": "Créer mon compte",
   "welcomeHaveAccount": "J'ai déjà un compte",
   "welcomeGuest": "Découvrir sans compte",
-  "welcomeAssociation": "Vous êtes une association ?",
-
+  "welcomeAssociation": "Vous êtes une association ?",
   "installTitle": "Gardez Lia sur votre téléphone",
-  "installBody": "Ajoutez Lia à votre écran d'accueil : vous la retrouvez en un geste, comme une application. Rien à télécharger dans un magasin.",
+  "installBody": "Ajoutez Lia à votre écran d'accueil : vous la retrouvez en un geste, comme une application. Rien à télécharger dans un magasin.",
   "installButton": "Installer Lia",
   "installLater": "Plus tard",
   "installIosSafari": "Sur iPhone, cela se fait depuis Safari. Ouvrez Lia dans Safari pour continuer.",
   "installIosStep1": "Touchez le bouton Partager, en bas de l'écran.",
-  "installIosStep2": "Faites défiler, puis touchez « Sur l'écran d'accueil ».",
-  "installIosStep3": "Touchez « Ajouter », en haut à droite.",
+  "installIosStep2": "Faites défiler, puis touchez « Sur l'écran d'accueil ».",
+  "installIosStep3": "Touchez « Ajouter », en haut à droite.",
   "installAndroidStep1": "Touchez les trois points du menu, en haut à droite.",
-  "installAndroidStep2": "Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
-  "installOtherBody": "Dans le menu de votre navigateur, choisissez « Installer Lia » ou « Ajouter à l'écran d'accueil ».",
-  "installDoneTitle": "C'est fait !",
+  "installAndroidStep2": "Touchez « Installer l'application » ou « Ajouter à l'écran d'accueil ».",
+  "installOtherBody": "Dans le menu de votre navigateur, choisissez « Installer Lia » ou « Ajouter à l'écran d'accueil ».",
+  "installDoneTitle": "C'est fait !",
   "installDoneBody": "Lia est sur votre écran d'accueil. Ouvrez-la à partir de là, quand vous voulez.",
   "installStepNumber": "Étape {number}",
-  "@installStepNumber": {"placeholders": {"number": {"type": "int"}}},
-  "demoNote": "Version de démonstration : les associations et les besoins affichés sont des exemples.",
+  "@installStepNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "demoNote": "Version de démonstration : les associations et les besoins affichés sont des exemples.",
   "exploreTitle": "Explorer",
   "exploreSearchHint": "Un besoin, une ville…",
   "exploreSearchClear": "Effacer la recherche",
   "exploreAllCities": "Tout le Bénin",
   "exploreVerifiedOnly": "Vérifiées sur place uniquement",
   "exploreCount": "{count, plural, =1{1 association} other{{count} associations}}",
-  "@exploreCount": {"placeholders": {"count": {"type": "int"}}},
+  "@exploreCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "verifiedBadge": "Vérifiée",
   "visitPlanned": "Visite prévue",
-  "exploreEmptyTitle": "Rien pour « {query} »",
-  "@exploreEmptyTitle": {"placeholders": {"query": {"type": "String"}}},
+  "exploreEmptyTitle": "Rien pour « {query} »",
+  "@exploreEmptyTitle": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
   "exploreEmptyFilters": "ces filtres",
-  "exploreEmptyBody": "Aucune association vérifiée ne demande cela pour le moment. Élargissez la recherche, ou revenez bientôt : les besoins changent chaque semaine.",
+  "exploreEmptyBody": "Aucune association vérifiée ne demande cela pour le moment. Élargissez la recherche, ou revenez bientôt : les besoins changent chaque semaine.",
   "exploreWiden": "Tout le Bénin, sans filtre",
   "exploreErrorTitle": "La connexion ne passe pas",
   "exploreErrorBody": "Les associations n'ont pas pu s'afficher. Vos filtres sont gardés, on réessaie quand vous voulez.",
   "orgTabNeeds": "Besoins",
   "orgTabAbout": "Présentation",
   "orgHosts": "accueille {who}",
-  "@orgHosts": {"placeholders": {"who": {"type": "String"}}},
+  "@orgHosts": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
   "orgVerifiedOn": "Visitée et vérifiée le {date}",
-  "@orgVerifiedOn": {"placeholders": {"date": {"type": "String"}}},
+  "@orgVerifiedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
   "orgVerifiedHow": "Notre équipe est allée sur place. Comment on vérifie",
-  "orgPending": "Vérification en cours : notre équipe passe bientôt. En attendant, les dons ne sont pas encore possibles.",
+  "orgPending": "Vérification en cours : notre équipe passe bientôt. En attendant, les dons ne sont pas encore possibles.",
   "orgHelp": "Aider {short}",
-  "@orgHelp": {"placeholders": {"short": {"type": "String"}}},
+  "@orgHelp": {
+    "placeholders": {
+      "short": {
+        "type": "String"
+      }
+    }
+  },
   "orgNeedsCount": "{count, plural, =1{1 besoin} other{{count} besoins}}",
-  "@orgNeedsCount": {"placeholders": {"count": {"type": "int"}}},
+  "@orgNeedsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "orgUrgent": "Prioritaire",
   "orgReceived": "{have} sur {want} reçus",
-  "@orgReceived": {"placeholders": {"have": {"type": "int"}, "want": {"type": "int"}}},
+  "@orgReceived": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "want": {
+        "type": "int"
+      }
+    }
+  },
   "orgHostsLabel": "Accueille",
   "orgSince": "Depuis",
   "orgTeam": "Équipe",
@@ -95,12 +143,274 @@
   "orgBack": "Retour à l'exploration",
   "linkDoneTitle": "Le lien est fait.",
   "linkDoneBody": "Merci, {name}. {detail}",
-  "@linkDoneBody": {"placeholders": {"name": {"type": "String"}, "detail": {"type": "String"}}},
+  "@linkDoneBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
+  "linkDoneBodyAnon": "Merci. {detail}",
+  "@linkDoneBodyAnon": {
+    "placeholders": {
+      "detail": {
+        "type": "String"
+      }
+    }
+  },
   "linkFollow": "Suivre mon colis",
   "linkStepSent": "Proposition envoyée",
   "linkStepDrop": "Dépôt au point relais",
   "linkStepDepart": "Départ vers le Bénin",
   "linkStepDelivered": "Remis à l'association",
+  "helpContext": "Pour {org}",
+  "@helpContext": {
+    "placeholders": {
+      "org": {
+        "type": "String"
+      }
+    }
+  },
+  "helpTitle": "Comment voulez-vous aider ?",
+  "helpSub": "Chaque geste compte autant.",
+  "helpObjectTitle": "Offrir un objet",
+  "helpObjectBody": "Cahiers, vêtements, matériel : ce qui manque vraiment, neuf ou en très bon état.",
+  "helpMoneyTitle": "Donner de l'argent",
+  "helpMoneyBody": "L'association achète exactement ce qu'il faut, et vous envoie la facture et une photo.",
+  "helpMonthlyTitle": "Aider chaque mois",
+  "helpMonthlyBody": "Scolarité, colis mensuel, soutien",
+  "helpTimeTitle": "Donner du temps",
+  "helpTimeBody": "À distance ou sur place",
+  "helpGroupTitle": "Aider à plusieurs",
+  "helpGroupBody": "Lancez une collecte avec votre famille, vos amis ou vos collègues",
+  "giveStepWhat": "Quoi",
+  "giveStepHow": "Comment",
+  "giveStepWhen": "Quand",
+  "giveStepDeparture": "Départ",
+  "giveStepReview": "Vérifier",
+  "giveStepOf": "Étape {n} sur {total}",
+  "@giveStepOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "giveWhatTitle": "Que pouvez-vous offrir ?",
+  "giveMissing": "Il en manque {count}",
+  "@giveMissing": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giveLess": "Un de moins",
+  "giveMore": "Un de plus",
+  "giveOther": "+ Proposer autre chose",
+  "giveOtherTitle": "Que souhaitez-vous offrir d'autre ?",
+  "giveOtherHint": "Ex. : une trousse",
+  "giveAdd": "Ajouter",
+  "giveRemove": "Retirer",
+  "giveCondition": "État des articles",
+  "giveNew": "Neufs",
+  "giveGood": "Très bon état",
+  "giveItemsCount": "{count, plural, =1{1 article} other{{count} articles}}",
+  "@giveItemsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "giveKgApprox": "≈ {kg} kg",
+  "@giveKgApprox": {
+    "placeholders": {
+      "kg": {
+        "type": "int"
+      }
+    }
+  },
+  "giveHowTitle": "Comment vos articles vont-ils voyager ?",
+  "modeRelayTitle": "Au point relais Lia de Fidjrossè",
+  "modeRelayBody": "Ouvert du lundi au samedi, de 9 h à 18 h. Notre équipe livre l'association chaque jeudi.",
+  "modeInPersonTitle": "Je le remets moi-même",
+  "modeInPersonBody": "À l'association, sur un rendez-vous fixé avec la responsable.",
+  "modeGroupedTitle": "Colis groupé depuis la France",
+  "modeGroupedBody": "Vous déposez votre colis dans un point partenaire (Paris, Lyon, Marseille, Bruxelles). Il part en avion avec les autres, une fois par mois.",
+  "modeSuitcaseTitle": "Valise solidaire",
+  "modeSuitcaseBody": "Un voyageur qui part au Bénin emporte vos articles dans ses kilos libres. Gratuit.",
+  "modeCoachTitle": "Colis par car depuis Lomé",
+  "modeCoachBody": "Vous déposez à la gare routière d'Agbalépédogan. Arrivée le lendemain au relais de Cotonou.",
+  "modeTripTitle": "Je viens au Bénin",
+  "modeTripBody": "Vous remettez vous-même vos articles pendant votre séjour, sur rendez-vous.",
+  "giveHowTip": "Les frais de transport sont indiqués avant de valider. La valise solidaire est gratuite.",
+  "giveDepartureTitle": "Choisissez un départ",
+  "giveDepSubGrouped": "Un départ par mois en avion, et un conteneur par trimestre pour les gros volumes.",
+  "giveDepSubSuitcase": "Des voyageurs qui partent au Bénin et offrent leurs kilos libres.",
+  "giveDepSubCoach": "Le car part deux fois par semaine de Lomé.",
+  "giveDeposit": "Dépôt",
+  "giveDeparture": "Départ",
+  "giveArrival": "Arrivée",
+  "giveDepositBefore": "Dépôt avant le {date}",
+  "@giveDepositBefore": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "giveFree": "Gratuit",
+  "givePerKg": "{price} le kilo",
+  "@givePerKg": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "givePerParcel": "{price} le colis",
+  "@givePerParcel": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "giveDropTitle": "Où déposer votre colis ?",
+  "giveDropSub": "À déposer avant le {date}.",
+  "@giveDropSub": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "giveMeetTitle": "Rencontrer {who}",
+  "@giveMeetTitle": {
+    "placeholders": {
+      "who": {
+        "type": "String"
+      }
+    }
+  },
+  "giveMeetSub": "{route} · {date}. {who} vous écrira pour fixer un rendez-vous avant le {deadline}.",
+  "@giveMeetSub": {
+    "placeholders": {
+      "route": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "who": {
+        "type": "String"
+      },
+      "deadline": {
+        "type": "String"
+      }
+    }
+  },
+  "giveMeetNote": "Lieu exact convenu par message",
+  "giveWeight": "Poids estimé",
+  "giveWeightSub": "Calculé d'après vos articles, modifiable",
+  "giveLessKg": "Moins",
+  "giveMoreKg": "Plus",
+  "giveTransport": "Participation au transport",
+  "giveTransportFree": "Le voyageur ne demande rien",
+  "giveTransportFlat": "Un prix par colis, payé au guichet",
+  "giveTransportKg": "{kg} kg × {price}, payée au dépôt par carte ou en espèces",
+  "@giveTransportKg": {
+    "placeholders": {
+      "kg": {
+        "type": "int"
+      },
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "giveToPrepare": "À préparer",
+  "giveTodo1": "Un carton ou un sac bien fermé, 20 kg au maximum",
+  "giveTodo2": "Le code écrit sur le carton : nous vous le donnons à la fin",
+  "giveTodo3": "Pas de liquides, de médicaments, de piles ni de nourriture",
+  "giveTripTitle": "Quand venez-vous au Bénin ?",
+  "giveTripSub": "L'association vous proposera un rendez-vous pendant votre séjour.",
+  "giveArrivalDate": "Arrivée",
+  "giveDepartureDate": "Départ",
+  "giveTripTip": "Pendant les fêtes, pensez à prévenir tôt : beaucoup de familles viennent en décembre.",
+  "giveWhenDropTitle": "Quand pouvez-vous déposer ?",
+  "giveWhenVisitTitle": "Quand pouvez-vous passer ?",
+  "giveWhenRelaySub": "Point relais de Fidjrossè",
+  "giveWhenVisitSub": "À l'association. La responsable confirme sous 24 h.",
+  "giveDay": "Jour",
+  "giveMoment": "Moment",
+  "giveMorning": "Le matin, de 9 h à 12 h",
+  "giveMorningSub": "L'équipe est là tout le temps",
+  "giveAfternoon": "L'après-midi, de 14 h à 18 h",
+  "giveAfternoonSub": "Un peu plus de monde en fin de journée",
+  "giveReminderTip": "Nous vous envoyons un rappel la veille.",
+  "giveToday": "Auj.",
+  "giveReviewTitle": "Tout est bon ?",
+  "giveRowWhat": "Quoi",
+  "giveRowHow": "Comment",
+  "giveRowWhen": "Quand",
+  "giveRowDrop": "Dépôt",
+  "giveEdit": "Modifier",
+  "giveDuringStay": "Pendant votre séjour",
+  "giveStayDates": "Du {from} au {to}",
+  "@giveStayDates": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "giveDeliveredThursday": "Livré à l'association chaque jeudi",
+  "giveTransportSummary": "transport {cost}",
+  "@giveTransportSummary": {
+    "placeholders": {
+      "cost": {
+        "type": "String"
+      }
+    }
+  },
+  "giveCommitDrop": "Je m'engage à déposer ces articles à temps pour le départ choisi. Si j'ai un empêchement, je préviens l'association.",
+  "giveCommitCome": "Je m'engage à apporter ces articles au lieu et au moment choisis. Si j'ai un empêchement, je préviens l'association.",
+  "giveSend": "Envoyer ma proposition",
+  "giveSendError": "Votre proposition n'a pas pu partir et rien n'a été enregistré. Voulez-vous réessayer ?",
+  "giveDoneDetail": "{org} a bien reçu votre proposition : {what}. La responsable vous répond sous 24 h.",
+  "@giveDoneDetail": {
+    "placeholders": {
+      "org": {
+        "type": "String"
+      },
+      "what": {
+        "type": "String"
+      }
+    }
+  },
+  "giveDoneStepConfirm": "L'association confirme votre proposition",
+  "giveDoneStepDropLocal": "Vous déposez, on vous remet un code",
+  "giveDoneStepDropAbroad": "Vous déposez votre colis avant le {date}",
+  "@giveDoneStepDropAbroad": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "giveDoneStepPhoto": "Vous recevez la photo à l'arrivée",
+  "giveNoItems": "Aucun article",
   "trustTitle": "Comment on vérifie les associations",
   "trustSub": "Aucune association n'apparaît sur Lia sans être passée par ces quatre étapes.",
   "trustStep1Title": "Le dossier",
@@ -112,18 +422,26 @@
   "trustStep4Title": "Le suivi",
   "trustStep4Body": "Les besoins sont revus chaque mois. Chaque don d'argent doit être justifié par une facture sous 7 jours.",
   "trustTip": "Si une association ne respecte pas ces règles, elle est suspendue et les donateurs concernés sont prévenus.",
-
   "guideStep": "Étape {current} sur {total}",
-  "@guideStep": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@guideStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "guideSkip": "Passer",
   "guideNext": "Suivant",
   "guidePrevious": "Étape précédente",
   "guideListen": "Écouter cette étape",
   "guideStopListening": "Arrêter la lecture",
-  "guide1Title": "Lia, c'est quoi ?",
+  "guide1Title": "Lia, c'est quoi ?",
   "guide1Body": "Lia vous met en relation avec des orphelinats et des associations du Bénin. Notre équipe les a tous visités.",
   "guide2Title": "Choisissez un besoin",
-  "guide2Body": "Chaque association dit exactement ce qui lui manque, et combien. Le fil montre ce qui est déjà arrivé. Touchez « J'aide » pour proposer.",
+  "guide2Body": "Chaque association dit exactement ce qui lui manque, et combien. Le fil montre ce qui est déjà arrivé. Touchez « J'aide » pour proposer.",
   "guide3Title": "Donnez un objet ou de l'argent",
   "guide3Body": "Vous choisissez. Pour un objet, l'app vous dit où et quand le déposer. Pour l'argent, vous payez comme d'habitude.",
   "guide4Title": "Suivez chaque étape",
@@ -148,7 +466,6 @@
   "guideReceipt": "Facture sous 7 jours",
   "guideReceiptSub": "pour chaque don d'argent",
   "guideAdvisor": "Un conseiller sur WhatsApp",
-
   "signInTitleSignup": "Créez votre compte",
   "signInSubSignup": "Choisissez comme c'est le plus simple pour vous. Aucun mot de passe.",
   "signInTitleLogin": "Content de vous revoir",
@@ -163,44 +480,59 @@
   "emailPlaceholder": "prenom@exemple.com",
   "emailHelp": "Vous recevrez un code à 6 chiffres par e-mail.",
   "emailMissing": "Entrez votre adresse e-mail pour recevoir le code.",
-  "emailInvalid": "Vérifiez l'adresse. Par exemple : prenom@exemple.com",
+  "emailInvalid": "Vérifiez l'adresse. Par exemple : prenom@exemple.com",
   "sendCode": "Recevoir le code",
   "legalPrefix": "En continuant, vous acceptez nos ",
   "legalTerms": "Conditions d'utilisation",
   "legalAnd": " et notre ",
   "legalPrivacy": "Politique de confidentialité",
   "legalSuffix": ". Lia est réservé aux personnes de 18 ans et plus.",
-  "alreadyAccount": "Déjà un compte ?",
+  "alreadyAccount": "Déjà un compte ?",
   "signInLink": "Se connecter",
-  "noAccountYet": "Pas encore de compte ?",
+  "noAccountYet": "Pas encore de compte ?",
   "createAccountLink": "Créer un compte",
   "tooManyRequests": "Trop de demandes d'un coup. Attendez une minute, puis réessayez.",
-
   "codeTitle": "Entrez le code reçu",
   "codeSubtitle": "Envoyé par e-mail à {email}.",
-  "@codeSubtitle": {"placeholders": {"email": {"type": "String"}}},
+  "@codeSubtitle": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "codeDigit": "Chiffre {n}",
-  "@codeDigit": {"placeholders": {"n": {"type": "int"}}},
+  "@codeDigit": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "codeWrong": "Ce code ne correspond pas. Vérifiez l'e-mail, ou demandez un nouveau code.",
-  "codeResendIn": "Vous n'avez rien reçu ? Nouveau code possible dans {time}",
-  "@codeResendIn": {"placeholders": {"time": {"type": "String"}}},
+  "codeResendIn": "Vous n'avez rien reçu ? Nouveau code possible dans {time}",
+  "@codeResendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
   "codeResend": "Recevoir un nouveau code",
   "codeResent": "Nouveau code envoyé.",
   "codeCheckSpam": "Pensez à regarder dans les courriers indésirables.",
-  "codeLocalHint": "Version de test : les e-mails arrivent dans Mailpit (http://localhost:54324 sur le Mac).",
-
+  "codeLocalHint": "Version de test : les e-mails arrivent dans Mailpit (http://localhost:54324 sur le Mac).",
   "profileTitle": "Faisons connaissance",
   "profileSubtitle": "Deux petites questions, et c'est tout.",
   "firstNameLabel": "Votre prénom",
-  "firstNamePlaceholder": "Par exemple : Ayaba",
+  "firstNamePlaceholder": "Par exemple : Ayaba",
   "firstNameHelp": "Les associations vous remercieront par votre prénom.",
-  "firstNameMissing": "Dites-nous votre prénom : c'est ainsi que les associations vous remercieront.",
+  "firstNameMissing": "Dites-nous votre prénom : c'est ainsi que les associations vous remercieront.",
   "cityLabel": "Votre ville",
-  "cityPlaceholder": "Par exemple : Paris",
+  "cityPlaceholder": "Par exemple : Paris",
   "adultLabel": "J'ai 18 ans ou plus",
   "adultMissing": "Lia est réservé aux personnes de 18 ans et plus. Cochez la case si c'est votre cas.",
-
-  "notifTitle": "On vous prévient à chaque étape ?",
+  "notifTitle": "On vous prévient à chaque étape ?",
   "notifBody": "Quand l'association accepte, quand votre colis part, quand la photo arrive. Jamais plus d'un message par jour, et jamais la nuit.",
   "notifNewsTitle": "Nouvelles de Lia par e-mail",
   "notifNewsSub": "Une fois par mois. Facultatif.",
@@ -208,7 +540,6 @@
   "notifStatsSub": "Pour améliorer l'app. Facultatif.",
   "notifAllow": "Activer les notifications",
   "notifLater": "Plus tard",
-
   "tabHome": "Accueil",
   "tabExplore": "Explorer",
   "tabNews": "Actus",
@@ -217,59 +548,98 @@
   "messages": "Messages",
   "notifications": "Notifications",
   "homeHello": "Bonjour {name}",
-  "@homeHello": {"placeholders": {"name": {"type": "String"}}},
+  "@homeHello": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "homeHelloGuest": "Bonjour",
   "guestRibbon": "Vous découvrez Lia sans compte.",
   "guestRibbonButton": "Créer mon compte",
   "guestToast": "Regardez librement. Le compte ne sera demandé qu'au moment d'aider.",
   "needOfDay": "Besoin du jour · {city}",
-  "@needOfDay": {"placeholders": {"city": {"type": "String"}}},
+  "@needOfDay": {
+    "placeholders": {
+      "city": {
+        "type": "String"
+      }
+    }
+  },
   "needHeroTitle": "{count} {unit} pour {org}",
-  "@needHeroTitle": {"placeholders": {"count": {"type": "int"}, "unit": {"type": "String"}, "org": {"type": "String"}}},
+  "@needHeroTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "unit": {
+        "type": "String"
+      },
+      "org": {
+        "type": "String"
+      }
+    }
+  },
   "needHeroProgress": "{have} déjà proposés\nil en manque {missing}",
-  "@needHeroProgress": {"placeholders": {"have": {"type": "int"}, "missing": {"type": "int"}}},
+  "@needHeroProgress": {
+    "placeholders": {
+      "have": {
+        "type": "int"
+      },
+      "missing": {
+        "type": "int"
+      }
+    }
+  },
   "whatIsMissing": "Ce qui manque",
   "seeAll": "Tout voir",
   "homeLoadError": "L'accueil n'a pas pu se charger.",
-
-  "tour1": "Voici un besoin réel, vérifié par notre équipe. Touchez « J'aide » pour proposer ce qui manque.",
-  "tour2": "Cherchez par catégorie : fournitures, vêtements, hygiène, matériel numérique, savoir-faire.",
-  "tour3": "Le bouton jaune + : pour faire un geste à tout moment, depuis n'importe quel écran.",
-  "tour4": "Dans « Moi » : vos dons, leur suivi étape par étape, vos reçus et les réglages.",
+  "tour1": "Voici un besoin réel, vérifié par notre équipe. Touchez « J'aide » pour proposer ce qui manque.",
+  "tour2": "Cherchez par catégorie : fournitures, vêtements, hygiène, matériel numérique, savoir-faire.",
+  "tour3": "Le bouton jaune + : pour faire un geste à tout moment, depuis n'importe quel écran.",
+  "tour4": "Dans « Moi » : vos dons, leur suivi étape par étape, vos reçus et les réglages.",
   "tourCounter": "{n} / {total}",
-  "@tourCounter": {"placeholders": {"n": {"type": "int"}, "total": {"type": "int"}}},
+  "@tourCounter": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "tourDone": "C'est compris",
   "tourEndToast": "Vous retrouverez cette visite dans Moi, puis Aide.",
-
   "askAccountTitle": "Pour aider, créez votre compte",
   "askAccountMeTitle": "Votre espace se crée avec votre compte",
   "askAccountBody": "Une minute, sans mot de passe. L'association saura qui remercier, et vous suivrez votre geste jusqu'au bout.",
-
   "assoEntryTitle": "Votre association et Lia",
   "assoEntrySubtitle": "Pour protéger les donateurs, notre équipe ajoute elle-même chaque association, après une visite sur place.",
   "assoInvitedTitle": "J'ai reçu une invitation",
   "assoInvitedBody": "Notre équipe vous a envoyé un code par WhatsApp après la visite. Activez votre espace en deux minutes.",
   "assoJoinTitle": "Nous voulons rejoindre Lia",
   "assoJoinBody": "Présentez-vous en quelques lignes. Nous vous rappelons pour organiser une visite.",
-  "assoAlreadyActive": "Espace déjà activé ?",
+  "assoAlreadyActive": "Espace déjà activé ?",
   "assoContactContext": "Rejoindre Lia",
   "assoContactTitle": "Présentez votre association",
   "assoContactSubtitle": "Quelques lignes suffisent. Nous vous rappelons sous 7 jours.",
   "assoNameLabel": "Nom de l'association",
-  "assoNamePlaceholder": "Par exemple : Foyer Saint-Joseph",
+  "assoNamePlaceholder": "Par exemple : Foyer Saint-Joseph",
   "assoKindLabel": "C'est plutôt",
   "assoKindOrphanage": "Orphelinat",
   "assoKindDayCentre": "Centre d'accueil",
   "assoKindAssociation": "Association de quartier",
   "assoKindNgo": "ONG",
   "assoCityLabel": "Ville et quartier",
-  "assoCityPlaceholder": "Par exemple : Porto-Novo, Ouando",
+  "assoCityPlaceholder": "Par exemple : Porto-Novo, Ouando",
   "assoLeadLabel": "Votre nom et votre rôle",
-  "assoLeadPlaceholder": "Par exemple : Père Anselme, responsable",
+  "assoLeadPlaceholder": "Par exemple : Père Anselme, responsable",
   "assoPhoneLabel": "Votre téléphone",
   "assoPhoneHelp": "De préférence un numéro WhatsApp.",
-  "assoPhoneInvalid": "Il manque des chiffres. Au Bénin, par exemple : 01 97 12 34 56",
-  "assoMessageLabel": "Qui accueillez-vous, et de quoi avez-vous besoin ?",
+  "assoPhoneInvalid": "Il manque des chiffres. Au Bénin, par exemple : 01 97 12 34 56",
+  "assoMessageLabel": "Qui accueillez-vous, et de quoi avez-vous besoin ?",
   "assoMessagePlaceholder": "En quelques mots",
   "assoFieldMissing": "Nous en avons besoin pour vous rappeler.",
   "assoSend": "Envoyer ma demande",
@@ -278,7 +648,6 @@
   "assoSentStep2": "Une visite sur place, avec la responsable",
   "assoSentStep3": "Un message WhatsApp avec votre code pour activer votre espace",
   "assoSentBack": "Retour à l'accueil",
-
   "adminTitle": "Lia · Équipe",
   "adminSubtitle": "Le back-office de l'équipe Lia arrive en phase 9."
 }

@@ -6,6 +6,8 @@ import 'package:lia_core/lia_core.dart';
 
 import '../../../app/entry_state.dart';
 import '../../../app/routes.dart';
+import '../../discover/ui/association_screen.dart'
+    show guestHelpAllowedProvider;
 import '../../shell/ui/ask_account_sheet.dart';
 import '../../shell/ui/tour.dart';
 import '../data/home_repository.dart';
@@ -30,6 +32,8 @@ class HomeScreen extends ConsumerWidget {
       DateFormat.MMMMEEEEd(locale).format(DateTime.now()),
     );
     final guest = profile == null;
+    // In the preview (no database) a guest may try the journey.
+    final guestMayHelp = ref.watch(guestHelpAllowedProvider);
 
     void needAccount(String route) =>
         showAskAccountSheet(context, ref, route: route);
@@ -100,7 +104,7 @@ class HomeScreen extends ConsumerWidget {
                           need: need,
                           onOpen: () =>
                               context.push(Routes.association(need.orgSlug)),
-                          onHelp: () => guest
+                          onHelp: () => guest && !guestMayHelp
                               ? needAccount(Routes.association(need.orgSlug))
                               : context.push(Routes.association(need.orgSlug)),
                         ),

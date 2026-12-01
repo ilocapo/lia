@@ -37,6 +37,17 @@ Ce fichier dit comment la marque est appliquée dans le code et ce qu'il ne faut
 - **Partage** : `apps/mobile/web/og-image.png` (1200×630) pour les aperçus de lien ; l'adresse est remplie au build depuis `PUBLIC_WEB_URL`.
 - **E-mails** : `supabase/templates/sign_in_code.html` suit la marque (crème, brun nuit, code mangue ; les clients mail ne chargent pas Baloo 2, Trebuchet MS le remplace).
 
+## Illustrations (`packages/lia_core/assets/illustrations`)
+
+- 15 objets du kit (`svg/objets`) en mangue, brun nuit et crème : ballon, cahier, cartable, colis, couverture, étiquette, jeu, linge et savon, livre, lunettes, ordinateur, sandales, t-shirt, trousse, valise. Trois versions « lien » (cahier, cartable, colis) où le fil forme l'infini. Code : `LiaIllustration`. Les anciens noms de la base (`hygiene`, `numerique`, `savoir`, `mains`) pointent vers le dessin le plus proche (`LiaIllustration.fromName`).
+- Le guide : `GuidePanel(1…5)`, les cinq panneaux de `guide-5-etapes.svg` (le fil court de l'un à l'autre). Les panneaux 1 et 5 sont utilisés ; les panneaux 2, 3 et 4 attendent un emploi.
+- Sources SVG dans `assets/illustrations/src` (non embarquées dans l'app). Les images de l'app en sont tirées : `tools/render-illustrations.js` (Playwright), puis conversion en WebP sans perte.
+- Règle des photos : voir plus haut. Une illustration n'est jamais un enfant.
+
+## Structure des écrans
+
+Le brand book sert à appliquer le style. La structure des écrans (onglets, accueil, parcours) suit le prototype du projet (`docs/lia-prototype.html`) et `docs/ECRANS.md`, pas les maquettes du brand book.
+
 ## Voix
 
 Chaleureuse, simple, jamais culpabilisante. On vouvoie. Phrases courtes, mots du quotidien, une idée par écran. Jamais de pression, pas de « besoin urgent » pour faire peur (le mot « Urgent » a été remplacé par « Prioritaire »), on ne montre jamais un enfant comme une victime.
@@ -51,7 +62,7 @@ Doux (courbes qui ralentissent, jamais de rebond brusque), court (200 ms un bout
 
 ## Ce qui reste à construire (brand book, page 20)
 
-1. Illustrations : les 9 de l'app utilisent encore l'ancien nœud papillon et un jaune légèrement différent de la mangue ; l'ordinateur et le livre ont un damier de transparence dessiné dans l'image. À refaire, ainsi que les illustrations d'accompagnement (pages vides, remerciements).
+1. Illustrations d'accompagnement (pages vides, remerciements) : les objets du kit sont en place, pas encore les scènes.
 2. Écrans de la phase 4 : Explorer, fiche association, « Offrir un objet ».
 3. Pages web publiques (don, partage, légal).
 4. Modèles d'e-mail et de notification.

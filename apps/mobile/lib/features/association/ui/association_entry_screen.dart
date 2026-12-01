@@ -28,7 +28,7 @@ class AssociationEntryScreen extends ConsumerWidget {
           onTap: () => context.push(Routes.associationActivate),
         ),
         _DoorCard(
-          illustration: LiaIllustration.mains,
+          illustration: LiaIllustration.lienColis,
           title: l.assoJoinTitle,
           body: l.assoJoinBody,
           onTap: () => context.push(Routes.associationJoin),
