@@ -5,6 +5,18 @@ Tout se fait depuis un navigateur. Aucun secret n'est écrit dans Git : les deux
 
 > Les écrans de Supabase, Cloudflare et GitHub changent souvent. Les libellés ci-dessous sont ceux que je connais ; si un bouton a changé de nom, dites-moi ce que vous voyez.
 
+## Voie la plus rapide : GitHub Pages (sans Cloudflare, sans carte)
+
+Le dépôt est public, donc GitHub Pages est gratuit. L'adresse sera **https://ilocapo.github.io/lia/**.
+
+1. Sur github.com, dépôt `ilocapo/lia` → **Settings → Pages → Build and deployment → Source : GitHub Actions**. C'est le seul réglage à faire.
+2. **Actions → Pages → Run workflow** (ou simplement une poussée sur `main` ou sur la branche de travail).
+3. Au bout de 8 à 10 minutes, l'adresse ci-dessus répond. Sans Supabase, seuls les écrans d'entrée marchent (voir « Ce qui ne marchera pas »).
+4. Pour brancher les données : après l'étape 4 de la liste plus bas, **Settings → Secrets and variables → Actions → onglet Variables** : créer `SUPABASE_URL` et `SUPABASE_ANON_KEY` (la clé *publishable*, jamais la clé secrète), puis relancer le workflow. À l'étape 6, utiliser `https://ilocapo.github.io/lia/` comme adresse du site dans Supabase.
+
+Si GitHub refuse le déploiement depuis la branche de travail (« environment protection rules »), il faut soit fusionner la branche dans `main`, soit autoriser la branche dans **Settings → Environments → github-pages**.
+Limites propres à GitHub Pages : une adresse comme `/lia/a/colombes` répond avec le code 404 mais affiche bien l'app (invisible pour les personnes, mais mauvais pour le référencement) ; pas de réglage de cache. Cloudflare Pages reste le meilleur choix pour la mise en production.
+
 ## Ce que fait le dépôt (déjà prêt)
 
 | Fichier | Rôle |

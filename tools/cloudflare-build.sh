@@ -10,6 +10,7 @@
 #   SUPABASE_URL, SUPABASE_ANON_KEY   required for sign-in and real data
 #   LIA_ENV (dev|prod), PUBLIC_WEB_URL, LIA_WHATSAPP, AUTH_GOOGLE_ENABLED...  optional
 #   FLUTTER_VERSION                   optional, default below
+#   BASE_HREF                         optional, default "/" (GitHub Pages: "/lia/")
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -45,7 +46,7 @@ fi
 
 flutter pub get
 (cd packages/lia_core && flutter gen-l10n)
-(cd apps/mobile && flutter build web --release --no-web-resources-cdn "${defines[@]}")
+(cd apps/mobile && flutter build web --release --no-web-resources-cdn --base-href "${BASE_HREF:-/}" "${defines[@]}")
 
 # Name the offline cache after this deploy (see apps/mobile/web/lia-sw.js).
 build_id="${CF_PAGES_COMMIT_SHA:-$(git rev-parse --short HEAD 2>/dev/null || echo local)}-$(date +%s)"

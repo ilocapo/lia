@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, claude/focused-ritchie-jpf3oy]
   pull_request:
 
 concurrency:
@@ -45,10 +45,42 @@ jobs:
       - name: pgTAP
         run: if ls supabase/tests/*.sql >/dev/null 2>&1; then supabase test db; else echo "Pas encore de tests (phase 2)"; fi
 
-  build:
-    name: Constructions web et Android
+  web:
+    name: Construction web (PWA)
     needs: flutter
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      # Same script as Cloudflare Pages and GitHub Pages (public config only).
+      - run: bash tools/cloudflare-build.sh
+      - name: Back-office
+        run: cd apps/admin && flutter build web --release --dart-define-from-file=../../.env.example
+      - name: Size of the app build
+        run: |
+          {
+            echo '### Taille du build web (app)'
+            echo '```'
+            du -sh apps/mobile/build/web
+            ls -l apps/mobile/build/web/main.dart.js
+            echo "main.dart.js compressé : $(gzip -9 -c apps/mobile/build/web/main.dart.js | wc -c) octets"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lia-web
+          path: apps/mobile/build/web
+          retention-days: 7
+
+  android:
+    name: Construction Android (apps natives, plus tard)
+    needs: flutter
+    runs-on: ubuntu-latest
+    continue-on-error: true
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-java@v6
@@ -63,8 +95,6 @@ jobs:
       - run: cp .env.example .env
       - run: flutter pub get
       - run: cd packages/lia_core && flutter gen-l10n
-      - run: cd apps/mobile && flutter build web --release --dart-define-from-file=../../.env
-      - run: cd apps/admin && flutter build web --release --dart-define-from-file=../../.env
       - run: cd apps/mobile && flutter build apk --debug --dart-define-from-file=../../.env
       - uses: actions/upload-artifact@v7
         with:

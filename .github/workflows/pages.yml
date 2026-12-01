@@ -1,0 +1,57 @@
+name: Pages
+
+# Publishes the web app on GitHub Pages: https://<owner>.github.io/lia/
+# One-time setup (by hand, in the repository on github.com):
+#   Settings > Pages > Source: "GitHub Actions"
+# Optional public config (Settings > Secrets and variables > Actions > Variables):
+#   SUPABASE_URL and SUPABASE_ANON_KEY (the publishable key, never a secret key).
+
+on:
+  push:
+    branches: [main, claude/focused-ritchie-jpf3oy]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+env:
+  FLUTTER_VERSION: 3.47.5
+
+jobs:
+  deploy:
+    name: Build and publish
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build
+        env:
+          BASE_HREF: ${{ steps.pages.outputs.base_path }}/
+          PUBLIC_WEB_URL: ${{ steps.pages.outputs.base_url }}
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+          LIA_ENV: dev
+        run: bash tools/cloudflare-build.sh
+      # GitHub Pages has no rewrite rules: unknown addresses (/a/colombes) fall
+      # back to 404.html, which is the app itself.
+      - run: cp apps/mobile/build/web/index.html apps/mobile/build/web/404.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: apps/mobile/build/web
+      - id: deployment
+        uses: actions/deploy-pages@v4
