@@ -74,9 +74,18 @@ class _InstallScreenState extends ConsumerState<InstallScreen> {
         case InstallPlatform.ios:
           if (env.isIosSafari) {
             steps.addAll([
-              _Step(const LiaIcon(LiaIconPaths.upload), l10n.installIosStep1),
-              _Step(const LiaIcon(LiaIconPaths.plus), l10n.installIosStep2),
-              _Step(const LiaIcon(LiaIconPaths.check), l10n.installIosStep3),
+              _Step(
+                const LiaBrandIcon(LiaBrandIcons.partager),
+                l10n.installIosStep1,
+              ),
+              _Step(
+                const LiaBrandIcon(LiaBrandIcons.ajouterEcran),
+                l10n.installIosStep2,
+              ),
+              _Step(
+                const LiaBrandIcon(LiaBrandIcons.lienFait),
+                l10n.installIosStep3,
+              ),
             ]);
           } else {
             note = Text(
@@ -90,9 +99,12 @@ class _InstallScreenState extends ConsumerState<InstallScreen> {
             button = true;
           } else if (env.platform == InstallPlatform.android) {
             steps.addAll([
-              _Step(const _DotsIcon(), l10n.installAndroidStep1),
               _Step(
-                const LiaIcon(LiaIconPaths.download),
+                const LiaBrandIcon(LiaBrandIcons.menu),
+                l10n.installAndroidStep1,
+              ),
+              _Step(
+                const LiaBrandIcon(LiaBrandIcons.ajouterEcran),
                 l10n.installAndroidStep2,
               ),
             ]);
@@ -245,32 +257,6 @@ class _StepCard extends StatelessWidget {
               ),
             ),
           ),
-        ],
-      ),
-    );
-  }
-}
-
-/// The browser menu button (three dots), as Chrome draws it.
-class _DotsIcon extends StatelessWidget {
-  const _DotsIcon();
-
-  @override
-  Widget build(BuildContext context) {
-    final color = IconTheme.of(context).color;
-    return SizedBox.square(
-      dimension: 28,
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          for (var i = 0; i < 3; i++)
-            Padding(
-              padding: const EdgeInsets.symmetric(vertical: 2),
-              child: DecoratedBox(
-                decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-                child: const SizedBox.square(dimension: 5),
-              ),
-            ),
         ],
       ),
     );

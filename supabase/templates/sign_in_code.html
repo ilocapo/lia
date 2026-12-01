@@ -1,21 +1,24 @@
 <!doctype html>
 <html lang="fr">
-  <body style="margin:0;padding:32px 20px;background:#F4F4F0;font-family:Helvetica,Arial,sans-serif;color:#141816">
+  <!-- Lia brand book v2: cream background, night-brown text, mango code.
+       E-mail clients do not load web fonts: Baloo 2 falls back to Trebuchet MS. -->
+  <body style="margin:0;padding:32px 20px;background:#FBF6EA;font-family:'DM Sans',Helvetica,Arial,sans-serif;color:#1F1B16">
     <table role="presentation" width="100%" style="max-width:480px;margin:0 auto">
-      <tr><td style="font-size:40px;font-weight:800;letter-spacing:-1px">lia</td></tr>
-      <tr><td style="padding-top:24px;font-size:18px;line-height:26px">
-        Bonne arrivée ! Voici votre code pour vous connecter à Lia :
+      <tr><td style="font-family:'Baloo 2','Trebuchet MS',Arial,sans-serif;font-size:44px;font-weight:800;letter-spacing:-1px;color:#1F1B16">lia</td></tr>
+      <tr><td style="padding-top:20px;font-family:'Baloo 2','Trebuchet MS',Arial,sans-serif;font-size:24px;line-height:30px;font-weight:700">
+        Voici votre code pour vous connecter.
       </td></tr>
       <tr><td style="padding:20px 0">
-        <span style="display:inline-block;padding:14px 22px;border-radius:16px;background:#FFC21A;font-family:Menlo,monospace;font-size:32px;letter-spacing:8px;font-weight:700">{{ .Token }}</span>
+        <span style="display:inline-block;padding:14px 24px;border-radius:16px;background:#F5B02E;color:#1F1B16;font-family:Menlo,Consolas,monospace;font-size:32px;letter-spacing:8px;font-weight:700">{{ .Token }}</span>
       </td></tr>
-      <tr><td style="font-size:15px;line-height:22px;color:#5E645F">
-        Il est valable une heure. Si vous n'avez rien demandé, ignorez simplement ce message.
+      <tr><td style="font-size:17px;line-height:25px;color:#1F1B16">
+        Il est valable une heure. Si vous n'avez rien demandé, ignorez simplement ce message : rien ne se passera.
       </td></tr>
-      <tr><td style="padding-top:28px;border-top:1px solid #DCDCD5;font-size:15px;line-height:22px;color:#5E645F">
-        Welcome! Here is your code to sign in to Lia: <b style="font-family:Menlo,monospace;color:#141816">{{ .Token }}</b>.
+      <tr><td style="padding-top:28px;border-top:1px solid #E8DFCB;font-size:15px;line-height:22px;color:#6B6252">
+        Here is your code to sign in to Lia: <b style="font-family:Menlo,Consolas,monospace;color:#1F1B16">{{ .Token }}</b>.
         It is valid for one hour. If you did not ask for it, just ignore this message.
       </td></tr>
+      <tr><td style="padding-top:24px;font-size:13px;color:#6B6252">Lia · Donner, simplement. Au Bénin.</td></tr>
     </table>
   </body>
 </html>

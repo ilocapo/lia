@@ -74,11 +74,12 @@ class _TabBar extends StatelessWidget {
   final Key fabKey;
   final Key meKey;
 
+  // Brand icons (24 grid) for Home, Explore and Me; News keeps its Phosphor icon.
   static const _icons = [
-    LiaIconPaths.house,
-    LiaIconPaths.compass,
+    LiaBrandIcons.accueil,
+    LiaBrandIcons.explorer,
     LiaIconPaths.news,
-    LiaIconPaths.user,
+    LiaBrandIcons.moi,
   ];
 
   @override
@@ -98,11 +99,17 @@ class _TabBar extends StatelessWidget {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                LiaIcon(
-                  _icons[i],
-                  size: 24,
-                  color: i == index ? c.ink : c.muted,
-                ),
+                i == 2
+                    ? LiaIcon(
+                        _icons[i],
+                        size: 24,
+                        color: i == index ? c.link : c.muted,
+                      )
+                    : LiaBrandIcon(
+                        _icons[i],
+                        size: 26,
+                        color: i == index ? c.link : c.muted,
+                      ),
                 const SizedBox(height: 3),
                 Text(
                   labels[i],
@@ -110,8 +117,8 @@ class _TabBar extends StatelessWidget {
                   overflow: TextOverflow.ellipsis,
                   style: LiaText.body(
                     size: 11,
-                    weight: i == index ? 600 : 500,
-                    color: i == index ? c.ink : c.muted,
+                    weight: i == index ? 700 : 500,
+                    color: i == index ? c.link : c.muted,
                   ),
                 ),
               ],

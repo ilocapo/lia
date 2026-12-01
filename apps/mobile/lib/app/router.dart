@@ -16,6 +16,7 @@ import '../features/entry/ui/welcome_screen.dart';
 import '../features/discover/ui/association_screen.dart';
 import '../features/discover/ui/explorer_screen.dart';
 import '../features/discover/ui/trust_screen.dart';
+import '../features/give/ui/link_done_screen.dart';
 import '../features/home/ui/home_screen.dart';
 import '../features/install/data/install_environment.dart';
 import '../features/install/ui/install_screen.dart';
@@ -127,6 +128,36 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(
             path: 'help',
             builder: (_, s) => ComingSoonScreen(path: s.uri.path),
+          ),
+          GoRoute(
+            path: 'give/done',
+            // The real flow arrives in step 4b; until then the preview shows an
+            // example, and a real project shows the placeholder.
+            builder: (context, s) {
+              if (LiaEnv.hasSupabase) return ComingSoonScreen(path: s.uri.path);
+              final l = AppLocalizations.of(context);
+              return LinkDoneScreen(
+                name: 'Aïssatou',
+                detail: 'Votre colis part de Paris le 12 janvier.',
+                steps: [
+                  LinkStep(
+                    title: l.linkStepSent,
+                    detail: "L'association est prévenue",
+                    done: true,
+                  ),
+                  LinkStep(
+                    title: l.linkStepDrop,
+                    detail: 'Avant le 10 janvier',
+                  ),
+                  LinkStep(title: l.linkStepDepart, detail: '12 janvier'),
+                  LinkStep(
+                    title: l.linkStepDelivered,
+                    detail: 'Vous serez prévenue',
+                  ),
+                ],
+                onFollow: () => context.go(Routes.home),
+              );
+            },
           ),
         ],
       ),

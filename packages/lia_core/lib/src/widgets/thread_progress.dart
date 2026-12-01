@@ -11,6 +11,8 @@ class ThreadProgress extends StatelessWidget {
     required this.want,
     this.height = 10,
     this.semanticsLabel,
+    this.fillColor,
+    this.trackColor,
   });
 
   final num have;
@@ -19,6 +21,10 @@ class ThreadProgress extends StatelessWidget {
 
   /// e.g. "12 sur 30 reçus". Read by screen readers.
   final String? semanticsLabel;
+
+  /// Colours for a bar placed on a mango background (default: mango on sand).
+  final Color? fillColor;
+  final Color? trackColor;
 
   double get ratio => want <= 0 ? 0 : (have / want).clamp(0, 1).toDouble();
 
@@ -36,11 +42,14 @@ class ThreadProgress extends StatelessWidget {
             width: double.infinity,
             child: Stack(
               children: [
-                ColoredBox(color: c.line, child: const SizedBox.expand()),
+                ColoredBox(
+                  color: trackColor ?? c.line,
+                  child: const SizedBox.expand(),
+                ),
                 FractionallySizedBox(
                   widthFactor: ratio,
                   child: ColoredBox(
-                    color: c.sun,
+                    color: fillColor ?? c.sun,
                     child: const SizedBox.expand(),
                   ),
                 ),

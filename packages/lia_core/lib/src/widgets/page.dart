@@ -4,6 +4,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../theme/lia_colors.dart';
 import '../theme/lia_motion.dart';
 import '../theme/lia_text.dart';
+import 'brand_icon.dart';
 import 'lia_icon.dart';
 
 /// Standard screen of the prototype (`page()`): back button and context line,
@@ -100,9 +101,13 @@ class LiaIconButton extends StatelessWidget {
     required this.tooltip,
     required this.onPressed,
     this.badge = false,
+    this.brand = false,
   });
 
   final String icon;
+
+  /// [icon] is a brand icon ([LiaBrandIcons]) instead of a Phosphor one.
+  final bool brand;
   final String tooltip;
   final VoidCallback? onPressed;
 
@@ -130,7 +135,11 @@ class LiaIconButton extends StatelessWidget {
                   onTap: onPressed,
                   child: SizedBox.square(
                     dimension: 44,
-                    child: Center(child: LiaIcon(icon, size: 20, color: c.ink)),
+                    child: Center(
+                      child: brand
+                          ? LiaBrandIcon(icon, size: 22, color: c.ink)
+                          : LiaIcon(icon, size: 20, color: c.ink),
+                    ),
                   ),
                 ),
               ),

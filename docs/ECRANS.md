@@ -45,7 +45,7 @@ On coche « Implémenté » quand l'écran est construit avec les vrais textes, 
 | `voyage` | Objet · Votre séjour | `/a/:slug/give/trip` | [ ] | [ ] |
 | `quand` | Objet · Quand ? | `/a/:slug/give/when` | [ ] | [ ] |
 | `verifier` | Objet · Vérifier | `/a/:slug/give/review` | [ ] | [ ] |
-| `lien` | Le lien est fait | `/a/:slug/give/done` | [ ] | [ ] |
+| `lien` | Le lien est fait (écran prêt avec un exemple ; branché au vrai parcours en 4b) | `/a/:slug/give/done` | [ ] | [x] |
 | `suivi` | Suivi | `/tracking/:id` | [ ] | [ ] |
 | `calendrier` | Calendrier des envois | `/departures` | [ ] | [ ] |
 

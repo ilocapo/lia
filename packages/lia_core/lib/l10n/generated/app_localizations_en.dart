@@ -301,6 +301,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orgBack => 'Back to Explore';
 
   @override
+  String get linkDoneTitle => 'The link is made.';
+
+  @override
+  String linkDoneBody(String name, String detail) {
+    return 'Thank you, $name. $detail';
+  }
+
+  @override
+  String get linkFollow => 'Track my parcel';
+
+  @override
+  String get linkStepSent => 'Proposal sent';
+
+  @override
+  String get linkStepDrop => 'Drop-off at the relay point';
+
+  @override
+  String get linkStepDepart => 'Leaving for Benin';
+
+  @override
+  String get linkStepDelivered => 'Handed to the association';
+
+  @override
   String get trustTitle => 'How we verify associations';
 
   @override

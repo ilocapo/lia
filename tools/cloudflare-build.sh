@@ -48,6 +48,16 @@ flutter pub get
 (cd packages/lia_core && flutter gen-l10n)
 (cd apps/mobile && flutter build web --release --no-web-resources-cdn --base-href "${BASE_HREF:-/}" "${defines[@]}")
 
+# Link previews need absolute addresses: fill them in, or drop the tags.
+web_url="${PUBLIC_WEB_URL:-${CF_PAGES_URL:-}}"
+if [ -n "$web_url" ]; then
+  web_url="${web_url%/}/"
+  sed -i.bak "s|__PUBLIC_WEB_URL__|$web_url|g" apps/mobile/build/web/index.html
+else
+  sed -i.bak '/__PUBLIC_WEB_URL__/d' apps/mobile/build/web/index.html
+fi
+rm -f apps/mobile/build/web/index.html.bak
+
 # Name the offline cache after this deploy (see apps/mobile/web/lia-sw.js).
 build_id="${CF_PAGES_COMMIT_SHA:-$(git rev-parse --short HEAD 2>/dev/null || echo local)}-$(date +%s)"
 sed -i.bak "s/__BUILD_ID__/$build_id/" apps/mobile/build/web/lia-sw.js

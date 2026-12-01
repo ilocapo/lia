@@ -49,7 +49,6 @@ class _AssociationScreenState extends ConsumerState<AssociationScreen> {
     final theme = Theme.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     final guest = ref.watch(profileProvider).value == null;
-    final pictures = a.pictures;
     final help = Routes.help(a.slug);
     return Scaffold(
       bottomNavigationBar: LiaBottomBar(
@@ -70,55 +69,33 @@ class _AssociationScreenState extends ConsumerState<AssociationScreen> {
       body: ListView(
         padding: EdgeInsets.zero,
         children: [
-          Container(
-            height: 250,
-            decoration: BoxDecoration(
-              color: a.slug == 'les-colombes' ? c.sun : c.plate,
-              borderRadius: const BorderRadius.vertical(
-                bottom: Radius.circular(36),
-              ),
+          // Mango banner with the motif (brand book, "Écrans clés").
+          ClipRRect(
+            borderRadius: const BorderRadius.vertical(
+              bottom: Radius.circular(32),
             ),
-            child: Stack(
-              children: [
-                Align(
-                  alignment: Alignment.bottomCenter,
-                  child: ExcludeSemantics(
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        for (var j = 0; j < pictures.length; j++)
-                          Flexible(
-                            child: Transform.translate(
-                              offset: Offset(0, [10.0, 18.0, 14.0][j]),
-                              child: Transform.rotate(
-                                angle: [-0.12, 0.09, -0.05][j],
-                                child: Image.asset(
-                                  pictures[j].asset,
-                                  package: 'lia_core',
-                                  height: [150.0, 120.0, 130.0][j],
-                                  fit: BoxFit.contain,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
+            child: LiaMotif(
+              tone: MotifTone.jaune,
+              strength: MotifStrength.present,
+              child: SizedBox(
+                height: 190,
+                width: double.infinity,
+                child: SafeArea(
+                  child: Align(
+                    alignment: Alignment.topLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                      child: LiaIconButton(
+                        icon: LiaIconPaths.back,
+                        tooltip: l.back,
+                        onPressed: () => context.canPop()
+                            ? context.pop()
+                            : context.go(Routes.explore),
+                      ),
                     ),
                   ),
                 ),
-                SafeArea(
-                  child: Padding(
-                    padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-                    child: LiaIconButton(
-                      icon: LiaIconPaths.back,
-                      tooltip: l.back,
-                      onPressed: () => context.canPop()
-                          ? context.pop()
-                          : context.go(Routes.explore),
-                    ),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
           Padding(

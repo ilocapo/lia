@@ -33,7 +33,9 @@ Ce fichier dit comment la marque est appliquée dans le code et ce qu'il ne faut
 - **Logo** : `LiaLogo` (le nœud) et sa version épaisse pour les petits formats (`Knot` choisit tout seul). Tracés dans `lia_brand_paths.dart`, générés depuis le kit. Zone de respect : la hauteur du point du « i ». Jamais déformé, incliné, avec ombre, jaune sur crème, en contour seul, ni sur un fond chargé.
 - **Motif** : `LiaMotif` (tuiles dans `assets/brand/`). Toujours ton sur ton. Très discret derrière du texte, un peu plus présent sur les bandeaux et l'écran de bienvenue, jamais derrière un petit texte.
 - **Icône de l'app** : lettres « lia » mangue sur brun nuit (`apps/mobile/web/icons`, générées depuis `lia-icone-epais-mangue.svg`).
-- **Icônes** : trait 2 px sur une grille de 24, extrémités rondes, une idée par icône, toujours avec son mot.
+- **Icônes** : les 12 du kit (`svg/icones/`), en trait de 2 px sur une grille de 24, extrémités rondes, une idée par icône, toujours avec son mot. Code : `LiaBrandIcons` (tracés générés, `lia_brand_icons.dart`), `LiaBrandIcon` (le trait) et `LiaIconTile` (sur carré mangue aux coins doux). Trois icônes ajoutées par l'app dans le même trait, absentes du kit : Partager (iOS), Ajouter à l'écran d'accueil, Menu. Les autres icônes de l'app (Phosphor, `LiaIconPaths`) restent en attendant que le kit les couvre.
+- **Partage** : `apps/mobile/web/og-image.png` (1200×630) pour les aperçus de lien ; l'adresse est remplie au build depuis `PUBLIC_WEB_URL`.
+- **E-mails** : `supabase/templates/sign_in_code.html` suit la marque (crème, brun nuit, code mangue ; les clients mail ne chargent pas Baloo 2, Trebuchet MS le remplace).
 
 ## Voix
 
@@ -49,7 +51,7 @@ Doux (courbes qui ralentissent, jamais de rebond brusque), court (200 ms un bout
 
 ## Ce qui reste à construire (brand book, page 20)
 
-1. Illustrations d'accompagnement (pages vides, remerciements).
+1. Illustrations : les 9 de l'app utilisent encore l'ancien nœud papillon et un jaune légèrement différent de la mangue ; l'ordinateur et le livre ont un damier de transparence dessiné dans l'image. À refaire, ainsi que les illustrations d'accompagnement (pages vides, remerciements).
 2. Écrans de la phase 4 : Explorer, fiche association, « Offrir un objet ».
 3. Pages web publiques (don, partage, légal).
 4. Modèles d'e-mail et de notification.

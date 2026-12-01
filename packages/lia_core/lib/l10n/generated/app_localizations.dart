@@ -590,6 +590,48 @@ abstract class AppLocalizations {
   /// **'Retour à l\'exploration'**
   String get orgBack;
 
+  /// No description provided for @linkDoneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Le lien est fait.'**
+  String get linkDoneTitle;
+
+  /// No description provided for @linkDoneBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Merci, {name}. {detail}'**
+  String linkDoneBody(String name, String detail);
+
+  /// No description provided for @linkFollow.
+  ///
+  /// In fr, this message translates to:
+  /// **'Suivre mon colis'**
+  String get linkFollow;
+
+  /// No description provided for @linkStepSent.
+  ///
+  /// In fr, this message translates to:
+  /// **'Proposition envoyée'**
+  String get linkStepSent;
+
+  /// No description provided for @linkStepDrop.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dépôt au point relais'**
+  String get linkStepDrop;
+
+  /// No description provided for @linkStepDepart.
+  ///
+  /// In fr, this message translates to:
+  /// **'Départ vers le Bénin'**
+  String get linkStepDepart;
+
+  /// No description provided for @linkStepDelivered.
+  ///
+  /// In fr, this message translates to:
+  /// **'Remis à l\'association'**
+  String get linkStepDelivered;
+
   /// No description provided for @trustTitle.
   ///
   /// In fr, this message translates to:

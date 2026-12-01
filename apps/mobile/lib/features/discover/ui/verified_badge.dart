@@ -20,7 +20,7 @@ class VerifiedBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          ShieldCheckIcon(size: 16, color: fg),
+          LiaBrandIcon(LiaBrandIcons.verifiee, size: 16, color: fg),
           const SizedBox(width: 5),
           Text(
             AppLocalizations.of(context).verifiedBadge,
