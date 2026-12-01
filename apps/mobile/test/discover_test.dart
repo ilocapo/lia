@@ -148,6 +148,7 @@ void main() {
   testWidgets('a home category opens Explore on that category', (tester) async {
     await tester.pumpWidget(await testApp(backend, guestPrefs));
     await settle(tester);
+    await tester.scrollUntilVisible(find.text('Hygiène'), 200);
     await tapOn(tester, find.text('Hygiène'));
     expect(find.text('Hygiène  ×'), findsOneWidget);
     expect(find.text('Centre Sainte-Famille'), findsOneWidget);

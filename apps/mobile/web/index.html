@@ -10,8 +10,8 @@
   <meta name="description" content="Lia met en lien des donateurs et des orphelinats et associations vérifiés au Bénin.">
 
   <!-- Colour of the browser bar, light and dark (the app's "paper" tokens). -->
-  <meta name="theme-color" content="#F4F4F0" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#111412" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#FBF6EA" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#17140F" media="(prefers-color-scheme: dark)">
 
   <!-- iPhone: installed from Safari with Share > Add to Home Screen. -->
   <meta name="mobile-web-app-capable" content="yes">
@@ -38,28 +38,24 @@
 
   <!-- First paint while the app downloads (slow connections): same colours as the app. -->
   <style>
-    html, body { margin: 0; height: 100%; background: #F4F4F0; }
+    html, body { margin: 0; height: 100%; background: #FBF6EA; }
     #lia-loading {
       position: fixed; inset: 0; display: flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 20px;
       font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-      font-size: 18px; color: #5E645F; background: #F4F4F0;
+      font-size: 18px; color: #6B6252; background: #FBF6EA;
     }
-    #lia-loading svg { width: 88px; height: auto; color: #141816; }
+    #lia-loading svg { width: 140px; height: auto; color: #1F1B16; }
     @media (prefers-color-scheme: dark) {
-      html, body, #lia-loading { background: #111412; }
-      #lia-loading { color: #A3A9A4; }
-      #lia-loading svg { color: #ECEDE7; }
+      html, body, #lia-loading { background: #17140F; }
+      #lia-loading { color: #B9AF9A; }
+      #lia-loading svg { color: #FBF6EA; }
     }
   </style>
 </head>
 <body>
   <div id="lia-loading" role="status">
-    <svg viewBox="0 0 26 16" fill="none" stroke="currentColor" stroke-width="1.6"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M13 7.5C10 2.5 3 1 3 5.2C3 9 9.5 8.6 13 7.5ZM13 7.5C16 2.5 23 1 23 5.2C23 9 16.5 8.6 13 7.5Z"/>
-      <path d="M13 7.5L9.5 14M13 7.5L16.6 14"/>
-    </svg>
+    <svg viewBox="68 287 1401 1082" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M318.0,1348.4C240.4,1341.1 180.3,1314.5 136.8,1268.2C105.6,1235.0 84.6,1177.4 88.5,1136.0C96.6,1052.4 141.0,987.4 228.2,931.7C235.3,927.2 235.2,928.0 230.0,906.3C211.8,831.2 208.1,741.4 220.0,664.0C223.7,640.1 232.0,601.6 237.5,583.5C273.2,465.2 332.7,386.8 408.5,358.5C473.9,334.1 538.6,367.4 549.4,431.1C557.4,478.3 540.8,530.9 489.7,619.5C459.2,672.5 452.2,684.7 449.0,690.0C432.1,718.5 408.1,773.8 400.1,802.7C392.6,830.2 386.7,877.0 390.3,880.7C390.8,881.1 402.9,881.4 417.3,881.2C491.8,880.3 553.1,894.7 628.5,931.0C640.2,936.6 651.8,942.8 683.5,960.2C697.6,967.9 716.5,979.4 742.0,995.5C750.5,1000.9 764.0,1009.2 772.0,1014.0C780.0,1018.8 791.4,1025.7 797.4,1029.5C891.3,1087.7 962.2,1118.3 1026.5,1128.6C1144.6,1147.4 1227.9,1081.6 1242.0,958.5C1246.0,923.7 1245.7,922.5 1231.8,920.4C1171.7,911.2 1099.7,934.4 1032.5,984.5C1015.1,997.4 1009.0,1002.4 967.5,1037.3C944.2,1057.0 940.3,1060.0 937.7,1060.0C927.2,1060.0 825.0,1004.8 823.4,998.3C822.3,994.2 824.7,991.3 851.0,964.9C936.3,879.3 1001.9,840.1 1094.4,819.5C1129.5,811.7 1177.7,809.9 1216.8,815.0C1238.7,817.8 1238.2,818.5 1232.5,794.5C1216.3,725.6 1176.9,685.4 1126.0,685.6C1087.9,685.9 1065.4,701.4 1034.8,748.7C988.7,820.0 883.2,787.1 898.5,706.3C914.3,622.9 1034.9,557.0 1152.5,567.4C1268.7,577.8 1351.0,647.8 1407.5,784.5C1460.8,913.2 1463.8,1084.9 1414.5,1181.5C1329.9,1347.1 1118.6,1371.3 894.0,1241.2C877.4,1231.5 854.6,1217.8 851.5,1215.5C849.9,1214.3 840.6,1208.3 831.0,1202.1C814.8,1191.7 789.6,1174.8 766.9,1158.9C718.8,1125.3 696.2,1110.5 660.0,1088.8C546.2,1020.6 464.5,1004.1 391.2,1034.8C313.7,1067.1 293.0,1161.1 354.3,1202.3C415.6,1243.5 516.6,1220.7 643.7,1136.9C658.3,1127.3 655.9,1126.7 690.2,1149.6C726.4,1173.9 730.1,1177.0 728.5,1181.9C727.9,1183.7 701.4,1206.4 688.5,1216.0C685.2,1218.5 678.9,1223.3 674.5,1226.7C598.8,1284.4 521.7,1322.1 441.9,1340.4C408.0,1348.2 352.9,1351.8 318.0,1348.4ZM760.0,962.0C739.9,949.6 703.0,927.6 680.8,914.7C658.0,901.4 659.0,909.5 659.0,742.0C659.0,592.7 659.0,594.4 667.7,573.6C692.6,514.2 800.6,512.0 832.0,570.2C841.9,588.5 841.4,580.9 841.8,741.9C842.1,899.9 842.3,894.6 835.9,911.0C829.7,927.3 824.2,933.3 787.2,964.8C777.7,972.9 777.7,972.8 760.0,962.0ZM737.0,491.4C663.1,475.4 635.8,388.4 688.4,336.4C749.4,276.3 855.5,315.7 855.5,398.5C855.5,459.0 797.5,504.5 737.0,491.4Z"/></svg>
     <span>Lia se prépare…</span>
   </div>
   <noscript>Lia a besoin de JavaScript pour fonctionner. Merci de l'activer dans votre navigateur.</noscript>

@@ -35,6 +35,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get comingSoon => 'Cet écran arrive bientôt.';
 
   @override
+  String get brandTagline => 'Chaque geste compte, à votre rythme.';
+
+  @override
   String get splashGetStarted => 'Commencer · Get started';
 
   @override
@@ -176,7 +179,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exploreTitle => 'Explorer';
 
   @override
-  String get exploreSearchHint => 'Un besoin, une ville, une association';
+  String get exploreSearchHint => 'Un besoin, une ville…';
 
   @override
   String get exploreSearchClear => 'Effacer la recherche';
@@ -267,7 +270,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get orgUrgent => 'Urgent';
+  String get orgUrgent => 'Prioritaire';
 
   @override
   String orgReceived(int have, int want) {

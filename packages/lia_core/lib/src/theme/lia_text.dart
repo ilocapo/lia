@@ -1,85 +1,86 @@
 import 'package:flutter/material.dart';
 
-/// Font families embedded in lia_core (Google Fonts, OFL licence).
+/// Font families embedded in lia_core (Google Fonts, OFL licence): Baloo 2 for
+/// titles and buttons, DM Sans for everything else (brand book, "Typographie").
 abstract final class LiaFonts {
   static const package = 'lia_core';
-  static const display = 'BricolageGrotesque';
-  static const body = 'Geist';
-  static const mono = 'GeistMono';
+  static const display = 'Baloo2';
+  static const body = 'DMSans';
 }
 
-/// In-app text size, applied on top of the system text size.
-/// Factors come from the prototype (`.t1` zoom 1.1, `.t2` zoom 1.22).
+/// In-app text size, applied on top of the system text size. The brand book
+/// sets body text at 17 px (normal), 20 px (large) and 26 px (extra large):
+/// relative to 17 px that is x1, x1.18 and x1.53.
 enum TextSizeLevel {
   normal(1),
-  large(1.1),
-  extraLarge(1.22);
+  large(20 / 17),
+  extraLarge(26 / 17);
 
   const TextSizeLevel(this.factor);
   final double factor;
 }
 
-/// Text styles from the prototype CSS (`.h1`, `.h2`, `.sub`, `.small`, `.mono`…).
+/// Text styles of the brand book: Baloo 2 (titles, buttons), DM Sans (text).
 abstract final class LiaText {
-  static List<FontVariation> _weight(double w, {double? opsz}) => [
-    FontVariation('wght', w),
-    if (opsz != null) FontVariation('opsz', opsz),
-  ];
+  /// Sizes below were drawn for 15 px body text. The brand book asks for 17 px
+  /// as the normal size (older readers), so every text size is scaled once here.
+  static const bodyScale = 17 / 15;
 
   static TextStyle display({
     required double size,
     double weight = 800,
-    double opsz = 96,
-    double letterSpacing = -1,
-    double height = 1.08,
+    double letterSpacing = -0.5,
+    double height = 1.1,
   }) => TextStyle(
     fontFamily: LiaFonts.display,
     package: LiaFonts.package,
     fontSize: size,
-    fontWeight: FontWeight.w800,
-    fontVariations: _weight(weight, opsz: opsz),
+    // Baloo 2 is embedded in two static weights: 700 and 800.
+    fontWeight: weight >= 800 ? FontWeight.w800 : FontWeight.w700,
     letterSpacing: letterSpacing,
     height: height,
   );
 
-  /// The "lia" logotype.
-  static TextStyle logo(double size) =>
-      display(size: size, letterSpacing: -4 * size / 120, height: 0.9);
+  /// Big words (the splash, "Le lien est fait").
+  static TextStyle logo(double size) => display(size: size, height: 1);
 
   static TextStyle body({
     double size = 15,
     double weight = 400,
     double? height,
     Color? color,
-  }) => TextStyle(
-    fontFamily: LiaFonts.body,
-    package: LiaFonts.package,
-    fontSize: size,
-    fontWeight: FontWeight.values[((weight / 100).round() - 1).clamp(0, 8)],
-    fontVariations: _weight(weight),
-    height: height,
-    color: color,
-  );
+  }) {
+    final scaled = size * bodyScale;
+    return TextStyle(
+      fontFamily: LiaFonts.body,
+      package: LiaFonts.package,
+      fontSize: scaled,
+      fontWeight: FontWeight.values[((weight / 100).round() - 1).clamp(0, 8)],
+      fontVariations: [
+        FontVariation('wght', weight),
+        FontVariation('opsz', scaled.clamp(9, 40).toDouble()),
+      ],
+      // A line height given in pixels follows the scaled size.
+      height: height,
+      color: color,
+    );
+  }
 
-  /// Codes and amounts, with tabular figures.
-  static TextStyle mono({double size = 15, double weight = 500}) => TextStyle(
-    fontFamily: LiaFonts.mono,
-    package: LiaFonts.package,
-    fontSize: size,
-    fontVariations: _weight(weight),
-    letterSpacing: size * 0.02,
-    fontFeatures: const [FontFeature.tabularFigures()],
-  );
+  /// Codes and amounts: DM Sans with tabular figures (no separate mono font).
+  static TextStyle mono({double size = 15, double weight = 500}) =>
+      body(size: size, weight: weight).copyWith(
+        letterSpacing: size * 0.02,
+        fontFeatures: const [FontFeature.tabularFigures()],
+      );
 
   static TextTheme textTheme(Color ink, Color muted) => TextTheme(
     // .h1
-    headlineLarge: display(size: 30).copyWith(color: ink),
+    headlineLarge: display(size: 32).copyWith(color: ink),
     // .h2
     headlineMedium: display(
-      size: 20,
+      size: 22,
       weight: 700,
-      opsz: 48,
-      letterSpacing: -0.4,
+      letterSpacing: -0.2,
       height: 1.15,
     ).copyWith(color: ink),
     titleMedium: body(size: 16, weight: 600, color: ink),

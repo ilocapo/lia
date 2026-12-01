@@ -134,58 +134,63 @@ class HomeScreen extends ConsumerWidget {
               KeyedSubtree(
                 key: keys.categories,
                 child: categories.when(
-                  data: (cats) => Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      for (final cat in cats)
-                        Expanded(
-                          child: Semantics(
-                            button: true,
-                            child: InkWell(
-                              borderRadius: BorderRadius.circular(16),
-                              onTap: () => context.go(
-                                '${Routes.explore}?category=${cat.id}',
-                              ),
-                              child: Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 3,
-                                  vertical: 4,
+                  data: (cats) => SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    clipBehavior: Clip.none,
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        for (final cat in cats)
+                          SizedBox(
+                            width: 92,
+                            child: Semantics(
+                              button: true,
+                              child: InkWell(
+                                borderRadius: BorderRadius.circular(16),
+                                onTap: () => context.go(
+                                  '${Routes.explore}?category=${cat.id}',
                                 ),
-                                child: Column(
-                                  children: [
-                                    AspectRatio(
-                                      aspectRatio: 1,
-                                      child: LayoutBuilder(
-                                        builder: (context, box) =>
-                                            IllustrationPlate(
-                                              cat.picture,
-                                              size: box.maxWidth,
-                                              radius: 18,
-                                            ),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 3,
+                                    vertical: 4,
+                                  ),
+                                  child: Column(
+                                    children: [
+                                      AspectRatio(
+                                        aspectRatio: 1,
+                                        child: LayoutBuilder(
+                                          builder: (context, box) =>
+                                              IllustrationPlate(
+                                                cat.picture,
+                                                size: box.maxWidth,
+                                                radius: 18,
+                                              ),
+                                        ),
                                       ),
-                                    ),
-                                    const SizedBox(height: 6),
-                                    Text(
-                                      cat.label(locale),
-                                      textAlign: TextAlign.center,
-                                      // Whole words only: a long word shrinks a little instead of breaking.
-                                      maxLines: 2,
-                                      softWrap: true,
-                                      overflow: TextOverflow.visible,
-                                      style: LiaText.body(
-                                        size: 12,
-                                        weight: 500,
-                                        height: 14 / 12,
-                                        color: c.ink,
+                                      const SizedBox(height: 6),
+                                      Text(
+                                        cat.label(locale),
+                                        textAlign: TextAlign.center,
+                                        // Whole words only: a long word shrinks a little instead of breaking.
+                                        maxLines: 2,
+                                        softWrap: true,
+                                        overflow: TextOverflow.visible,
+                                        style: LiaText.body(
+                                          size: 12,
+                                          weight: 600,
+                                          height: 15 / 12,
+                                          color: c.ink,
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                             ),
                           ),
-                        ),
-                    ],
+                      ],
+                    ),
                   ),
                   loading: () => const SizedBox(height: 90),
                   error: (_, _) => _LoadError(

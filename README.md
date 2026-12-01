@@ -36,6 +36,7 @@ Chaque fonctionnalité de l'app suit `features/<nom>/data|domain|ui`.
 |---|---|
 | [docs/PROMPT_LIA_V1.md](docs/PROMPT_LIA_V1.md) | Le cahier des charges de la V1 |
 | [docs/lia-prototype.html](docs/lia-prototype.html) | Le prototype, source de vérité pour l'interface et les textes |
+| [docs/MARQUE.md](docs/MARQUE.md) | La marque dans l'app : couleurs, polices, logo, motif, voix, règles à ne pas casser |
 | [docs/ECRANS.md](docs/ECRANS.md) | Tous les écrans, leur route et leur avancement |
 | [docs/ACCES.md](docs/ACCES.md) | Les comptes et les clés à créer, et quand |
 | [docs/INSTALL_MAC.md](docs/INSTALL_MAC.md) | Installation pas à pas |
@@ -55,4 +56,4 @@ Flutter (Riverpod, go_router, flutter_map) · Supabase (PostgreSQL + RLS, Auth, 
 ## Règles
 
 - Aucun secret dans Git : `.env` est ignoré, et `.env.example` documente chaque variable. `.env` ne contient que la configuration **publique** de l'app ; les secrets serveur vont dans `supabase/functions/.env`.
-- Polices Bricolage Grotesque, Geist et Geist Mono sous licence SIL OFL (fichiers de licence dans `packages/lia_core/assets/fonts`).
+- Polices Baloo 2 et DM Sans sous licence SIL OFL (fichiers de licence dans `packages/lia_core/assets/fonts`).

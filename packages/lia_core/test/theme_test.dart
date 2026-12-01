@@ -4,15 +4,22 @@ import 'package:lia_core/lia_core.dart';
 
 void main() {
   test('light and dark tokens match the design table', () {
-    expect(LiaColors.light.paper, const Color(0xFFF4F4F0));
-    expect(LiaColors.dark.paper, const Color(0xFF111412));
+    expect(LiaColors.light.paper, const Color(0xFFFBF6EA)); // crème
+    expect(LiaColors.dark.paper, const Color(0xFF17140F)); // nuit sombre
+    expect(LiaColors.light.sun, const Color(0xFFF5B02E)); // mangue
+    expect(LiaColors.light.ink, const Color(0xFF1F1B16)); // brun nuit
     expect(LiaColors.light.sun, LiaColors.dark.sun);
     expect(LiaTheme.light().extension<LiaColors>(), LiaColors.light);
     expect(LiaTheme.dark().extension<LiaColors>(), LiaColors.dark);
   });
 
   test('text size levels follow the prototype zoom', () {
-    expect(TextSizeLevel.values.map((l) => l.factor), [1, 1.1, 1.22]);
+    // Brand book: 17 px, 20 px and 26 px body text.
+    expect(TextSizeLevel.values.map((l) => (l.factor * 17).round()), [
+      17,
+      20,
+      26,
+    ]);
   });
 
   testWidgets('the in-app text size multiplies the system size', (
@@ -33,7 +40,7 @@ void main() {
         ),
       ),
     );
-    expect(scaled, closeTo(16.5, 0.001));
+    expect(scaled, closeTo(10 * 1.5 * 20 / 17, 0.001));
   });
 
   testWidgets('the knot and the thread render', (tester) async {

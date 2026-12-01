@@ -306,7 +306,7 @@ class _Stage extends ConsumerWidget {
     final country = ref.watch(appSettingsProvider).context;
     final background = step.isOdd ? c.sun : c.plate;
     // Pieces drawn on the stage keep light colours (the stage stays light).
-    const ink = Color(0xFF141816);
+    const ink = Color(0xFF1F1B16);
     final card = LiaColors.light.card;
     final muted = LiaColors.light.muted;
 
@@ -593,7 +593,7 @@ class _MiniTimeline extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const ink = Color(0xFF141816);
+    const ink = Color(0xFF1F1B16);
     final line2 = LiaColors.light.line2;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,

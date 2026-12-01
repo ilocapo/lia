@@ -146,6 +146,12 @@ abstract class AppLocalizations {
   /// **'Cet écran arrive bientôt.'**
   String get comingSoon;
 
+  /// No description provided for @brandTagline.
+  ///
+  /// In fr, this message translates to:
+  /// **'Chaque geste compte, à votre rythme.'**
+  String get brandTagline;
+
   /// No description provided for @splashGetStarted.
   ///
   /// In fr, this message translates to:
@@ -401,7 +407,7 @@ abstract class AppLocalizations {
   /// No description provided for @exploreSearchHint.
   ///
   /// In fr, this message translates to:
-  /// **'Un besoin, une ville, une association'**
+  /// **'Un besoin, une ville…'**
   String get exploreSearchHint;
 
   /// No description provided for @exploreSearchClear.
@@ -527,7 +533,7 @@ abstract class AppLocalizations {
   /// No description provided for @orgUrgent.
   ///
   /// In fr, this message translates to:
-  /// **'Urgent'**
+  /// **'Prioritaire'**
   String get orgUrgent;
 
   /// No description provided for @orgReceived.

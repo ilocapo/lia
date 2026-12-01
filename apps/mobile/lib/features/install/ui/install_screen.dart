@@ -117,7 +117,7 @@ class _InstallScreenState extends ConsumerState<InstallScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (!tiny) ...[
-                      Knot(width: compact ? 40 : 52, color: c.ink),
+                      LiaLogo(width: compact ? 72 : 92, color: c.logo),
                       SizedBox(height: compact ? 14 : 24),
                     ],
                     Semantics(

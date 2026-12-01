@@ -13,8 +13,8 @@ abstract final class LiaTheme {
   static ThemeData _build(LiaColors c, Brightness brightness) {
     final scheme = ColorScheme(
       brightness: brightness,
-      primary: c.ink,
-      onPrimary: c.paper,
+      primary: c.sun,
+      onPrimary: c.onSun,
       secondary: c.sun,
       onSecondary: c.onSun,
       error: c.err,
@@ -32,6 +32,16 @@ abstract final class LiaTheme {
       onInverseSurface: c.onNight,
     );
     const pill = StadiumBorder();
+    final soft16 = RoundedRectangleBorder(
+      borderRadius: BorderRadius.circular(16),
+    );
+    // Buttons use Baloo 2 (brand book): mango for the main action, an outline otherwise.
+    final buttonText = LiaText.display(
+      size: 17,
+      weight: 700,
+      letterSpacing: 0,
+      height: 1.1,
+    );
     final textTheme = LiaText.textTheme(c.ink, c.muted);
 
     return ThemeData(
@@ -65,31 +75,31 @@ abstract final class LiaTheme {
       ),
       filledButtonTheme: FilledButtonThemeData(
         style: FilledButton.styleFrom(
-          backgroundColor: c.ink,
-          foregroundColor: c.paper,
-          minimumSize: const Size(64, 54),
+          backgroundColor: c.sun,
+          foregroundColor: c.onSun,
+          minimumSize: const Size(64, 56),
           padding: const EdgeInsets.symmetric(horizontal: 26),
-          shape: pill,
-          textStyle: LiaText.body(size: 16, weight: 600),
+          shape: soft16,
+          textStyle: buttonText,
           animationDuration: LiaDurations.press,
         ),
       ),
       outlinedButtonTheme: OutlinedButtonThemeData(
         style: OutlinedButton.styleFrom(
-          backgroundColor: c.card,
+          backgroundColor: Colors.transparent,
           foregroundColor: c.ink,
-          minimumSize: const Size(64, 54),
+          minimumSize: const Size(64, 56),
           padding: const EdgeInsets.symmetric(horizontal: 26),
-          side: BorderSide(color: c.line),
-          shape: pill,
-          textStyle: LiaText.body(size: 16, weight: 600),
+          side: BorderSide(color: c.ink, width: 2),
+          shape: soft16,
+          textStyle: buttonText,
         ),
       ),
       textButtonTheme: TextButtonThemeData(
         style: TextButton.styleFrom(
-          foregroundColor: c.muted,
+          foregroundColor: c.link,
           minimumSize: const Size(48, 48),
-          textStyle: LiaText.body(size: 13, weight: 600),
+          textStyle: LiaText.body(size: 14, weight: 700),
         ),
       ),
       cardTheme: CardThemeData(
@@ -97,7 +107,7 @@ abstract final class LiaTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(20),
           side: BorderSide(color: c.line),
         ),
       ),
@@ -157,19 +167,19 @@ abstract final class LiaTheme {
         labelTextStyle: WidgetStateProperty.resolveWith(
           (s) => LiaText.body(
             size: 11,
-            weight: 500,
-            color: s.contains(WidgetState.selected) ? c.ink : c.muted,
+            weight: 700,
+            color: s.contains(WidgetState.selected) ? c.link : c.muted,
           ),
         ),
         iconTheme: WidgetStateProperty.resolveWith(
           (s) => IconThemeData(
-            color: s.contains(WidgetState.selected) ? c.ink : c.muted,
+            color: s.contains(WidgetState.selected) ? c.link : c.muted,
           ),
         ),
       ),
       cupertinoOverrideTheme: CupertinoThemeData(
         brightness: brightness,
-        primaryColor: c.ink,
+        primaryColor: c.link,
         scaffoldBackgroundColor: c.paper,
       ),
     );

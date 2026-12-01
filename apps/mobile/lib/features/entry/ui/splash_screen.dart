@@ -4,21 +4,12 @@ import 'package:go_router/go_router.dart';
 import 'package:lia_core/lia_core.dart';
 
 import '../../../app/routes.dart';
-import 'logo_with_thread.dart';
 
-/// "Bienvenue" in five languages, slowly cross-faded, then the logo lands and
-/// the thread ties itself. Only on the very first launch. Tap to skip.
+/// First launch only (brand book, "L'écran de bienvenue"): a thread unrolls
+/// from left to right and draws the knot, then "Bienvenue / Welcome" appears.
+/// Under two seconds; a tap skips. With "reduce motion", everything at once.
 class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
-
-  /// French, English, Fon, Yoruba, Ewe. Fon and Ewe spelling to be checked by speakers.
-  static const hellos = [
-    ('Bienvenue', 'français'),
-    ('Welcome', 'english'),
-    ('Kwabɔ', 'fɔngbè'),
-    ('Ẹ káàbọ̀', 'yorùbá'),
-    ('Woezɔ', 'éwé · mina'),
-  ];
 
   @override
   ConsumerState<SplashScreen> createState() => _SplashScreenState();
@@ -26,15 +17,14 @@ class SplashScreen extends ConsumerStatefulWidget {
 
 class _SplashScreenState extends ConsumerState<SplashScreen>
     with SingleTickerProviderStateMixin {
-  // Timings from the prototype (milliseconds).
-  static const _step = 820.0;
-  static const _stagger = _step * 0.82;
-  static final _t0 = SplashScreen.hellos.length * _stagger;
-  static final _total = _t0 + 1410;
+  // Timings from the brand book: the knot draws in 1.8 s after 0.2 s.
+  static const _drawStart = 200.0;
+  static const _drawLength = 1800.0;
+  static const _total = _drawStart + _drawLength + 700;
 
   late final AnimationController _c = AnimationController(
     vsync: this,
-    duration: Duration(milliseconds: _total.round()),
+    duration: const Duration(milliseconds: 2700),
   );
 
   @override
@@ -73,135 +63,84 @@ class _SplashScreenState extends ConsumerState<SplashScreen>
   Widget build(BuildContext context) {
     final c = context.colors;
     final l10n = AppLocalizations.of(context);
-    final ink = c.onSun;
     final width = MediaQuery.sizeOf(context).width;
     return Scaffold(
-      backgroundColor: c.sun,
-      body: GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTap: _skip,
-        child: SafeArea(
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (context, _) {
-              final done = _c.isCompleted;
-              return Padding(
-                padding: const EdgeInsets.fromLTRB(28, 60, 28, 40),
-                child: Column(
-                  children: [
-                    const Spacer(),
-                    SizedBox(
-                      height: 170,
-                      width: double.infinity,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          if (!done)
-                            for (var i = 0; i < SplashScreen.hellos.length; i++)
-                              _hello(i, ink, width),
-                          Opacity(
-                            opacity: _seg(_t0, 420, LiaCurves.out),
-                            child: Transform.scale(
-                              scale:
-                                  0.96 + 0.04 * _seg(_t0, 420, LiaCurves.out),
-                              child: LogoWithThread(
-                                fontSize: 120,
-                                color: ink,
-                                threadProgress: _seg(
-                                  _t0 + 200,
-                                  700,
-                                  LiaCurves.inOut,
-                                ),
-                                knotOpacity: _seg(_t0 + 850, 240),
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const SizedBox(height: 40),
-                    _rise(
-                      _seg(_t0 + 950, 380, LiaCurves.out),
-                      Text(
-                        SplashScreen.hellos.map((h) => h.$1).join(' · '),
-                        textAlign: TextAlign.center,
-                        style: LiaText.body(size: 16, height: 1.5, color: ink),
-                      ),
-                    ),
-                    const Spacer(),
-                    _rise(
-                      _seg(_t0 + 1030, 380, LiaCurves.out),
-                      SizedBox(
-                        width: double.infinity,
-                        child: FilledButton(
-                          style: FilledButton.styleFrom(
-                            backgroundColor: ink,
-                            foregroundColor: LiaColors.light.paper,
-                          ),
-                          onPressed: done ? _start : _skip,
-                          child: Text(l10n.splashGetStarted),
+      body: LiaMotif(
+        strength: MotifStrength.discret,
+        child: GestureDetector(
+          behavior: HitTestBehavior.opaque,
+          onTap: _skip,
+          child: SafeArea(
+            child: AnimatedBuilder(
+              animation: _c,
+              builder: (context, _) {
+                final done = _c.isCompleted;
+                // cubic-bezier(.4, 0, .2, 1), as in the brand kit's animation.
+                final draw = _seg(
+                  _drawStart,
+                  _drawLength,
+                  const Cubic(0.4, 0, 0.2, 1),
+                );
+                final words = _seg(
+                  _drawStart + _drawLength - 300,
+                  500,
+                  LiaCurves.out,
+                );
+                return Padding(
+                  padding: const EdgeInsets.fromLTRB(28, 24, 28, 28),
+                  child: Column(
+                    children: [
+                      const Spacer(flex: 2),
+                      Semantics(
+                        label: 'Lia',
+                        header: true,
+                        child: LiaLogo(
+                          width: (width * 0.62).clamp(180, 280).toDouble(),
+                          color: c.logo,
+                          progress: draw,
                         ),
                       ),
-                    ),
-                  ],
-                ),
-              );
-            },
+                      const SizedBox(height: 28),
+                      Opacity(
+                        opacity: words,
+                        child: Column(
+                          children: [
+                            Text(
+                              'Bienvenue',
+                              textAlign: TextAlign.center,
+                              style: LiaText.display(
+                                size: 38,
+                                letterSpacing: -0.5,
+                              ).copyWith(color: c.ink),
+                            ),
+                            const SizedBox(height: 4),
+                            Text(
+                              'Welcome',
+                              textAlign: TextAlign.center,
+                              style: LiaText.body(size: 16, color: c.muted),
+                            ),
+                          ],
+                        ),
+                      ),
+                      const Spacer(flex: 3),
+                      Opacity(
+                        opacity: words,
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            onPressed: done ? _start : _skip,
+                            child: Text(l10n.splashGetStarted),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            ),
           ),
         ),
       ),
     );
   }
-
-  Widget _hello(int i, Color ink, double width) {
-    final t = _seg(i * _stagger, _step);
-    // keyframes: 0 → in (25 %) → hold → out (100 %)
-    final double opacity;
-    final double dy;
-    if (t <= 0 || t >= 1) {
-      opacity = 0;
-      dy = t >= 1 ? -10 : 10;
-    } else if (t < 0.25) {
-      opacity = Curves.ease.transform(t / 0.25);
-      dy = 10 * (1 - opacity);
-    } else if (t <= 0.75) {
-      opacity = 1;
-      dy = 0;
-    } else {
-      final o = Curves.ease.transform((t - 0.75) / 0.25);
-      opacity = 1 - o;
-      dy = -10 * o;
-    }
-    final (word, language) = SplashScreen.hellos[i];
-    return Opacity(
-      opacity: opacity,
-      child: Transform.translate(
-        offset: Offset(0, dy),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              word,
-              style: LiaText.logo((width * 0.15).clamp(46, 64))
-                  .copyWith(color: ink, letterSpacing: -2),
-            ),
-            const SizedBox(height: 10),
-            Text(
-              language.toUpperCase(),
-              style: LiaText.body(
-                size: 13,
-                weight: 600,
-                color: ink.withValues(alpha: 0.7),
-              ).copyWith(letterSpacing: 13 * 0.08),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _rise(double t, Widget child) => Opacity(
-    opacity: t,
-    child: Transform.translate(offset: Offset(0, 8 * (1 - t)), child: child),
-  );
 }

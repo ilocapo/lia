@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 
-/// Design tokens from the prototype (`:root` variables in docs/lia-prototype.html).
+/// Design tokens of the Lia brand book v2 (docs/MARQUE.md, kit `tokens.json`).
 ///
-/// `sun` is the only bright colour and is reserved for the gesture (helping).
+/// `sun` ("mangue") is the signature: actions and landmarks, not everywhere.
+/// Never yellow text on cream: use `link` ("ocre") for coloured text.
 @immutable
 class LiaColors extends ThemeExtension<LiaColors> {
   const LiaColors({
@@ -15,6 +16,7 @@ class LiaColors extends ThemeExtension<LiaColors> {
     required this.soft,
     required this.plate,
     required this.sun,
+    required this.link,
     required this.onSun,
     required this.night,
     required this.night2,
@@ -36,6 +38,9 @@ class LiaColors extends ThemeExtension<LiaColors> {
   final Color plate;
   final Color sun;
 
+  /// Coloured text and the active tab: "ocre" on light, mango on dark (AA).
+  final Color link;
+
   /// Text on `sun`: always the light-theme ink, in both themes.
   final Color onSun;
   final Color night;
@@ -45,44 +50,50 @@ class LiaColors extends ThemeExtension<LiaColors> {
   final Color ok;
   final Color err;
 
+  /// The logo's colour on the app background: night brown on light, mango on
+  /// dark (brand book, "Contrastes"). On a mango background, use `onSun`.
+  Color get logo => paper.computeLuminance() < 0.5 ? sun : ink;
+
   static const light = LiaColors(
-    paper: Color(0xFFF4F4F0),
+    paper: Color(0xFFFBF6EA), // crème
     card: Color(0xFFFFFFFF),
-    ink: Color(0xFF141816),
-    muted: Color(0xFF5E645F),
-    line: Color(0xFFDCDCD5),
-    line2: Color(0xFFC9C9C2),
-    soft: Color(0xFFE8E8E2),
-    plate: Color(0xFFEDECE6),
-    sun: Color(0xFFFFC21A),
-    onSun: Color(0xFF141816),
-    night: Color(0xFF141816),
-    night2: Color(0xFF262B28),
-    onNight: Color(0xFFF4F4F0),
-    onNight2: Color(0xFFB8BDB9),
-    ok: Color(0xFF2E7D5B),
-    err: Color(0xFFB3261E),
+    ink: Color(0xFF1F1B16), // brun nuit
+    muted: Color(0xFF6B6252), // gris chaud
+    line: Color(0xFFE8DFCB), // sable
+    line2: Color(0xFFD5C8AA),
+    soft: Color(0xFFF1EAD8),
+    plate: Color(0xFFEFE7D3),
+    sun: Color(0xFFF5B02E), // mangue
+    link: Color(0xFF8A5A00), // ocre
+    onSun: Color(0xFF1F1B16),
+    night: Color(0xFF1F1B16),
+    night2: Color(0xFF26211A),
+    onNight: Color(0xFFFBF6EA),
+    onNight2: Color(0xFFCFC6B2),
+    ok: Color(0xFF2E7D5B), // vert espoir
+    err: Color(0xFFBF4126), // terre cuite
   );
 
-  /// `ok` and `err` are lightened in dark mode (prototype values) so status
-  /// text keeps an AA contrast on the dark paper.
+  /// `ok` and `err` are lightened in dark mode so status text keeps an AA
+  /// contrast on the dark paper.
   static const dark = LiaColors(
-    paper: Color(0xFF111412),
-    card: Color(0xFF1A1E1B),
-    ink: Color(0xFFECEDE7),
-    muted: Color(0xFFA3A9A4),
-    line: Color(0xFF2B302D),
-    line2: Color(0xFF3A403C),
-    soft: Color(0xFF222724),
-    plate: Color(0xFFE6E5DE),
-    sun: Color(0xFFFFC21A),
-    onSun: Color(0xFF141816),
-    night: Color(0xFF1E2320),
-    night2: Color(0xFF2B312D),
-    onNight: Color(0xFFECEDE7),
-    onNight2: Color(0xFFA3A9A4),
+    paper: Color(0xFF17140F), // nuit sombre
+    card: Color(0xFF26211A),
+    ink: Color(0xFFFBF6EA),
+    muted: Color(0xFFB9AF9A),
+    line: Color(0xFF3A3328),
+    line2: Color(0xFF4C4435),
+    soft: Color(0xFF2E281F),
+    plate: Color(0xFFE8DFCB),
+    sun: Color(0xFFF5B02E),
+    link: Color(0xFFF5B02E),
+    onSun: Color(0xFF1F1B16),
+    night: Color(0xFF26211A),
+    night2: Color(0xFF332C21),
+    onNight: Color(0xFFFBF6EA),
+    onNight2: Color(0xFFB9AF9A),
     ok: Color(0xFF6CC49A),
-    err: Color(0xFFF2A097),
+    err: Color(0xFFF0A08E),
   );
 
   @override
@@ -96,6 +107,7 @@ class LiaColors extends ThemeExtension<LiaColors> {
     Color? soft,
     Color? plate,
     Color? sun,
+    Color? link,
     Color? onSun,
     Color? night,
     Color? night2,
@@ -114,6 +126,7 @@ class LiaColors extends ThemeExtension<LiaColors> {
       soft: soft ?? this.soft,
       plate: plate ?? this.plate,
       sun: sun ?? this.sun,
+      link: link ?? this.link,
       onSun: onSun ?? this.onSun,
       night: night ?? this.night,
       night2: night2 ?? this.night2,
@@ -138,6 +151,7 @@ class LiaColors extends ThemeExtension<LiaColors> {
       soft: l(soft, other.soft),
       plate: l(plate, other.plate),
       sun: l(sun, other.sun),
+      link: l(link, other.link),
       onSun: l(onSun, other.onSun),
       night: l(night, other.night),
       night2: l(night2, other.night2),

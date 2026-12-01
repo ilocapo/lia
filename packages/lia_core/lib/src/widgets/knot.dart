@@ -1,22 +1,47 @@
 import 'package:flutter/material.dart';
 
-/// The Lia knot (prototype `KNOT()`): two loops and two loose ends.
-/// Drawn from the 26×16 SVG path of the prototype.
-class Knot extends StatelessWidget {
-  const Knot({super.key, this.width = 26, this.color, this.progress = 1});
+import 'lia_brand_paths.dart';
+import 'svg_path.dart';
+
+/// The Lia logo (brand book, "Logos"): the knot, where the "l" and the "a" are
+/// tied by one continuous stroke, or its thick signature for small sizes.
+/// Drawn from the kit's path data, never distorted, tilted or shadowed.
+class LiaLogo extends StatelessWidget {
+  const LiaLogo({
+    super.key,
+    this.width = 120,
+    this.color,
+    this.thick = false,
+    this.progress = 1,
+  });
 
   final double width;
   final Color? color;
 
-  /// 0 → nothing drawn, 1 → full knot. Lets the knot "tie" itself.
+  /// The thick signature ("Lia" épais): small formats and warm moments.
+  final bool thick;
+
+  /// 0..1: the thread unrolls from left to right and draws the knot.
   final double progress;
+
+  static final _knot = parseSvgPath(
+    LiaBrandPaths.knot,
+    fillType: PathFillType.evenOdd,
+  );
+  static final _thick = parseSvgPath(
+    LiaBrandPaths.thick,
+    fillType: PathFillType.evenOdd,
+  );
 
   @override
   Widget build(BuildContext context) {
+    final box = thick ? LiaBrandPaths.thickBox : LiaBrandPaths.knotBox;
     return ExcludeSemantics(
       child: CustomPaint(
-        size: Size(width, width * 0.62),
-        painter: KnotPainter(
+        size: Size(width, width * box.$4 / box.$3),
+        painter: _LogoPainter(
+          path: thick ? _thick : _knot,
+          box: box,
           color:
               color ?? DefaultTextStyle.of(context).style.color ?? Colors.black,
           progress: progress,
@@ -26,60 +51,50 @@ class Knot extends StatelessWidget {
   }
 }
 
-class KnotPainter extends CustomPainter {
-  KnotPainter({required this.color, this.progress = 1});
+/// Small knot ornament (bullets, empty pages): the thick signature when small.
+class Knot extends StatelessWidget {
+  const Knot({super.key, this.width = 26, this.color, this.progress = 1});
 
-  final Color color;
+  final double width;
+  final Color? color;
   final double progress;
 
-  static Path get _loops => Path()
-    ..moveTo(13, 7.5)
-    ..cubicTo(10, 2.5, 3, 1, 3, 5.2)
-    ..cubicTo(3, 9, 9.5, 8.6, 13, 7.5)
-    ..close()
-    ..moveTo(13, 7.5)
-    ..cubicTo(16, 2.5, 23, 1, 23, 5.2)
-    ..cubicTo(23, 9, 16.5, 8.6, 13, 7.5)
-    ..close();
+  @override
+  Widget build(BuildContext context) => LiaLogo(
+    width: width,
+    color: color,
+    thick: width < 56,
+    progress: progress,
+  );
+}
 
-  static Path get _ends => Path()
-    ..moveTo(13, 7.5)
-    ..lineTo(9.5, 14)
-    ..moveTo(13, 7.5)
-    ..lineTo(16.6, 14);
+class _LogoPainter extends CustomPainter {
+  _LogoPainter({
+    required this.path,
+    required this.box,
+    required this.color,
+    required this.progress,
+  });
+
+  final Path path;
+  final (double, double, double, double) box;
+  final Color color;
+  final double progress;
 
   @override
   void paint(Canvas canvas, Size size) {
     if (progress <= 0) return;
     canvas.save();
-    // viewBox 0 0 26 16, preserveAspectRatio "xMidYMid meet"
-    final scale = (size.width / 26).clamp(0, size.height / 16).toDouble();
-    canvas.translate(
-      (size.width - 26 * scale) / 2,
-      (size.height - 16 * scale) / 2,
-    );
-    canvas.scale(scale);
-    final paint = Paint()
-      ..color = color
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.6
-      ..strokeJoin = StrokeJoin.round
-      ..strokeCap = StrokeCap.round;
-    canvas.drawPath(_partial(_loops, progress), paint);
-    canvas.drawPath(_partial(_ends, progress), paint);
+    if (progress < 1) {
+      canvas.clipRect(Rect.fromLTWH(0, 0, size.width * progress, size.height));
+    }
+    canvas.scale(size.width / box.$3, size.height / box.$4);
+    canvas.translate(-box.$1, -box.$2);
+    canvas.drawPath(path, Paint()..color = color);
     canvas.restore();
   }
 
-  static Path _partial(Path path, double t) {
-    if (t >= 1) return path;
-    final out = Path();
-    for (final m in path.computeMetrics()) {
-      out.addPath(m.extractPath(0, m.length * t), Offset.zero);
-    }
-    return out;
-  }
-
   @override
-  bool shouldRepaint(KnotPainter old) =>
-      old.color != color || old.progress != progress;
+  bool shouldRepaint(_LogoPainter old) =>
+      old.color != color || old.progress != progress || old.path != path;
 }

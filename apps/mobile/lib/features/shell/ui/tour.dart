@@ -132,17 +132,25 @@ class _TourOverlayState extends ConsumerState<TourOverlay> {
                         ),
                       ),
                       const SizedBox(height: 8),
-                      Row(
+                      // Stacks the buttons when a large text size leaves no room.
+                      OverflowBar(
+                        alignment: MainAxisAlignment.spaceBetween,
+                        overflowAlignment: OverflowBarAlignment.end,
+                        spacing: 8,
+                        overflowSpacing: 4,
                         children: [
                           TextButton(onPressed: _end, child: Text(l.guideSkip)),
-                          const Spacer(),
                           FilledButton(
                             style: FilledButton.styleFrom(
-                              minimumSize: const Size(0, 44),
+                              minimumSize: const Size(0, 48),
                               padding: const EdgeInsets.symmetric(
                                 horizontal: 18,
                               ),
-                              textStyle: LiaText.body(size: 14, weight: 600),
+                              textStyle: LiaText.display(
+                                size: 16,
+                                weight: 700,
+                                letterSpacing: 0,
+                              ),
                             ),
                             onPressed: _next,
                             child: Text(_step == 3 ? l.tourDone : l.guideNext),

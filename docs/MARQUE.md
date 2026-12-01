@@ -1,0 +1,56 @@
+# La marque Lia dans l'app
+
+Source : le brand book v2 (décembre 2026) et son kit (logos, motif, polices, `tokens.json`).
+Ce fichier dit comment la marque est appliquée dans le code et ce qu'il ne faut pas casser.
+
+## Couleurs (`packages/lia_core/lib/src/theme/lia_colors.dart`)
+
+| Nom du brand book | Valeur | Jeton | Usage |
+|---|---|---|---|
+| Mangue | `#F5B02E` | `sun` | Boutons, icônes, onglet actif. La signature : sur les actions et les repères, pas partout. |
+| Brun nuit | `#1F1B16` | `ink`, `onSun` | Textes, logo sur clair, fond du mode sombre. |
+| Crème | `#FBF6EA` | `paper` | Fond de l'app. Jamais de blanc cru. |
+| Vert espoir | `#2E7D5B` | `ok` | Réussite, « le lien est fait », badge « Vérifiée ». |
+| Terre cuite | `#BF4126` | `err` | Avertissements doux. Jamais pour culpabiliser. |
+| Sable | `#E8DFCB` | `line` | Filets, fond des barres de progression. |
+| Gris chaud | `#6B6252` | `muted` | Textes secondaires. |
+| Ocre | `#8A5A00` | `link` | Jaune pour du texte : liens, onglet actif. |
+
+- **Jamais de jaune sur crème** (texte ou logo) : trop pâle. Brun nuit ou ocre à la place.
+- Mode sombre : fond `#17140F`, cartes `#26211A`, logo en mangue (`LiaColors.logo`).
+- Contrastes : au moins 4,5:1 partout. Le test `packages/lia_core/test/brand_contrast_test.dart` le vérifie.
+
+## Polices (`packages/lia_core/assets/fonts`)
+
+- **Baloo 2** (700 et 800) pour les titres et les boutons.
+- **DM Sans** (variable) pour tout le reste.
+- Les deux sont sous licence SIL OFL (fichiers `OFL-*.txt` à côté).
+- Texte courant : **17 px** en taille normale, 20 px en « grand », 26 px en « très grand ». `LiaText.body` met à l'échelle une fois (`bodyScale`) ; les facteurs sont dans `TextSizeLevel`.
+- Zones à toucher : 48 px minimum.
+
+## Logo, motif, icône
+
+- **Logo** : `LiaLogo` (le nœud) et sa version épaisse pour les petits formats (`Knot` choisit tout seul). Tracés dans `lia_brand_paths.dart`, générés depuis le kit. Zone de respect : la hauteur du point du « i ». Jamais déformé, incliné, avec ombre, jaune sur crème, en contour seul, ni sur un fond chargé.
+- **Motif** : `LiaMotif` (tuiles dans `assets/brand/`). Toujours ton sur ton. Très discret derrière du texte, un peu plus présent sur les bandeaux et l'écran de bienvenue, jamais derrière un petit texte.
+- **Icône de l'app** : lettres « lia » mangue sur brun nuit (`apps/mobile/web/icons`, générées depuis `lia-icone-epais-mangue.svg`).
+- **Icônes** : trait 2 px sur une grille de 24, extrémités rondes, une idée par icône, toujours avec son mot.
+
+## Voix
+
+Chaleureuse, simple, jamais culpabilisante. On vouvoie. Phrases courtes, mots du quotidien, une idée par écran. Jamais de pression, pas de « besoin urgent » pour faire peur (le mot « Urgent » a été remplacé par « Prioritaire »), on ne montre jamais un enfant comme une victime.
+
+## Photos
+
+Des mains, des objets, des lieux. Jamais de visage d'enfant (même flouté ou de profil), jamais de nom complet (« un élève » non plus), jamais de misère mise en scène. Toute photo est validée par l'équipe Lia avant publication.
+
+## Mouvement
+
+Doux (courbes qui ralentissent, jamais de rebond brusque), court (200 ms un bouton, 350 ms un changement d'écran, 1,8 s le nœud), utile, optionnel (« réduire les animations » : tout devient un fondu). Courbe : `cubic-bezier(0.2, 0.8, 0.2, 1)`. « Le lien est fait » : le nœud se dessine en vert, 1,2 s.
+
+## Ce qui reste à construire (brand book, page 20)
+
+1. Illustrations d'accompagnement (pages vides, remerciements).
+2. Écrans de la phase 4 : Explorer, fiche association, « Offrir un objet ».
+3. Pages web publiques (don, partage, légal).
+4. Modèles d'e-mail et de notification.
+5. Relecture des textes FR et EN par des locuteurs.
