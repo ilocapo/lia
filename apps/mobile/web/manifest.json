@@ -9,8 +9,8 @@
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#FBF6EA",
-  "theme_color": "#FBF6EA",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "categories": ["lifestyle", "social"],
   "prefer_related_applications": false,
   "icons": [

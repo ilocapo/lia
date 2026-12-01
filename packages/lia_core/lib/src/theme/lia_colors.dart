@@ -55,7 +55,9 @@ class LiaColors extends ThemeExtension<LiaColors> {
   Color get logo => paper.computeLuminance() < 0.5 ? sun : ink;
 
   static const light = LiaColors(
-    paper: Color(0xFFFBF6EA), // crème
+    // Page background: white (team decision of 2026-12-01, see docs/DECISIONS.md);
+    // the brand book's cream is kept for the motif and special moments.
+    paper: Color(0xFFFFFFFF),
     card: Color(0xFFFFFFFF),
     ink: Color(0xFF1F1B16), // brun nuit
     muted: Color(0xFF6B6252), // gris chaud

@@ -9,14 +9,14 @@ Ce fichier dit comment la marque est appliquée dans le code et ce qu'il ne faut
 |---|---|---|---|
 | Mangue | `#F5B02E` | `sun` | Boutons, icônes, onglet actif. La signature : sur les actions et les repères, pas partout. |
 | Brun nuit | `#1F1B16` | `ink`, `onSun` | Textes, logo sur clair, fond du mode sombre. |
-| Crème | `#FBF6EA` | `paper` | Fond de l'app. Jamais de blanc cru. |
+| Crème | `#FBF6EA` | (motif, logo en sombre) | Le brand book en fait le fond de l'app. **Décision de l'équipe du 1er décembre 2026 : le fond de l'app est blanc** (`paper` = `#FFFFFF`). La crème reste pour le motif (bienvenue, « Le lien est fait ») et les moments spéciaux. |
 | Vert espoir | `#2E7D5B` | `ok` | Réussite, « le lien est fait », badge « Vérifiée ». |
 | Terre cuite | `#BF4126` | `err` | Avertissements doux. Jamais pour culpabiliser. |
 | Sable | `#E8DFCB` | `line` | Filets, fond des barres de progression. |
 | Gris chaud | `#6B6252` | `muted` | Textes secondaires. |
 | Ocre | `#8A5A00` | `link` | Jaune pour du texte : liens, onglet actif. |
 
-- **Jamais de jaune sur crème** (texte ou logo) : trop pâle. Brun nuit ou ocre à la place.
+- **Jamais de jaune sur le fond clair** (texte ou logo) : trop pâle. Brun nuit ou ocre à la place.
 - Mode sombre : fond `#17140F`, cartes `#26211A`, logo en mangue (`LiaColors.logo`).
 - Contrastes : au moins 4,5:1 partout. Le test `packages/lia_core/test/brand_contrast_test.dart` le vérifie.
 

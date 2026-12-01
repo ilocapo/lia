@@ -4,7 +4,7 @@ import 'package:lia_core/lia_core.dart';
 
 void main() {
   test('light and dark tokens match the design table', () {
-    expect(LiaColors.light.paper, const Color(0xFFFBF6EA)); // crème
+    expect(LiaColors.light.paper, const Color(0xFFFFFFFF)); // fond blanc
     expect(LiaColors.dark.paper, const Color(0xFF17140F)); // nuit sombre
     expect(LiaColors.light.sun, const Color(0xFFF5B02E)); // mangue
     expect(LiaColors.light.ink, const Color(0xFF1F1B16)); // brun nuit

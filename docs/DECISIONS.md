@@ -35,3 +35,16 @@ Le brand book (v2) et son kit sont appliqués pour le **style** : couleurs, poli
 ### Conséquence
 Les onglets restent Accueil, Explorer, « + », Actus, Moi. Voir `docs/MARQUE.md`.
 
+## 2026-12-01 — Fond de l'app en blanc
+
+### Contexte
+Le brand book (page 6) donne la crème `#FBF6EA` comme fond de l'app, « jamais blanc cru ». Après comparaison côte à côte (crème en haut, blanc en bas), l'équipe a préféré le blanc : plus net, la mangue ressort davantage, moins de « beige ».
+
+### Décision
+`LiaColors.light.paper` passe à `#FFFFFF`. Le mode sombre, les couleurs de marque, le motif et le logo ne changent pas. Les écrans de bienvenue et « Le lien est fait » gardent le motif sur crème. La barre du navigateur, l'écran de chargement et l'e-mail du code passent aussi en blanc.
+
+### Conséquences
+- Ce choix s'écarte du brand book : à signaler à la personne qui le tient à jour.
+- Les cartes blanches se distinguent moins du fond : elles gardent leur fin bord sable. La refonte « moins de cartes » limite ce point.
+- Retour en arrière : remettre `paper` à `#FBF6EA` dans `lia_colors.dart` (et les 4 fichiers web listés dans le journal).
+

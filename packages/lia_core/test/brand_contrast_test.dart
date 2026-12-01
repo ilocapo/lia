@@ -27,12 +27,16 @@ void main() {
 
   final pairs = <String, (Color, Color, double)>{
     'main button (night on mango)': (light.onSun, light.sun, 9.1),
-    'body text (night on cream)': (light.ink, light.paper, 15.9),
+    'body text (night on the white page)': (light.ink, light.paper, 15.9),
     'dark mode (cream on dark)': (dark.ink, dark.paper, 15.0),
     'confirmation (white on green)': (white, light.ok, 5.0),
     'warning (white on terracotta)': (white, light.err, 5.3),
-    'secondary text (grey on cream)': (light.muted, light.paper, 5.6),
-    'link, active tab (ochre on cream)': (light.link, light.paper, 5.5),
+    'secondary text (grey on the white page)': (light.muted, light.paper, 5.6),
+    'link, active tab (ochre on the white page)': (
+      light.link,
+      light.paper,
+      5.5,
+    ),
     'logo in dark mode (mango on dark)': (dark.sun, dark.paper, 9.0),
   };
 
@@ -46,7 +50,7 @@ void main() {
     });
   }
 
-  test('yellow is never used for text on cream', () {
+  test('yellow is never used for text on the page', () {
     // The brand book forbids it: it is too pale. `link` (ochre) replaces it.
     expect(contrast(light.sun, light.paper), lessThan(3));
     expect(light.link, isNot(light.sun));
