@@ -117,6 +117,58 @@ class AppLocalizationsFr extends AppLocalizations {
   String get welcomeAssociation => 'Vous êtes une association ?';
 
   @override
+  String get installTitle => 'Gardez Lia sur votre téléphone';
+
+  @override
+  String get installBody =>
+      'Ajoutez Lia à votre écran d\'accueil : vous la retrouvez en un geste, comme une application. Rien à télécharger dans un magasin.';
+
+  @override
+  String get installButton => 'Installer Lia';
+
+  @override
+  String get installLater => 'Plus tard';
+
+  @override
+  String get installIosSafari =>
+      'Sur iPhone, cela se fait depuis Safari. Ouvrez Lia dans Safari pour continuer.';
+
+  @override
+  String get installIosStep1 =>
+      'Touchez le bouton Partager, en bas de l\'écran.';
+
+  @override
+  String get installIosStep2 =>
+      'Faites défiler, puis touchez « Sur l\'écran d\'accueil ».';
+
+  @override
+  String get installIosStep3 => 'Touchez « Ajouter », en haut à droite.';
+
+  @override
+  String get installAndroidStep1 =>
+      'Touchez les trois points du menu, en haut à droite.';
+
+  @override
+  String get installAndroidStep2 =>
+      'Touchez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».';
+
+  @override
+  String get installOtherBody =>
+      'Dans le menu de votre navigateur, choisissez « Installer Lia » ou « Ajouter à l\'écran d\'accueil ».';
+
+  @override
+  String get installDoneTitle => 'C\'est fait !';
+
+  @override
+  String get installDoneBody =>
+      'Lia est sur votre écran d\'accueil. Ouvrez-la à partir de là, quand vous voulez.';
+
+  @override
+  String installStepNumber(int number) {
+    return 'Étape $number';
+  }
+
+  @override
   String guideStep(int current, int total) {
     return 'Étape $current sur $total';
   }

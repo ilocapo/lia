@@ -21,6 +21,7 @@ On coche « Implémenté » quand l'écran est construit avec les vrais textes, 
 | `otp` | Code SMS | `/sign-in/code` | [x] | [x] |
 | `profilSetup` | Faisons connaissance | `/sign-in/profile` | [x] | [x] |
 | `permissions` | Notifications et choix | `/sign-in/notifications` | [x] | [x] |
+| (ajout web) | Installer Lia sur votre téléphone | `/install` | [x] | [x] |
 
 ### Découvrir
 

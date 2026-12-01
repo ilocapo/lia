@@ -4,6 +4,7 @@ abstract final class Routes {
   static const language = '/language';
   static const welcome = '/welcome';
   static const guide = '/guide';
+  static const install = '/install';
   static const signIn = '/sign-in';
   static const signInCode = '/sign-in/code';
   static const signInProfile = '/sign-in/profile';
@@ -32,6 +33,7 @@ abstract final class Routes {
     language,
     welcome,
     guide,
+    install,
     signIn,
     associationEntry,
     '/legal',

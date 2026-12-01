@@ -117,6 +117,57 @@ class AppLocalizationsEn extends AppLocalizations {
   String get welcomeAssociation => 'Are you an association?';
 
   @override
+  String get installTitle => 'Keep Lia on your phone';
+
+  @override
+  String get installBody =>
+      'Add Lia to your home screen: you find it again in one tap, like an app. Nothing to download from a store.';
+
+  @override
+  String get installButton => 'Install Lia';
+
+  @override
+  String get installLater => 'Later';
+
+  @override
+  String get installIosSafari =>
+      'On iPhone, this is done from Safari. Open Lia in Safari to continue.';
+
+  @override
+  String get installIosStep1 =>
+      'Tap the Share button, at the bottom of the screen.';
+
+  @override
+  String get installIosStep2 => 'Scroll down, then tap “Add to Home Screen”.';
+
+  @override
+  String get installIosStep3 => 'Tap “Add”, at the top right.';
+
+  @override
+  String get installAndroidStep1 =>
+      'Tap the three dots of the menu, at the top right.';
+
+  @override
+  String get installAndroidStep2 =>
+      'Tap “Install app” or “Add to Home screen”.';
+
+  @override
+  String get installOtherBody =>
+      'In your browser\'s menu, choose “Install Lia” or “Add to Home screen”.';
+
+  @override
+  String get installDoneTitle => 'All done!';
+
+  @override
+  String get installDoneBody =>
+      'Lia is on your home screen. Open it from there whenever you like.';
+
+  @override
+  String installStepNumber(int number) {
+    return 'Step $number';
+  }
+
+  @override
   String guideStep(int current, int total) {
     return 'Step $current of $total';
   }

@@ -17,6 +17,7 @@ class EntryState {
     this.email,
     this.fromGuest = false,
     this.onboarding = false,
+    this.installOffered = false,
   });
 
   /// "Découvrir sans compte": browsing without an account (Apple 5.1.1).
@@ -42,6 +43,9 @@ class EntryState {
   /// A new account is being welcomed (notifications screen still to show).
   final bool onboarding;
 
+  /// The "install Lia on your phone" screen was shown once (never pushed again).
+  final bool installOffered;
+
   EntryState copyWith({
     bool? guest,
     bool? notificationsAsked,
@@ -51,6 +55,7 @@ class EntryState {
     String? email,
     bool? fromGuest,
     bool? onboarding,
+    bool? installOffered,
   }) => EntryState(
     guest: guest ?? this.guest,
     notificationsAsked: notificationsAsked ?? this.notificationsAsked,
@@ -60,6 +65,7 @@ class EntryState {
     email: email ?? this.email,
     fromGuest: fromGuest ?? this.fromGuest,
     onboarding: onboarding ?? this.onboarding,
+    installOffered: installOffered ?? this.installOffered,
   );
 }
 
@@ -71,6 +77,7 @@ class EntryNotifier extends Notifier<EntryState> {
   static const _kGuest = 'entry.guest';
   static const _kNotif = 'entry.notificationsAsked';
   static const _kTour = 'entry.tourPending';
+  static const _kInstall = 'entry.installOffered';
 
   @override
   EntryState build() {
@@ -79,6 +86,7 @@ class EntryNotifier extends Notifier<EntryState> {
       guest: p.getBool(_kGuest) ?? false,
       notificationsAsked: p.getBool(_kNotif) ?? false,
       tourPending: p.getBool(_kTour) ?? false,
+      installOffered: p.getBool(_kInstall) ?? false,
     );
   }
 
@@ -87,6 +95,7 @@ class EntryNotifier extends Notifier<EntryState> {
     p.setBool(_kGuest, state.guest);
     p.setBool(_kNotif, state.notificationsAsked);
     p.setBool(_kTour, state.tourPending);
+    p.setBool(_kInstall, state.installOffered);
   }
 
   /// "Créer mon compte" / "J'ai déjà un compte" / association door.
@@ -135,6 +144,12 @@ class EntryNotifier extends Notifier<EntryState> {
     _save();
   }
 
+  /// "Plus tard", or the install dialog was answered: do not offer it again.
+  void installDone() {
+    state = state.copyWith(installOffered: true);
+    _save();
+  }
+
   void tourDone() {
     state = state.copyWith(tourPending: false);
     _save();
@@ -147,7 +162,10 @@ class EntryNotifier extends Notifier<EntryState> {
 
   /// Sign-out keeps language, country and text size (AppSettings), resets the rest.
   void signedOut() {
-    state = EntryState(notificationsAsked: state.notificationsAsked);
+    state = EntryState(
+      notificationsAsked: state.notificationsAsked,
+      installOffered: state.installOffered,
+    );
     _save();
   }
 }

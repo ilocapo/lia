@@ -302,6 +302,90 @@ abstract class AppLocalizations {
   /// **'Vous êtes une association ?'**
   String get welcomeAssociation;
 
+  /// No description provided for @installTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'Gardez Lia sur votre téléphone'**
+  String get installTitle;
+
+  /// No description provided for @installBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ajoutez Lia à votre écran d\'accueil : vous la retrouvez en un geste, comme une application. Rien à télécharger dans un magasin.'**
+  String get installBody;
+
+  /// No description provided for @installButton.
+  ///
+  /// In fr, this message translates to:
+  /// **'Installer Lia'**
+  String get installButton;
+
+  /// No description provided for @installLater.
+  ///
+  /// In fr, this message translates to:
+  /// **'Plus tard'**
+  String get installLater;
+
+  /// No description provided for @installIosSafari.
+  ///
+  /// In fr, this message translates to:
+  /// **'Sur iPhone, cela se fait depuis Safari. Ouvrez Lia dans Safari pour continuer.'**
+  String get installIosSafari;
+
+  /// No description provided for @installIosStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez le bouton Partager, en bas de l\'écran.'**
+  String get installIosStep1;
+
+  /// No description provided for @installIosStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Faites défiler, puis touchez « Sur l\'écran d\'accueil ».'**
+  String get installIosStep2;
+
+  /// No description provided for @installIosStep3.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez « Ajouter », en haut à droite.'**
+  String get installIosStep3;
+
+  /// No description provided for @installAndroidStep1.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez les trois points du menu, en haut à droite.'**
+  String get installAndroidStep1;
+
+  /// No description provided for @installAndroidStep2.
+  ///
+  /// In fr, this message translates to:
+  /// **'Touchez « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».'**
+  String get installAndroidStep2;
+
+  /// No description provided for @installOtherBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Dans le menu de votre navigateur, choisissez « Installer Lia » ou « Ajouter à l\'écran d\'accueil ».'**
+  String get installOtherBody;
+
+  /// No description provided for @installDoneTitle.
+  ///
+  /// In fr, this message translates to:
+  /// **'C\'est fait !'**
+  String get installDoneTitle;
+
+  /// No description provided for @installDoneBody.
+  ///
+  /// In fr, this message translates to:
+  /// **'Lia est sur votre écran d\'accueil. Ouvrez-la à partir de là, quand vous voulez.'**
+  String get installDoneBody;
+
+  /// No description provided for @installStepNumber.
+  ///
+  /// In fr, this message translates to:
+  /// **'Étape {number}'**
+  String installStepNumber(int number);
+
   /// No description provided for @guideStep.
   ///
   /// In fr, this message translates to:

@@ -23,6 +23,19 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="manifest" href="manifest.json">
 
+  <!-- Chrome (Android, computers) offers its own install dialog: keep the event
+       for the "Installer Lia" screen, since it fires before the app starts. -->
+  <script>
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      window.__liaInstallPrompt = e;
+      window.dispatchEvent(new Event('lia-install-available'));
+    });
+    window.addEventListener('appinstalled', function () {
+      window.__liaInstallPrompt = null;
+    });
+  </script>
+
   <!-- First paint while the app downloads (slow connections): same colours as the app. -->
   <style>
     html, body { margin: 0; height: 100%; background: #F4F4F0; }

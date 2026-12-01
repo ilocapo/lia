@@ -9,13 +9,15 @@ import 'routes.dart';
 ///
 /// Order: splash (first launch only) → language → (signed in: profile →
 /// notifications for new accounts → home or the pending place) / (signed
-/// out: entry screens, or everything in guest mode).
+/// out: entry screens, or everything in guest mode). On the web, not yet
+/// installed: the install screen once, before the value screen.
 String? entryRedirect({
   required String location,
   required AppSettings settings,
   required EntryState entry,
   required AsyncValue<String?> userId,
   required AsyncValue<Profile?> profile,
+  bool installAvailable = false,
 }) {
   String? stayOr(String target) => location == target ? null : target;
 
@@ -23,6 +25,9 @@ String? entryRedirect({
   if (settings.locale == null) {
     return location == Routes.splash ? null : stayOr(Routes.language);
   }
+
+  // Already installed (or not in a browser): there is nothing to offer.
+  if (location == Routes.install && !installAvailable) return Routes.welcome;
 
   final signedIn = userId.value != null;
   if (signedIn) {
@@ -39,6 +44,13 @@ String? entryRedirect({
       return entry.pendingRoute ?? Routes.home;
     }
     return null;
+  }
+
+  // Offered once, before the account is created: on an iPhone, the installed
+  // app does not share the browser's storage, so installing first avoids
+  // signing in twice.
+  if (installAvailable && !entry.installOffered && location == Routes.welcome) {
+    return Routes.install;
   }
 
   if (Routes.isEntry(location)) {

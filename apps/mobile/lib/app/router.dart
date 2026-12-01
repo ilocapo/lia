@@ -14,6 +14,8 @@ import '../features/entry/ui/language_screen.dart';
 import '../features/entry/ui/splash_screen.dart';
 import '../features/entry/ui/welcome_screen.dart';
 import '../features/home/ui/home_screen.dart';
+import '../features/install/data/install_environment.dart';
+import '../features/install/ui/install_screen.dart';
 import '../features/shell/ui/coming_soon_screen.dart';
 import '../features/shell/ui/home_shell.dart';
 import 'entry_redirect.dart';
@@ -45,6 +47,7 @@ final routerProvider = Provider<GoRouter>((ref) {
         entry: ref.read(entryStateProvider),
         userId: ref.read(currentUserIdProvider),
         profile: ref.read(profileProvider),
+        installAvailable: ref.read(installEnvironmentProvider).canOffer,
       );
       return target;
     },
@@ -53,6 +56,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: Routes.language, builder: (_, _) => const LanguageScreen()),
       GoRoute(path: Routes.welcome, builder: (_, _) => const WelcomeScreen()),
       GoRoute(path: Routes.guide, builder: (_, _) => const GuideScreen()),
+      GoRoute(path: Routes.install, builder: (_, _) => const InstallScreen()),
       GoRoute(
         path: Routes.signIn,
         builder: (_, _) => const SignInScreen(),

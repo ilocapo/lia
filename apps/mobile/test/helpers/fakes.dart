@@ -6,6 +6,7 @@ import 'package:lia/app/lia_app.dart';
 import 'package:lia/features/association/data/join_request_repository.dart';
 import 'package:lia/features/auth/data/auth_repository.dart';
 import 'package:lia/features/home/data/home_repository.dart';
+import 'package:lia/features/install/data/install_environment.dart';
 import 'package:lia_core/lia_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -157,6 +158,7 @@ class FakeJoinRequestRepository implements JoinRequestRepository {
 Future<Widget> testApp(
   FakeBackend backend, [
   Map<String, Object> prefs = const {},
+  InstallEnvironment? install,
 ]) async {
   SharedPreferences.setMockInitialValues(prefs);
   final sp = await SharedPreferences.getInstance();
@@ -172,6 +174,8 @@ Future<Widget> testApp(
       joinRequestRepositoryProvider.overrideWithValue(
         FakeJoinRequestRepository(backend),
       ),
+      if (install != null)
+        installEnvironmentProvider.overrideWithValue(install),
     ],
     child: const LiaApp(),
   );
@@ -182,3 +186,37 @@ const readyPrefs = <String, Object>{
   'settings.splashSeen': true,
   'settings.locale': 'fr',
 };
+
+/// A browser, for the install screen tests.
+class FakeInstallEnvironment extends InstallEnvironment {
+  FakeInstallEnvironment({
+    this.platform = InstallPlatform.ios,
+    this.isIosSafari = true,
+    this.isStandalone = false,
+    this.canPrompt = false,
+    this.accepts = true,
+  });
+
+  @override
+  final InstallPlatform platform;
+  @override
+  final bool isIosSafari;
+  @override
+  final bool isStandalone;
+  @override
+  bool canPrompt;
+  final bool accepts;
+  int prompts = 0;
+
+  @override
+  bool get isWeb => true;
+
+  @override
+  Stream<void> get changes => const Stream.empty();
+
+  @override
+  Future<bool> prompt() async {
+    prompts++;
+    return accepts;
+  }
+}
