@@ -11,6 +11,7 @@ Tout se fait depuis un navigateur. Aucun secret n'est écrit dans Git : les deux
 |---|---|
 | `tools/cloudflare-build.sh` | Installe Flutter 3.47.5, lit les variables, construit l'app web dans `apps/mobile/build/web`. |
 | `apps/mobile/web/_redirects` | Routage : toute adresse renvoie vers l'app (`/* /index.html 200`). |
+| `apps/mobile/web/_headers`, `lia-sw.js`, `manifest.json` | En-têtes de cache, hors connexion de base, manifeste PWA (étape C). |
 | `supabase/preview/1-schema.sql` | Toutes les migrations dans l'ordre (à coller dans Supabase). |
 | `supabase/preview/2-demo-data.sql` | Données de démonstration (à coller après). |
 | `tools/make-preview-sql.sh` | Régénère les deux fichiers SQL après chaque nouvelle migration. |

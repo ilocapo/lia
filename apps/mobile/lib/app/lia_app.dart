@@ -27,8 +27,10 @@ class LiaApp extends ConsumerWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       routerConfig: router,
-      builder: (context, child) =>
-          LiaTextScale(level: settings.textSize, child: child!),
+      builder: (context, child) => LiaTextScale(
+        level: settings.textSize,
+        child: LiaPhoneFrame(child: child!),
+      ),
     );
   }
 }

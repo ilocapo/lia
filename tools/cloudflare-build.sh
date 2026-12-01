@@ -45,5 +45,10 @@ fi
 
 flutter pub get
 (cd packages/lia_core && flutter gen-l10n)
-(cd apps/mobile && flutter build web --release "${defines[@]}")
+(cd apps/mobile && flutter build web --release --no-web-resources-cdn "${defines[@]}")
+
+# Name the offline cache after this deploy (see apps/mobile/web/lia-sw.js).
+build_id="${CF_PAGES_COMMIT_SHA:-$(git rev-parse --short HEAD 2>/dev/null || echo local)}-$(date +%s)"
+sed -i.bak "s/__BUILD_ID__/$build_id/" apps/mobile/build/web/lia-sw.js
+rm -f apps/mobile/build/web/lia-sw.js.bak
 echo "Done: apps/mobile/build/web"

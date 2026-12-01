@@ -19,4 +19,5 @@ export 'src/widgets/illustration.dart';
 export 'src/widgets/knot.dart';
 export 'src/widgets/lia_icon.dart';
 export 'src/widgets/page.dart';
+export 'src/widgets/phone_frame.dart';
 export 'src/widgets/thread_progress.dart';

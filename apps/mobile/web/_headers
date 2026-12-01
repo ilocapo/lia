@@ -1,0 +1,13 @@
+# Cloudflare Pages response headers. Files are not fingerprinted, so browsers
+# must check for a new version on every visit (cheap: an unchanged file answers
+# "304 Not Modified"). Fast repeat visits come from lia-sw.js, not from here.
+/*
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Icons rarely change.
+/icons/*
+  Cache-Control: public, max-age=86400
+/favicon.png
+  Cache-Control: public, max-age=86400

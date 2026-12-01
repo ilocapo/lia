@@ -14,6 +14,8 @@ dependencies:
   flutter_localizations:
     sdk: flutter
   flutter_riverpod: ^3.4.3
+  flutter_web_plugins:
+    sdk: flutter
   go_router: ^18.0.2
   lia_core:
     path: ../../packages/lia_core
